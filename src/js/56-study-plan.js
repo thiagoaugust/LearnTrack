@@ -44,7 +44,7 @@ App.studyTracks = [
         guide: "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html",
         milestone: "Semanas 20–21 · Simulados e revisão. Semana 22 · Janela-alvo da prova.",
         schedule: [
-            ["7–11", "Construir a API e o processamento assíncrono."],
+            ["7–11", "Começar pelo diagnóstico. Construir a API e o processamento assíncrono."],
             ["12–14", "Aplicar controles de segurança e verificar o acesso."],
             ["15–17", "Automatizar testes e deploy e demonstrar rollback."],
             ["18–19", "Diagnosticar um erro e medir o efeito de um ajuste."],

@@ -1,0 +1,357 @@
+// ExamSim exam file (format 2). Original questions aligned to the AWS DVA-C03 exam guide.
+ExamSim.register({
+  "format": 2,
+  "id": "dva-c03-diagnostico-01",
+  "title": "Simulado diagnóstico DVA-C03",
+  "description": "Responda a 23 questões sem consulta em até 45 minutos. Use os acertos por domínio e os IDs indicados na correção para priorizar sua revisão no plano de estudos.",
+  "code": "DVA-C03 · Diagnóstico",
+  "version": "1.0",
+  "featured": true,
+  "settings": { "shuffleOptions": true },
+  "topics": {
+    "desenvolvimento": "Desenvolvimento com serviços AWS",
+    "seguranca": "Segurança",
+    "testes-deploy": "Testes e deploy",
+    "diagnostico-otimizacao": "Diagnóstico e otimização"
+  },
+  "modes": [
+    {
+      "id": "questionario",
+      "name": "Diagnóstico completo",
+      "selection": "balanced",
+      "exam": true,
+      "count": 23,
+      "timeSec": 2700,
+      "scoring": { "partialCredit": false, "wrongPenalty": 0, "unansweredPenalty": 0 }
+    }
+  ],
+  "questions": [
+    {
+      "id": "DVA-DIAG-01",
+      "topic": "desenvolvimento",
+      "type": "single",
+      "text": "Um cliente repete a chamada de criação de pedido se perder a resposta HTTP. Cada tentativa do mesmo pedido leva a mesma chave de idempotência. Criar o pedido consiste em inserir um único item no DynamoDB. Duas tentativas simultâneas precisam resultar em um único pedido, e a segunda deve conseguir recuperar o pedido existente. Qual abordagem atende a esses requisitos?",
+      "options": [
+        "Gerar um UUID novo para cada tentativa e usar o UUID como chave de partição.",
+        "Usar a chave de idempotência como chave do item e gravar com PutItem condicionado à ausência da chave. Se a condição falhar, buscar o pedido existente.",
+        "Ler a chave com GetItem fortemente consistente e executar PutItem sem condição se a leitura estiver vazia.",
+        "Executar PutItem sem condição e definir um TTL curto para os itens criados em todas as tentativas."
+      ],
+      "answer": [1],
+      "explanation": "O PutItem com condição de ausência verifica e grava de forma atômica. A leitura consistente seguida de uma escrita incondicional deixa um intervalo em que duas tentativas podem ler a mesma ausência. O TTL controla expiração, e um UUID novo identifica cada tentativa separadamente.\n\n**Revisão no plano** · DVA-01 — SDK e integrações resilientes. [Escrita condicional no DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)"
+    },
+    {
+      "id": "DVA-DIAG-02",
+      "topic": "desenvolvimento",
+      "type": "multiple",
+      "text": "Uma Lambda consome uma fila SQS Standard em lotes. Nove registros de um lote foram processados e o décimo falhou. A equipe quer que, nesse caso, a integração tente processar novamente apenas o registro que falhou. Quais mudanças atendem ao requisito? Selecione duas alternativas.",
+      "options": [
+        "Habilitar ReportBatchItemFailures no mapeamento de origem de eventos.",
+        "Configurar long polling na fila para que a Lambda receba mensagens em lotes maiores.",
+        "Lançar uma exceção no handler logo após detectar qualquer falha no lote.",
+        "Capturar falhas por registro e devolver em batchItemFailures o identificador da mensagem que falhou.",
+        "Habilitar uma origem do tipo SNS para que a função receba novamente os registros com erro."
+      ],
+      "answer": [0, 3],
+      "explanation": "A resposta parcial exige habilitar ReportBatchItemFailures no mapeamento e retornar o messageId de cada registro que falhou. Se a função lançar uma exceção para a invocação inteira, a integração trata todo o lote como falho. Long polling mexe na espera pelo recebimento da mensagem.\n\n**Revisão no plano** · DVA-02 — APIs e processamento por eventos. [Falhas parciais em lotes do SQS](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)"
+    },
+    {
+      "id": "DVA-DIAG-03",
+      "topic": "desenvolvimento",
+      "type": "single",
+      "text": "Uma tabela DynamoDB usa pedidoId como chave de partição. Uma nova tela precisa listar os pedidos de um cliente específico em um intervalo de datas. A tela tolera consistência eventual, e a chave da tabela atual precisa ser mantida. Qual solução permite atender o novo acesso com Query e uma condição de intervalo?",
+      "options": [
+        "Executar Scan com filtro por clienteId e data em todas as requisições.",
+        "Criar um índice secundário local com clienteId como chave de partição e data como chave de ordenação.",
+        "Criar um GSI com data como chave de partição e clienteId como chave de ordenação e consultar por intervalo de datas na chave de partição.",
+        "Criar um GSI com clienteId como chave de partição e data como chave de ordenação e consultar o índice."
+      ],
+      "answer": [3],
+      "explanation": "Query exige igualdade na chave de partição e permite aplicar um intervalo na chave de ordenação. O GSI atende esse padrão sem alterar a chave da tabela e oferece leituras eventualmente consistentes. Um índice secundário local compartilha a chave de partição da tabela, e Scan percorre os itens antes de filtrar.\n\n**Revisão no plano** · DVA-03 — Persistência para aplicações. [Índices secundários globais](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html)"
+    },
+    {
+      "id": "DVA-DIAG-04",
+      "topic": "desenvolvimento",
+      "type": "single",
+      "text": "Uma ferramenta de desenvolvimento assistido por IA propõe reescrever um consumidor de eventos para reduzir chamadas a um serviço externo. O contrato exige que entregas duplicadas causem um único efeito e que erros transitórios sejam recuperáveis. Qual revisão dá evidência mais direta de que a alteração preserva o contrato?",
+      "options": [
+        "Revisar o fluxo alterado e rodar testes que simulem uma entrega duplicada e uma falha transitória seguida de sucesso.",
+        "Verificar se o código compila e executar um teste de carga usando somente eventos distintos e respostas bem-sucedidas.",
+        "Comparar a cobertura de linhas antes e depois e aceitar a mudança se a porcentagem se mantiver.",
+        "Pedir uma avaliação da solução a uma segunda ferramenta de IA e conferir se as duas retornam a mesma conclusão."
+      ],
+      "answer": [0],
+      "explanation": "Os testes reproduzem as duas condições que podem quebrar o contrato e permitem conferir o efeito observado. Compilação, cobertura e comparação entre ferramentas dão outros sinais, mas deixam os comportamentos de duplicação e recuperação sem teste direto.\n\n**Revisão no plano** · DVA-04 — Desenvolvimento assistido por IA."
+    },
+    {
+      "id": "DVA-DIAG-05",
+      "topic": "desenvolvimento",
+      "type": "single",
+      "text": "Um serviço já publica eventos de pedido em um barramento do EventBridge. Um novo consumidor processa mensagens a partir de uma fila SQS e deve receber somente os eventos PedidoCancelado publicados pelo serviço de pedidos. A equipe quer preservar o produtor e filtrar antes de enfileirar. O que deve configurar?",
+      "options": [
+        "Uma regra do EventBridge que encaminha todos os eventos à fila, com o filtro aplicado pelo consumidor.",
+        "Uma fila FIFO com um MessageGroupId por tipo de evento para que apenas os cancelamentos sejam encaminhados.",
+        "Uma regra no barramento com padrão de eventos por source e detail-type, tendo como destino uma fila SQS cuja política permite o envio pela regra.",
+        "Uma assinatura SNS vinculada à fila SQS, mantendo o barramento como a única origem dos eventos e sem configurar um destino no EventBridge."
+      ],
+      "answer": [2],
+      "explanation": "O padrão da regra seleciona os eventos pelo serviço de origem e pelo tipo antes de entregá-los ao destino SQS. Filtrar no consumidor deixa os demais eventos entrarem na fila. Em FIFO, MessageGroupId agrupa mensagens para ordenação.\n\n**Revisão no plano** · DVA-02 — APIs e processamento por eventos. [Padrões de eventos do EventBridge](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-pattern.html)"
+    },
+    {
+      "id": "DVA-DIAG-06",
+      "topic": "desenvolvimento",
+      "type": "single",
+      "text": "Um bucket S3 sem versionamento contém arquivos temporários no prefixo tmp/ e relatórios permanentes em outros prefixos. A equipe quer expirar automaticamente só os temporários após 30 dias, sem manter um processo agendado que liste e exclua objetos. Qual opção atende ao requisito?",
+      "options": [
+        "Configurar S3 Lifecycle com transição dos objetos de tmp/ para S3 Glacier Flexible Retrieval após 30 dias.",
+        "Configurar S3 Lifecycle com expiração após 30 dias e um filtro para o prefixo tmp/.",
+        "Criar itens com DynamoDB TTL que referenciem os objetos de tmp/ e deixar a expiração dos itens excluir os objetos associados.",
+        "Ativar S3 Intelligent-Tiering somente para os objetos de tmp/ e aguardar a expiração após 30 dias."
+      ],
+      "answer": [1],
+      "explanation": "Uma regra de expiração do S3 Lifecycle define quando os objetos do prefixo se tornam elegíveis para remoção. Transição e Intelligent-Tiering alteram a classe ou a camada de armazenamento. O TTL do DynamoDB remove itens da tabela.\n\n**Revisão no plano** · DVA-03 — Persistência para aplicações."
+    },
+    {
+      "id": "DVA-DIAG-07",
+      "topic": "desenvolvimento",
+      "type": "single",
+      "text": "Um serviço invoca uma Lambda de forma assíncrona com InvocationType Event. Depois que as tentativas de execução se esgotam, a equipe quer encaminhar para SQS um registro que inclua os dados da solicitação e o contexto da falha da invocação. Qual configuração atende ao requisito?",
+      "options": [
+        "Configurar uma dead-letter queue da Lambda para armazenar o evento original.",
+        "Configurar OnFailure em um mapeamento de origem de eventos de uma fila SQS.",
+        "Configurar um destino OnSuccess na invocação assíncrona da Lambda.",
+        "Configurar um destino OnFailure na invocação assíncrona da Lambda, apontando para a fila SQS."
+      ],
+      "answer": [3],
+      "explanation": "O destino assíncrono OnFailure recebe um registro de invocação com a solicitação e o contexto do resultado. A DLQ da invocação assíncrona é voltada para o evento original, com atributos de erro mais limitados. O mapeamento de origem serve para integrações que leem eventos de uma origem.\n\n**Revisão no plano** · DVA-02 — APIs e processamento por eventos. [Registros de invocações assíncronas](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html)"
+    },
+    {
+      "id": "DVA-DIAG-08",
+      "topic": "seguranca",
+      "type": "single",
+      "text": "Usuários fazem login em um Amazon Cognito user pool e enviam um access token à rota de uma HTTP API no API Gateway. A equipe quer que o gateway valide o emissor e o público esperado do JWT antes de chamar a Lambda. Qual abordagem atende ao requisito?",
+      "options": [
+        "Configurar um autorizador JWT na rota com o emissor do user pool e o identificador do cliente esperado.",
+        "Configurar a role de execução da Lambda para assumir uma role do Cognito durante a invocação.",
+        "Configurar autorização AWS_IAM na rota e enviar o JWT no campo de assinatura da requisição.",
+        "Decodificar o JWT na Lambda, ler os campos issuer e audience e prosseguir se eles coincidirem com o esperado."
+      ],
+      "answer": [0],
+      "explanation": "O autorizador JWT valida a assinatura, o emissor e o público esperado no gateway. Quando o token traz client_id em vez de aud, o autorizador verifica client_id. A role da Lambda determina as permissões da função, e decodificar um token por si só deixa a assinatura sem verificação.\n\n**Revisão no plano** · DVA-05 — Autenticação e autorização."
+    },
+    {
+      "id": "DVA-DIAG-09",
+      "topic": "seguranca",
+      "type": "single",
+      "text": "Depois de autorizar um cliente, uma API precisa permitir o download direto de um único objeto privado no S3 por até cinco minutos. O cliente faz o download com o navegador, e o bucket deve permanecer privado. Qual abordagem entrega o arquivo com esses limites?",
+      "options": [
+        "Entregar uma política POST pré-assinada para a chave do objeto e definir expiração de cinco minutos.",
+        "Adicionar uma política de bucket que conceda GetObject a todos os clientes na mesma rede do usuário durante cinco minutos.",
+        "Gerar uma URL pré-assinada de GetObject para a chave específica com expiração de cinco minutos.",
+        "Entregar credenciais temporárias válidas por cinco minutos para uma role com leitura de todos os objetos do bucket."
+      ],
+      "answer": [2],
+      "explanation": "A URL pré-assinada autoriza a operação GetObject para aquela chave durante sua validade. Ela é utilizável por quem a possuir nesse período. POST pré-assinado é para upload. A política por rede e a role com leitura ampla extrapolam o escopo de um objeto.\n\n**Revisão no plano** · DVA-05 — Autenticação e autorização. [URLs pré-assinadas no S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)"
+    },
+    {
+      "id": "DVA-DIAG-10",
+      "topic": "seguranca",
+      "type": "single",
+      "text": "Uma aplicação Lambda usa uma senha para se conectar a um banco RDS compatível com a rotação gerenciada no Secrets Manager. A senha deve ser rotacionada periodicamente e a função deve usar a credencial atual sem republicar o código. Qual implementação atende ao requisito?",
+      "options": [
+        "Gravar a senha como variável de ambiente da função e rotacionar a chave KMS usada para protegê-la.",
+        "Habilitar a rotação do segredo no Secrets Manager e buscar sua versão atual em tempo de execução com a role da Lambda.",
+        "Guardar a senha em um SecureString do Parameter Store e usar a expiração do parâmetro para alterar a senha do banco.",
+        "Gerar uma nova senha no pipeline e mantê-la no pacote da Lambda até a próxima implantação."
+      ],
+      "answer": [1],
+      "explanation": "O Secrets Manager pode alterar a credencial no banco e atualizar o segredo no processo de rotação. A função lê a versão atual com permissão para o segredo. A rotação da chave KMS e a expiração de um parâmetro têm efeitos separados da troca de senha no banco.\n\n**Revisão no plano** · DVA-06 — Segredos e proteção de dados."
+    },
+    {
+      "id": "DVA-DIAG-11",
+      "topic": "seguranca",
+      "type": "multiple",
+      "text": "Uma equipe controla os uploads para um bucket S3 privado de documentos. Cada upload deve viajar por HTTPS e cada novo objeto deve ser criptografado em repouso com uma chave KMS gerenciada pela equipe. Os clientes deixam a escolha da criptografia do objeto para o bucket. Quais controles configuram esses dois requisitos? Selecione duas alternativas.",
+      "options": [
+        "Configurar SSE-S3 como criptografia padrão do bucket.",
+        "Bloquear acesso público ao bucket como forma de exigir HTTPS para requisições autenticadas.",
+        "Configurar SSE-KMS como criptografia padrão do bucket, selecionando a chave gerenciada pela equipe.",
+        "Usar o versionamento do bucket para manter os objetos anteriores criptografados após cada upload.",
+        "Adicionar uma política de bucket com negação explícita para uploads quando aws:SecureTransport for false."
+      ],
+      "answer": [2, 4],
+      "explanation": "SSE-KMS com a chave indicada protege os novos objetos no cenário descrito. A negação com aws:SecureTransport bloqueia uploads sem TLS. O bloqueio de acesso público e o versionamento tratam de outras propriedades do bucket.\n\n**Revisão no plano** · DVA-06 — Segredos e proteção de dados."
+    },
+    {
+      "id": "DVA-DIAG-12",
+      "topic": "seguranca",
+      "type": "multiple",
+      "text": "Uma aplicação resume chamados usando o Amazon Bedrock. A política proíbe enviar e-mails e CPFs reais no prompt e gravar prompts ou respostas completos nos logs. A operação ainda precisa observar latência, falhas e o identificador da solicitação. Quais mudanças atendem à política? Selecione duas alternativas.",
+      "options": [
+        "Remover ou substituir e-mails e CPFs na aplicação antes de enviar a entrada ao serviço.",
+        "Criptografar o grupo de logs e registrar os payloads completos para preservar o histórico.",
+        "Aplicar a máscara apenas à resposta exibida ao agente de suporte.",
+        "Registrar somente metadados permitidos e impedir a captura de payloads nas configurações de log usadas pela integração.",
+        "Enviar os dados por um endpoint de VPC e manter o prompt original, já que o tráfego passa por conexão privada."
+      ],
+      "answer": [0, 3],
+      "explanation": "A filtragem antes da chamada impede que os identificadores originais saiam no prompt. Registrar apenas os metadados necessários preserva a observabilidade e atende à restrição sobre o conteúdo. Criptografia de logs e conexão privada protegem onde os dados trafegam ou ficam armazenados.\n\n**Revisão no plano** · DVA-07 — Segurança no uso de serviços de IA."
+    },
+    {
+      "id": "DVA-DIAG-13",
+      "topic": "seguranca",
+      "type": "single",
+      "text": "Um assistente de atendimento pode consultar pedidos e propor cancelamentos. A política permite que cada operador veja somente os pedidos de sua unidade e exige confirmação humana antes de efetivar qualquer cancelamento. Onde a aplicação deve impor esses controles?",
+      "options": [
+        "Na instrução de sistema do modelo, que recebe uma role compartilhada com acesso a todos os pedidos e ações.",
+        "Na interface, exibindo a confirmação depois que o assistente concluir o cancelamento.",
+        "No executor das ferramentas, validando a identidade e o escopo do operador e exigindo uma confirmação vinculada à ação antes da alteração.",
+        "No grupo de logs, alertando a equipe quando o assistente consultar outra unidade ou cancelar um pedido."
+      ],
+      "answer": [2],
+      "explanation": "O executor tem acesso à identidade autenticada e pode aplicar autorização por operação e por recurso. Vincular a confirmação ao cancelamento proposto preserva a exigência de consentimento antes da mudança. Instruções do modelo e alertas de logs ajudam em camadas diferentes.\n\n**Revisão no plano** · DVA-07 — Segurança no uso de serviços de IA."
+    },
+    {
+      "id": "DVA-DIAG-14",
+      "topic": "testes-deploy",
+      "type": "single",
+      "text": "O pipeline publica uma imagem no Amazon ECR e a equipe aprova essa imagem em homologação. Tags como latest podem ser reatribuídas. A produção deve usar exatamente a imagem aprovada, inclusive se a tag mudar entre a aprovação e o deploy. Qual referência deve entrar na definição da tarefa do ECS?",
+      "options": [
+        "O URI da imagem com a tag latest, desde que o deploy use o mesmo repositório.",
+        "Um URI com uma tag de ambiente que o pipeline atualiza sempre que recebe uma compilação nova.",
+        "O ARN do repositório ECR e a data da aprovação em uma variável de ambiente.",
+        "O URI da imagem fixado pelo digest capturado na homologação."
+      ],
+      "answer": [3],
+      "explanation": "O digest identifica o conteúdo da imagem testada. Referenciar o digest na tarefa faz o deploy usar aquela imagem mesmo se uma tag apontar para outro conteúdo. O ARN identifica o repositório, e uma tag móvel preserva apenas um nome.\n\n**Revisão no plano** · DVA-08 — Empacotamento e configuração."
+    },
+    {
+      "id": "DVA-DIAG-15",
+      "topic": "testes-deploy",
+      "type": "single",
+      "text": "A mesma versão do código de uma Lambda é promovida de homologação para produção. Cada ambiente tem sua própria função e fila SQS. A equipe quer usar o mesmo pacote ZIP e configurar a URL da fila de cada ambiente durante o deploy. Qual abordagem preserva a promoção do mesmo artefato?",
+      "options": [
+        "Parametrizar o template de implantação e injetar a URL correspondente como variável de ambiente da função.",
+        "Inserir a URL de produção dentro do ZIP já testado em homologação antes de publicar.",
+        "Usar o mesmo valor de URL nos dois ambientes e escolher a fila com base no alias da função no serviço SQS.",
+        "Incorporar a URL de cada ambiente ao código durante a compilação e gerar dois pacotes ZIP."
+      ],
+      "answer": [0],
+      "explanation": "Um parâmetro de implantação alimenta a configuração da função sem alterar o ZIP. Substituir dados dentro do ZIP ou compilar de novo produz um artefato diferente do que passou pela homologação.\n\n**Revisão no plano** · DVA-08 — Empacotamento e configuração."
+    },
+    {
+      "id": "DVA-DIAG-16",
+      "topic": "testes-deploy",
+      "type": "single",
+      "text": "Uma Lambda processa um evento do SQS e deve retornar os identificadores das mensagens inválidas. Uma regressão ocorre apenas quando Records contém uma mensagem válida e uma mensagem com corpo inválido. Qual estratégia reproduz a regressão localmente no caminho do handler com a estrutura de evento esperada?",
+      "options": [
+        "Invocar o handler com um JSON que contém apenas um pedido válido no nível raiz.",
+        "Executar um teste de carga no API Gateway com requisições HTTP válidas.",
+        "Invocar a função com AWS SAM CLI e um arquivo de evento SQS com os dois registros, verificando a resposta parcial.",
+        "Publicar uma versão no ambiente de produção e verificar se houve aumento das métricas de erro."
+      ],
+      "answer": [2],
+      "explanation": "Um arquivo de evento representativo reproduz o envelope Records e a combinação que causou a falha. A asserção deve verificar que somente o identificador problemático aparece na resposta parcial. Isso testa a lógica local da função.\n\n**Revisão no plano** · DVA-09 — Testes automatizados."
+    },
+    {
+      "id": "DVA-DIAG-17",
+      "topic": "testes-deploy",
+      "type": "single",
+      "text": "Uma ferramenta de IA gerou testes unitários que simulam todas as chamadas ao DynamoDB. O risco da próxima versão é que a role de execução da função implantada fique sem permissão para gravar na tabela real. Qual teste complementa melhor os testes gerados?",
+      "options": [
+        "Trocar o mock por outro mock que devolve AccessDeniedException para toda operação.",
+        "Invocar a Lambda implantada em um ambiente de teste com a role configurada no template e conferir se o item chega à tabela desse ambiente.",
+        "Executar a operação de gravação com as credenciais de administrador do pipeline para verificar que a tabela está acessível.",
+        "Aumentar a cobertura dos testes unitários com entradas adicionais e a mesma autenticação simulada."
+      ],
+      "answer": [1],
+      "explanation": "O teste de integração executa com a identidade que a Lambda realmente assume e com a tabela provisionada. Um mock ajuda a testar o tratamento de AccessDeniedException. Uma gravação com as credenciais do pipeline verifica uma identidade diferente.\n\n**Revisão no plano** · DVA-09 — Testes automatizados."
+    },
+    {
+      "id": "DVA-DIAG-18",
+      "topic": "testes-deploy",
+      "type": "multiple",
+      "text": "Clientes chamam uma Lambda por um alias de produção. A equipe precisa encaminhar inicialmente apenas 10% do tráfego à nova versão, promover o restante depois de uma janela definida e voltar à anterior se o alarme de erros disparar nessa janela. Quais configurações atendem a esses requisitos com AWS SAM e CodeDeploy? Selecione duas alternativas.",
+      "options": [
+        "Configurar um deploy canário para o alias, com transferência inicial de 10% e promoção após a janela.",
+        "Atualizar o alias diretamente para apontar 100% para a nova versão antes de iniciar o monitoramento.",
+        "Habilitar provisioned concurrency na versão nova para ajustar a proporção de tráfego.",
+        "Criar um painel CloudWatch que mostre os erros, mantendo o deploy independente do estado do alarme.",
+        "Associar o alarme CloudWatch ao deployment group e configurar rollback automático quando ele interromper o deploy."
+      ],
+      "answer": [0, 4],
+      "explanation": "A estratégia canário altera gradualmente o peso do alias. O CodeDeploy pode monitorar o alarme durante a implantação e desfazer a mudança de tráfego se a condição configurada ocorrer. Um painel é visualização. Provisioned concurrency prepara ambientes de execução.\n\n**Revisão no plano** · DVA-10 — CI/CD e estratégias de implantação. [Deploy gradual com AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html)"
+    },
+    {
+      "id": "DVA-DIAG-19",
+      "topic": "diagnostico-otimizacao",
+      "type": "single",
+      "text": "Três funções gravam logs JSON no CloudWatch Logs com o mesmo campo requestId para uma solicitação. A equipe tem o valor desse campo e quer reconstruir a sequência dos registros das últimas duas horas em todos os grupos relevantes. Qual ação atende ao objetivo?",
+      "options": [
+        "Filtrar eventos de gerenciamento no CloudTrail pelo valor de requestId da aplicação.",
+        "Montar um gráfico da métrica Errors para as três funções com granularidade de um minuto.",
+        "Criar um filtro de métrica que conte as novas ocorrências do identificador e consultar os pontos desse contador.",
+        "Consultar os grupos no CloudWatch Logs Insights, filtrar pelo requestId e ordenar os registros por @timestamp."
+      ],
+      "answer": [3],
+      "explanation": "Logs Insights consulta os registros já armazenados, filtra pelo campo estruturado e ordena a sequência. Já a métrica de erros e um filtro de métrica fornecem agregações. O CloudTrail registra chamadas de API da AWS.\n\n**Revisão no plano** · DVA-11 — Observabilidade."
+    },
+    {
+      "id": "DVA-DIAG-20",
+      "topic": "diagnostico-otimizacao",
+      "type": "single",
+      "text": "Uma rota chama a Lambda de pagamentos, que consulta o DynamoDB e chama um serviço externo. Os traces distribuídos já capturam as duas chamadas. O p95 da rota aumentou. Para uma solicitação lenta, que evidência indica mais diretamente qual chamada contribuiu para a latência?",
+      "options": [
+        "A duração do segmento ou subsegmento de cada dependência dentro do mesmo trace.",
+        "A contagem total de invocações da Lambda na última hora.",
+        "O número de chamadas de API de gerenciamento registradas no CloudTrail para a função.",
+        "A data de publicação da versão atual da função, mesmo sem correlacioná-la com a solicitação."
+      ],
+      "answer": [0],
+      "explanation": "Os tempos por dependência dentro do mesmo trace mostram onde aquela solicitação passou mais tempo. A contagem de invocações e a data do deploy ajudam a contextualizar o incidente, mas oferecem outra granularidade.\n\n**Revisão no plano** · DVA-11 — Observabilidade."
+    },
+    {
+      "id": "DVA-DIAG-21",
+      "topic": "diagnostico-otimizacao",
+      "type": "single",
+      "text": "Um deploy com AWS SAM falhou durante a atualização de uma stack CloudFormation. O pipeline registrou UPDATE_ROLLBACK_COMPLETE e a versão anterior continua processando requisições. Onde a equipe pode identificar primeiro qual recurso falhou e o motivo informado durante a atualização?",
+      "options": [
+        "Nas métricas de duração da Lambda que continuou atendendo após o rollback.",
+        "No mapa de serviços do AWS X-Ray, filtrando pelas requisições realizadas antes da implantação.",
+        "Nos eventos da stack, buscando o primeiro recurso com estado de falha e lendo o motivo do status.",
+        "No artefato ZIP da nova função, comparando apenas o tamanho com o da versão anterior."
+      ],
+      "answer": [2],
+      "explanation": "Os eventos do CloudFormation mostram o recurso, o estado e o motivo da falha. O primeiro evento de falha relevante ajuda a distinguir a causa inicial dos recursos que posteriormente foram revertidos ou cancelados.\n\n**Revisão no plano** · DVA-12 — Causa raiz."
+    },
+    {
+      "id": "DVA-DIAG-22",
+      "topic": "diagnostico-otimizacao",
+      "type": "single",
+      "text": "Uma API chama uma Lambda por um alias. Durante um pico previsível, a latência cresce principalmente em invocações com inicialização do ambiente, enquanto as invocações em ambientes já inicializados atendem ao objetivo. A equipe quer preparar capacidade inicializada antecipadamente. Qual ajuste é mais direto?",
+      "options": [
+        "Aumentar apenas o timeout da Lambda.",
+        "Configurar provisioned concurrency para o alias chamado pela API na janela de pico.",
+        "Ajustar apenas a reserved concurrency da função para o volume previsto.",
+        "Aumentar o TTL do cache do API Gateway, embora as chamadas do pico tenham chaves de cache distintas."
+      ],
+      "answer": [1],
+      "explanation": "Provisioned concurrency prepara ambientes antecipadamente para uma versão ou alias. Reserved concurrency reserva e limita a concorrência disponível. Aumentar o timeout altera o limite de duração, e o ganho de cache depende de reutilização de respostas.\n\n**Revisão no plano** · DVA-13 — Otimização de aplicações. [Provisioned concurrency](https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html)"
+    },
+    {
+      "id": "DVA-DIAG-23",
+      "topic": "diagnostico-otimizacao",
+      "type": "multiple",
+      "text": "Uma Lambda recebe mensagens de duas filas SQS Standard por mapeamentos separados. Picos da fila A sobrecarregam o sistema que recebe suas chamadas. A equipe quer limitar a concorrência da fila A sem impor o mesmo limite à fila B e medir o impacto na espera da fila A. Quais ações atendem aos requisitos? Selecione duas alternativas.",
+      "options": [
+        "Reduzir a reserved concurrency da função como um todo para impor o mesmo teto a todas as invocações.",
+        "Aumentar a janela de batching da fila B para controlar a concorrência da fila A.",
+        "Monitorar ApproximateAgeOfOldestMessage na fila A após o ajuste.",
+        "Configurar MaximumConcurrency no mapeamento da fila A, mantendo capacidade suficiente na função para os dois mapeamentos.",
+        "Monitorar apenas o tempo de execução da Lambda para medir a idade da mensagem mais antiga na fila A."
+      ],
+      "answer": [2, 3],
+      "explanation": "MaximumConcurrency limita as invocações concorrentes de um mapeamento SQS específico. A idade aproximada da mensagem mais antiga ajuda a observar o atraso acumulado na fila A. Reserved concurrency afeta a função inteira. A duração da função mede o processamento depois da entrega.\n\n**Revisão no plano** · DVA-13 — Otimização de aplicações. [Escalabilidade de mapeamentos SQS](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html)"
+    }
+  ]
+});

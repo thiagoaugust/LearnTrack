@@ -120,6 +120,23 @@ module.exports = {
         check('missing file shows a clear error', /doesnotexist\.exam/.test(await p.locator('.error-box').innerText()));
     },
 
+    'DVA-C03 diagnostic is linked to the study plan and records its result': async ({ p, check, runAll, URL_BASE }) => {
+        await fresh(p, URL_BASE);
+        await p.click('#study-plan-btn');
+        await p.click('#study-track-DVA-C03');
+        const link = p.locator('#view-study-plan .study-mock-list a[href="?content=dva-c03-diagnostico-01"]');
+        check('DVA-C03 diagnostic appears in its certification track', await link.isVisible());
+        await link.click();
+        await p.waitForSelector('#start-btn');
+        check('the diagnostic grades after submission by default', !(await p.locator('#cfg-study').isChecked()));
+        const count = await runAll(p, 'questionario');
+        check('all 23 questions can be graded', count === 23 && (await p.locator('#metric-percentage').textContent()) === '100%');
+        check('the review points back to topics in the plan', (await p.locator('.review-item-card .explanation-box').filter({ hasText: 'Revisão no plano' }).count()) === 23);
+        await p.click('#brand-link');
+        await p.click('#study-plan-btn');
+        check('the plan shows the result', /23\/23 acertos.*100%/.test(await p.locator('.study-mock-list').innerText()));
+    },
+
     'full run of each bundled exam (single/multiple)': async ({ p, check, runAll, URL_BASE }) => {
         for (const name of ['ai-realtest', 'cinema-realtest']) {
             await fresh(p, URL_BASE, name);
