@@ -7,6 +7,7 @@ ExamSim.register({
   "code": "CLF-C02 · Diagnóstico",
   "version": "1.0",
   "featured": true,
+  "studyDiagnostic": {"track": "CLF-C02", "mode": "questionario"},
   "settings": { "shuffleOptions": false },
   "topics": {
     "tecnologia": "Tecnologia e serviços de nuvem",
@@ -27,6 +28,7 @@ ExamSim.register({
   "questions": [
     {
       "id": "CLF-DIAG-01",
+      "studyTopics": ["CLF-01"],
       "topic": "tecnologia",
       "type": "single",
       "text": "Uma empresa precisa manter sua aplicação web disponível mesmo se uma Availability Zone ficar indisponível. Por exigência interna, os componentes da aplicação devem permanecer em uma única Região AWS. Como a empresa deve distribuir os componentes?",
@@ -41,6 +43,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-02",
+      "studyTopics": ["CLF-03"],
       "topic": "seguranca",
       "type": "single",
       "text": "Uma equipe executa uma aplicação em uma instância Amazon EC2 com Linux. No modelo de responsabilidade compartilhada, qual tarefa cabe à equipe?",
@@ -55,6 +58,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-03",
+      "studyTopics": ["CLF-09"],
       "topic": "tecnologia",
       "type": "single",
       "text": "Várias instâncias Linux em Availability Zones diferentes precisam montar o mesmo sistema de arquivos via NFS e ler e gravar arquivos simultaneamente. Qual serviço atende a esse requisito?",
@@ -64,6 +68,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-04",
+      "studyTopics": ["CLF-14"],
       "topic": "custos",
       "type": "single",
       "text": "Uma equipe ainda está desenhando uma solução na AWS. Antes de provisionar recursos, precisa estimar o custo mensal com base nas configurações e no volume de uso esperado. Qual ferramenta deve usar?",
@@ -73,6 +78,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-05",
+      "studyTopics": ["CLF-12"],
       "topic": "tecnologia",
       "type": "single",
       "text": "Um e-commerce recebe pedidos em picos. O sistema de checkout precisa depositar cada pedido em um serviço que retenha as mensagens até que os processadores possam buscá-las. Qual serviço atende diretamente a esse padrão?",
@@ -82,6 +88,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-06",
+      "studyTopics": ["CLF-05"],
       "topic": "seguranca",
       "type": "single",
       "text": "Uma instância Amazon EC2 foi encerrada. A equipe precisa identificar a identidade que fez a chamada de API `TerminateInstances` e o horário da chamada. Qual serviço fornece o registro dessa atividade?",
@@ -91,6 +98,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-07",
+      "studyTopics": ["CLF-02"],
       "topic": "conceitos",
       "type": "single",
       "text": "Uma empresa comprava servidores para análises que acontecem apenas alguns dias por mês. Agora ela usa instâncias Amazon EC2 On-Demand durante as análises e as encerra ao final. Qual mudança no modelo financeiro esse caso exemplifica?",
@@ -105,6 +113,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-08",
+      "studyTopics": ["CLF-08"],
       "topic": "tecnologia",
       "type": "single",
       "text": "O escritório de uma empresa precisa conectar sua rede inteira a uma Amazon VPC por túneis criptografados pela internet. A empresa quer usar a conexão de internet existente. Qual opção atende a esse requisito?",
@@ -114,6 +123,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-09",
+      "studyTopics": ["CLF-04"],
       "topic": "seguranca",
       "type": "single",
       "text": "Uma aplicação em uma instância Amazon EC2 precisa ler arquivos de um bucket Amazon S3 privado. A equipe quer conceder somente as permissões de leitura necessárias e usar credenciais temporárias gerenciadas para a aplicação. Qual abordagem atende a esses requisitos?",
@@ -128,6 +138,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-10",
+      "studyTopics": ["CLF-07"],
       "topic": "tecnologia",
       "type": "single",
       "text": "Cada imagem enviada a um bucket Amazon S3 precisa acionar uma rotina de redimensionamento que dura poucos segundos. Os uploads são irregulares. A equipe quer executar código em resposta aos eventos sem manter um serviço de processamento em execução contínua. Qual serviço deve usar?",
@@ -142,6 +153,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-11",
+      "studyTopics": ["CLF-02"],
       "topic": "conceitos",
       "type": "single",
       "text": "Uma equipe revisa a utilização dos recursos toda semana para reduzir a fatura da AWS, mantendo as metas de desempenho e disponibilidade. Qual pilar do AWS Well-Architected Framework está mais diretamente associado a esse objetivo?",
@@ -151,6 +163,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-12",
+      "studyTopics": ["CLF-14"],
       "topic": "custos",
       "type": "single",
       "text": "O responsável financeiro quer receber uma notificação se o gasto mensal projetado da conta AWS ultrapassar o limite que ele definiu. Qual serviço permite configurar esse aviso?",
@@ -160,6 +173,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-13",
+      "studyTopics": ["CLF-05"],
       "topic": "seguranca",
       "type": "single",
       "text": "Uma aplicação publicada por meio do Amazon CloudFront recebe solicitações HTTP de origens que a equipe quer bloquear. Qual serviço permite definir regras de filtragem por endereço IP para essas solicitações?",
@@ -169,6 +183,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-14",
+      "studyTopics": ["CLF-10"],
       "topic": "tecnologia",
       "type": "single",
       "text": "Uma loja precisa armazenar seu catálogo em um banco NoSQL gerenciado. A aplicação consulta produtos pelo identificador e a demanda varia muito ao longo do dia. Qual serviço é mais adequado como banco principal para esse padrão de acesso?",
@@ -178,6 +193,7 @@ ExamSim.register({
     },
     {
       "id": "CLF-DIAG-15",
+      "studyTopics": ["CLF-02"],
       "topic": "conceitos",
       "type": "single",
       "text": "Uma empresa pretende mover uma aplicação local para o Amazon EC2 mantendo seu sistema operacional e a arquitetura existente. A modernização será avaliada depois da mudança. Qual estratégia de migração o caso descreve?",

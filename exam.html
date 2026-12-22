@@ -747,6 +747,17 @@ kbd { display: inline-block; min-width: 22px; padding: 2px 7px; border-radius: 6
 .study-checklist-head a, .study-domain-head small { font-size: .83rem; }
 .study-domain-head small { color: var(--muted); }
 .study-domain { padding: clamp(12px, 2vw, 20px); }
+.study-review { padding: clamp(12px, 2vw, 20px); border-inline-start: 3px solid var(--primary); }
+.study-review h3 { margin-bottom: 4px; }
+.study-review > a { display: inline-block; margin-top: 8px; font-size: .88rem; font-weight: 600; }
+.study-review-list { margin-top: 8px; padding-inline-start: 1.3rem; }
+.study-review-list li + li { border-top: 1px solid var(--border); }
+.study-review-list li::marker { color: var(--muted); font-size: .84rem; }
+.study-review-item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 3px; color: var(--text); text-decoration: none; font-size: .88rem; }
+.study-review-item:hover strong { text-decoration: underline; }
+.study-review-item .study-topic-id { margin-inline-end: 5px; }
+.study-review-count { color: var(--muted); white-space: nowrap; }
+.study-review-status { margin-top: 8px; font-size: .84rem; }
 .study-topics, .study-mock-list { list-style: none; }
 .study-topics { margin-top: 10px; }
 .study-topics li + li, .study-mock-list li + li { border-top: 1px solid var(--border); }
@@ -852,7 +863,7 @@ kbd { display: inline-block; min-width: 22px; padding: 2px 7px; border-radius: 6
 <input type="file" id="import-file" accept=".json,application/json" class="hidden">
 
 <script>
-window.ExamCatalogDefault = [{"file":"ai-realtest","path":"ai-realtest.exam","id":"ai-realtest","title":"Intelligenza artificiale — Test completo","description":"Ottanta domande sull'intelligenza artificiale: storia, machine learning, reti neurali, modelli linguistici, visione, dati e MLOps, etica e normativa, hardware. Mix di scelta singola e multipla, vero/falso, ordinamento, abbinamento, risposte numeriche e scenari.","code":"AI-80","version":"v1.0","questionCount":80,"topicCount":8},{"file":"cinema-realtest","path":"exams/cinema-realtest.exam","id":"cinema-realtest","title":"Cinema degli ultimi 50 anni — Test completo","description":"Ottanta domande sulla filmografia dal 1976 a oggi: premi e festival, registi, attori, blockbuster e franchise, animazione, cinema italiano, colonne sonore e industria. Mix di scelta singola e multipla, vero/falso, ordinamento, abbinamento, risposte numeriche e scenari.","code":"CINE-80","version":"v1.0","questionCount":80,"topicCount":8},{"file":"clf-c02-diagnostico-01","path":"exams/clf-c02-diagnostico-01.exam","id":"clf-c02-diagnostico-01","title":"Simulado diagnóstico CLF-C02","description":"Questionário inicial. Responda às 15 questões sem consulta. Tempo sugerido de 30 minutos.","code":"CLF-C02 · Diagnóstico","version":"1.0","questionCount":15,"topicCount":4,"featured":true},{"file":"clf-c02-reforco-01","path":"exams/clf-c02-reforco-01.exam","id":"clf-c02-reforco-01","title":"Questionário de reforço CLF-C02","description":"Questionário mais recente. Pratique os cinco pontos retomados após o diagnóstico.","code":"CLF-C02 · Reforço","version":"1.0","questionCount":5,"topicCount":3,"featured":true},{"file":"clf-c02-semana-01","path":"exams/clf-c02-semana-01.exam","id":"clf-c02-semana-01","title":"Simulado CLF-C02 · Semana 1","description":"30 questões inéditas de valor da nuvem, infraestrutura global, Well-Architected, migração, AWS CAF e economia de nuvem. Correção comentada ao final.","code":"CLF-C02 · Semana 1","version":"1.0","questionCount":30,"topicCount":4,"featured":true},{"file":"demo","path":"exams/demo.exam","id":"demo","title":{"en":"Engine Demo — all question types","it":"Demo del motore — tutti i tipi di domanda"},"description":{"en":"A tiny exam that shows every question type, localized content, difficulty levels and custom modes.","it":"Un piccolo esame che mostra ogni tipo di domanda, contenuti localizzati, livelli di difficoltà e modalità personalizzate."},"code":"DEMO","version":"1.0","questionCount":15,"topicCount":3},{"file":"dva-c03-diagnostico-01","path":"exams/dva-c03-diagnostico-01.exam","id":"dva-c03-diagnostico-01","title":"Simulado diagnóstico DVA-C03","description":"Responda a 23 questões sem consulta em até 45 minutos. Use os acertos por domínio e os IDs indicados na correção para priorizar sua revisão no plano de estudos.","code":"DVA-C03 · Diagnóstico","version":"1.0","questionCount":23,"topicCount":4,"featured":true},{"file":"saa-c03-diagnostico-01","path":"exams/saa-c03-diagnostico-01.exam","id":"saa-c03-diagnostico-01","title":"Simulado diagnóstico SAA-C03","description":"Responda a 23 questões sem consulta em até 45 minutos. Use os acertos por domínio e os IDs indicados na correção para priorizar sua revisão no plano de estudos.","code":"SAA-C03 · Diagnóstico","version":"1.0","questionCount":23,"topicCount":4,"featured":true}];
+window.ExamCatalogDefault = [{"file":"ai-realtest","path":"ai-realtest.exam","id":"ai-realtest","title":"Intelligenza artificiale — Test completo","description":"Ottanta domande sull'intelligenza artificiale: storia, machine learning, reti neurali, modelli linguistici, visione, dati e MLOps, etica e normativa, hardware. Mix di scelta singola e multipla, vero/falso, ordinamento, abbinamento, risposte numeriche e scenari.","code":"AI-80","version":"v1.0","questionCount":80,"topicCount":8},{"file":"cinema-realtest","path":"exams/cinema-realtest.exam","id":"cinema-realtest","title":"Cinema degli ultimi 50 anni — Test completo","description":"Ottanta domande sulla filmografia dal 1976 a oggi: premi e festival, registi, attori, blockbuster e franchise, animazione, cinema italiano, colonne sonore e industria. Mix di scelta singola e multipla, vero/falso, ordinamento, abbinamento, risposte numeriche e scenari.","code":"CINE-80","version":"v1.0","questionCount":80,"topicCount":8},{"file":"clf-c02-diagnostico-01","path":"exams/clf-c02-diagnostico-01.exam","id":"clf-c02-diagnostico-01","title":"Simulado diagnóstico CLF-C02","description":"Questionário inicial. Responda às 15 questões sem consulta. Tempo sugerido de 30 minutos.","code":"CLF-C02 · Diagnóstico","version":"1.0","questionCount":15,"topicCount":4,"featured":true,"studyDiagnostic":{"track":"CLF-C02","mode":"questionario","topicIdsByQuestion":{"CLF-DIAG-01":["CLF-01"],"CLF-DIAG-02":["CLF-03"],"CLF-DIAG-03":["CLF-09"],"CLF-DIAG-04":["CLF-14"],"CLF-DIAG-05":["CLF-12"],"CLF-DIAG-06":["CLF-05"],"CLF-DIAG-07":["CLF-02"],"CLF-DIAG-08":["CLF-08"],"CLF-DIAG-09":["CLF-04"],"CLF-DIAG-10":["CLF-07"],"CLF-DIAG-11":["CLF-02"],"CLF-DIAG-12":["CLF-14"],"CLF-DIAG-13":["CLF-05"],"CLF-DIAG-14":["CLF-10"],"CLF-DIAG-15":["CLF-02"]}}},{"file":"clf-c02-reforco-01","path":"exams/clf-c02-reforco-01.exam","id":"clf-c02-reforco-01","title":"Questionário de reforço CLF-C02","description":"Questionário mais recente. Pratique os cinco pontos retomados após o diagnóstico.","code":"CLF-C02 · Reforço","version":"1.0","questionCount":5,"topicCount":3,"featured":true},{"file":"clf-c02-semana-01","path":"exams/clf-c02-semana-01.exam","id":"clf-c02-semana-01","title":"Simulado CLF-C02 · Semana 1","description":"30 questões inéditas de valor da nuvem, infraestrutura global, Well-Architected, migração, AWS CAF e economia de nuvem. Correção comentada ao final.","code":"CLF-C02 · Semana 1","version":"1.0","questionCount":30,"topicCount":4,"featured":true},{"file":"demo","path":"exams/demo.exam","id":"demo","title":{"en":"Engine Demo — all question types","it":"Demo del motore — tutti i tipi di domanda"},"description":{"en":"A tiny exam that shows every question type, localized content, difficulty levels and custom modes.","it":"Un piccolo esame che mostra ogni tipo di domanda, contenuti localizzati, livelli di difficoltà e modalità personalizzate."},"code":"DEMO","version":"1.0","questionCount":15,"topicCount":3},{"file":"dva-c03-diagnostico-01","path":"exams/dva-c03-diagnostico-01.exam","id":"dva-c03-diagnostico-01","title":"Simulado diagnóstico DVA-C03","description":"Responda a 23 questões sem consulta em até 45 minutos. Use os acertos por domínio e os IDs indicados na correção para priorizar sua revisão no plano de estudos.","code":"DVA-C03 · Diagnóstico","version":"1.0","questionCount":23,"topicCount":4,"featured":true,"studyDiagnostic":{"track":"DVA-C03","mode":"questionario","topicIdsByQuestion":{"DVA-DIAG-01":["DVA-01"],"DVA-DIAG-02":["DVA-02"],"DVA-DIAG-03":["DVA-03"],"DVA-DIAG-04":["DVA-04"],"DVA-DIAG-05":["DVA-02"],"DVA-DIAG-06":["DVA-03"],"DVA-DIAG-07":["DVA-02"],"DVA-DIAG-08":["DVA-05"],"DVA-DIAG-09":["DVA-05"],"DVA-DIAG-10":["DVA-06"],"DVA-DIAG-11":["DVA-06"],"DVA-DIAG-12":["DVA-07"],"DVA-DIAG-13":["DVA-07"],"DVA-DIAG-14":["DVA-08"],"DVA-DIAG-15":["DVA-08"],"DVA-DIAG-16":["DVA-09"],"DVA-DIAG-17":["DVA-09"],"DVA-DIAG-18":["DVA-10"],"DVA-DIAG-19":["DVA-11"],"DVA-DIAG-20":["DVA-11"],"DVA-DIAG-21":["DVA-12"],"DVA-DIAG-22":["DVA-13"],"DVA-DIAG-23":["DVA-13"]}}},{"file":"saa-c03-diagnostico-01","path":"exams/saa-c03-diagnostico-01.exam","id":"saa-c03-diagnostico-01","title":"Simulado diagnóstico SAA-C03","description":"Responda a 23 questões sem consulta em até 45 minutos. Use os acertos por domínio e os IDs indicados na correção para priorizar sua revisão no plano de estudos.","code":"SAA-C03 · Diagnóstico","version":"1.0","questionCount":23,"topicCount":4,"featured":true,"studyDiagnostic":{"track":"SAA-C03","mode":"questionario","topicIdsByQuestion":{"SAA-DIAG-01":["SAA-01"],"SAA-DIAG-02":["SAA-02"],"SAA-DIAG-03":["SAA-03"],"SAA-DIAG-04":["SAA-03"],"SAA-DIAG-05":["SAA-02"],"SAA-DIAG-06":["SAA-02"],"SAA-DIAG-07":["SAA-01","SAA-03"],"SAA-DIAG-08":["SAA-04"],"SAA-DIAG-09":["SAA-05"],"SAA-DIAG-10":["SAA-05"],"SAA-DIAG-11":["SAA-04"],"SAA-DIAG-12":["SAA-06"],"SAA-DIAG-13":["SAA-06"],"SAA-DIAG-14":["SAA-07"],"SAA-DIAG-15":["SAA-08"],"SAA-DIAG-16":["SAA-09"],"SAA-DIAG-17":["SAA-09"],"SAA-DIAG-18":["SAA-10"],"SAA-DIAG-19":["SAA-11"],"SAA-DIAG-20":["SAA-11"],"SAA-DIAG-21":["SAA-12"],"SAA-DIAG-22":["SAA-12"],"SAA-DIAG-23":["SAA-13"]}}}];
 </script>
 <script>
 (function () {
@@ -1072,6 +1083,16 @@ Object.assign(App.I18N, {
     studyPlanCount: '{done} de {total} tópicos concluídos',
     studyPlanNext: 'Próximo tópico',
     studyPlanComplete: 'Todos os tópicos desta trilha foram concluídos.',
+    studyReviewTitle: 'Prioridades de revisão',
+    studyReviewSource: 'Último diagnóstico · {date} · {correct}/{total} acertos',
+    studyReviewStart: 'Conclua o diagnóstico desta trilha para ver o que revisar primeiro.',
+    studyReviewOpen: 'Abrir diagnóstico',
+    studyReviewNoErrors: 'Nenhuma resposta errada nesta tentativa.',
+    studyReviewNoDetails: 'Esta tentativa foi salva sem os detalhes das respostas.',
+    studyReviewBlank: '{n} em branco',
+    studyReviewUnmapped: 'Questões com erro sem tópico associado: {n}.',
+    studyReviewOneError: '1 erro',
+    studyReviewErrors: '{n} erros',
     studyPlanMocks: 'Simulados da trilha',
     studyPlanNoMocks: 'Ainda não há simulados desta trilha na biblioteca.',
     studyPlanNoAttempts: 'Sem tentativas registradas',
@@ -3541,6 +3562,43 @@ App.studyTracks = [
         ]
     },
 ];
+
+/* Review priorities use submitted attempts and the question IDs saved in their answers. */
+App.studyReview = function (track, catalog, storage) {
+    let attempt = null;
+    let topicIdsByQuestion;
+    for (const exam of catalog) {
+        const diagnostic = exam.studyDiagnostic;
+        if (diagnostic?.track !== track.code) continue;
+        for (const candidate of storage.listAttempts(exam.id)) {
+            if (candidate.mode !== diagnostic.mode || candidate.studyMode) continue;
+            if (!attempt || candidate.ts >= attempt.ts) {
+                attempt = candidate;
+                topicIdsByQuestion = diagnostic.topicIdsByQuestion;
+            }
+        }
+    }
+    if (!attempt) return null;
+
+    const topics = track.groups.flatMap(group => group.topics);
+    const counts = new Map(topics.map(topic => [topic.id, 0]));
+    const answers = Array.isArray(attempt.answers) ? attempt.answers : [];
+    let blank = 0;
+    let unmapped = 0;
+    for (const [questionId, correct, , answered] of answers) {
+        if (!answered) { blank++; continue; }
+        if (correct) continue;
+        const mapped = topicIdsByQuestion?.[questionId];
+        const ids = new Set(Array.isArray(mapped) ? mapped.filter(id => counts.has(id)) : []);
+        if (!ids.size) unmapped++;
+        for (const id of ids) counts.set(id, counts.get(id) + 1);
+    }
+
+    const priorities = topics.map(topic => ({ topic, errors: counts.get(topic.id) }))
+        .filter(item => item.errors > 0)
+        .sort((a, b) => b.errors - a.errors);
+    return { attempt, priorities, blank, unmapped, hasDetails: answers.length > 0 };
+};
 
 /* A practice session: items, answers, timers, scoring. No DOM, fully serializable. */
 App.Session = (function () {
@@ -6093,6 +6151,54 @@ App.ui = {};
                 icon('next')) : el('p', { class: 'hint', text: App.t('studyPlanComplete') }));
     }
 
+    function openExamLink(exam, ...children) {
+        return el('a', {
+            href: '?content=' + encodeURIComponent(exam.file),
+            onclick: event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                App.ui.gotoExam(exam.file);
+            }
+        }, ...children);
+    }
+
+    function renderReview(track) {
+        const catalog = App.loader.baseCatalog();
+        const review = App.studyReview(track, catalog, App.storage);
+        const heading = el('h3', { id: 'study-review-title', text: App.t('studyReviewTitle') });
+        const panel = el('section', { class: 'card study-review', 'aria-labelledby': heading.id }, heading);
+        if (!review) {
+            const exam = catalog.find(item => item.studyDiagnostic?.track === track.code);
+            panel.appendChild(el('p', { class: 'hint', text: App.t('studyReviewStart') }));
+            if (exam) panel.appendChild(openExamLink(exam, App.t('studyReviewOpen')));
+            return panel;
+        }
+
+        const date = new Date(review.attempt.ts).toLocaleDateString(App.lang);
+        const result = App.t('studyReviewSource', { ...review.attempt, date });
+        panel.appendChild(el('p', { class: 'hint', text: review.blank ? result + ' · ' + App.t('studyReviewBlank', { n: review.blank }) : result }));
+        if (!review.hasDetails) {
+            panel.appendChild(el('p', { class: 'study-review-status', text: App.t('studyReviewNoDetails') }));
+        } else if (review.priorities.length) {
+            panel.appendChild(el('ol', { class: 'study-review-list' }, review.priorities.map(({ topic, errors }) => {
+                const target = 'study-topic-' + topic.id;
+                const count = errors === 1 ? App.t('studyReviewOneError') : App.t('studyReviewErrors', { n: errors });
+                return el('li', {}, el('a', {
+                    class: 'study-review-item',
+                    href: '#' + target,
+                    onclick: event => { event.preventDefault(); $(target).focus(); }
+                }, el('span', {}, el('span', { class: 'study-topic-id', text: topic.id }), ' ', el('strong', { text: topic.title })),
+                el('small', { class: 'study-review-count', text: count })));
+            })));
+        } else if (!review.unmapped) {
+            panel.appendChild(el('p', { class: 'study-review-status', text: App.t('studyReviewNoErrors') }));
+        }
+        if (review.unmapped) {
+            panel.appendChild(el('p', { class: 'hint study-review-status', text: App.t('studyReviewUnmapped', { n: review.unmapped }) }));
+        }
+        return panel;
+    }
+
     function renderMocks(track) {
         const sources = App.discovery.done ? App.loader.catalog() : [...App.loader.baseCatalog(), ...App.library.list()];
         const exams = new Map(sources.map(exam => [exam.id || exam.file, exam]));
@@ -6105,14 +6211,7 @@ App.ui = {};
             const attempts = App.storage.listAttempts(id);
             const last = attempts.reduce((latest, attempt) => !latest || attempt.ts >= latest.ts ? attempt : latest, null);
             const result = last ? App.t('studyPlanLastAttempt', last) : App.t('studyPlanNoAttempts');
-            const link = el('a', {
-                href: '?content=' + encodeURIComponent(exam.file),
-                onclick: event => {
-                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                    event.preventDefault();
-                    App.ui.gotoExam(exam.file);
-                }
-            }, el('span', { text: App.loc(exam.title) || exam.file }), icon('next', 16));
+            const link = openExamLink(exam, el('span', { text: App.loc(exam.title) || exam.file }), icon('next', 16));
             list.appendChild(el('li', {}, link, el('p', { class: 'hint', text: result })));
         }
         return el('section', { class: 'card study-aside-card' },
@@ -6210,6 +6309,7 @@ App.ui = {};
                     el('div', { class: 'study-checklist-head' },
                         el('h2', { id: 'study-track-title', text: track.title }),
                         el('a', { href: track.guide, text: App.t('studyPlanGuide') })),
+                    renderReview(track),
                     track.groups.map(group => renderGroup(group, current, updateProgress))),
                 el('aside', { class: 'study-aside' }, next, renderMocks(track), renderSchedule(track))));
         updateProgress();

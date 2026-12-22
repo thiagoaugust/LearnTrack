@@ -33,6 +33,7 @@ async function runStudyDiagnostic({ p, check, runAll, URL_BASE }, code) {
     await p.click('#brand-link');
     await p.click('#study-plan-btn');
     check('the plan shows the result', /23\/23 acertos.*100%/.test(await p.locator('.study-mock-list').innerText()));
+    check('a perfect diagnostic has no review priorities', /Nenhuma resposta errada/.test(await p.locator('.study-review').innerText()));
 }
 
 module.exports = {
@@ -140,6 +141,36 @@ module.exports = {
 
     'DVA-C03 diagnostic is linked to the study plan and records its result': ctx => runStudyDiagnostic(ctx, 'DVA-C03'),
     'SAA-C03 diagnostic is linked to the study plan and records its result': ctx => runStudyDiagnostic(ctx, 'SAA-C03'),
+
+    'study review updates from a submitted diagnostic and jumps to the topic': async ({ p, check, URL_BASE }) => {
+        await fresh(p, URL_BASE);
+        await p.click('#study-plan-btn');
+        const review = p.locator('.study-review');
+        await review.getByRole('link', { name: 'Abrir diagnóstico' }).click();
+        await p.waitForSelector('#start-btn');
+        await p.click('#start-btn');
+        const { wrong, topic } = await p.evaluate(() => {
+            const { state, loader } = ExamSim.App;
+            const question = state.session.item();
+            const diagnostic = loader.baseCatalog().find(exam => exam.id === state.exam.id).studyDiagnostic;
+            return {
+                wrong: question.options.findIndex((_, index) => !question.answer.includes(index)),
+                topic: diagnostic.topicIdsByQuestion[question.uid][0]
+            };
+        });
+        await p.locator('#q-body .option-card').nth(wrong).click();
+        await p.click('#finish-btn');
+        await p.click('#submit-btn');
+        await p.click('#return-btn');
+        await p.click('#study-plan-btn');
+        const row = review.locator('.study-review-item');
+        check('only the answered mistake becomes a priority', await row.count() === 1 && /1 erro/.test(await row.innerText()));
+        check('the remaining questions are shown as blank', /14 em branco/.test(await review.innerText()));
+        await row.click();
+        check('the priority focuses the corresponding checklist item', await p.evaluate(() => document.activeElement.id) === 'study-topic-' + topic);
+        await p.click('#study-track-DVA-C03');
+        check('another track starts without review history', await review.getByRole('link', { name: 'Abrir diagnóstico' }).isVisible());
+    },
 
     'full run of each bundled exam (single/multiple)': async ({ p, check, runAll, URL_BASE }) => {
         for (const name of ['ai-realtest', 'cinema-realtest']) {

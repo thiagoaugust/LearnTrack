@@ -15,12 +15,21 @@ function buildCatalog() {
         const description = legacy ? data.config.subtitle : data.description;
         const questions = (data.questions || []);
         const topics = new Set(questions.map(q => q.topic));
+        const diagnostic = data.studyDiagnostic;
+        const studyDiagnostic = diagnostic ? {
+            track: diagnostic.track,
+            mode: diagnostic.mode,
+            topicIdsByQuestion: Object.fromEntries(questions
+                .filter(q => Array.isArray(q.studyTopics) && q.studyTopics.length)
+                .map(q => [String(q.uid ?? q.id), q.studyTopics]))
+        } : undefined;
         return {
             file: name, path: path.relative(ROOT, file).split(path.sep).join('/'),
             id: (legacy ? name : (data.id || name)), title: title || name, description: description || '',
             code: legacy ? data.config.examCode : data.code, version: legacy ? data.config.version : data.version,
             questionCount: questions.length, topicCount: topics.size,
-            featured: data.featured === true ? true : undefined
+            featured: data.featured === true ? true : undefined,
+            studyDiagnostic
         };
     }).filter(Boolean);
 }

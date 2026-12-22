@@ -7,6 +7,7 @@ ExamSim.register({
   "code": "SAA-C03 · Diagnóstico",
   "version": "1.0",
   "featured": true,
+  "studyDiagnostic": {"track": "SAA-C03", "mode": "questionario"},
   "settings": { "shuffleOptions": true },
   "topics": {
     "seguras": "Arquiteturas seguras",
@@ -28,6 +29,7 @@ ExamSim.register({
   "questions": [
     {
       "id": "SAA-DIAG-01",
+      "studyTopics": ["SAA-01"],
       "topic": "seguras",
       "type": "single",
       "text": "Uma aplicação na conta B precisa ler objetos do prefixo relatorios/ de um bucket privado na conta A. A equipe de governança exige que a aplicação assuma uma role criada na conta A, use credenciais temporárias e tenha acesso somente ao prefixo. Qual configuração atende ao requisito?",
@@ -42,6 +44,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-02",
+      "studyTopics": ["SAA-02"],
       "topic": "seguras",
       "type": "multiple",
       "text": "Instâncias de uma VPC acessam objetos em um bucket S3 privado na mesma Região. O acesso deve seguir um caminho privado. A política do bucket deve recusar acesso aos objetos quando a solicitação vier por um caminho diferente do endpoint aprovado, mesmo com credenciais válidas. Quais ações atendem ao requisito? Selecione duas alternativas.",
@@ -57,6 +60,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-03",
+      "studyTopics": ["SAA-03"],
       "topic": "seguras",
       "type": "single",
       "text": "Uma aplicação web usa um Application Load Balancer público. A equipe quer usar um certificado gerenciado no listener público e criptografar tanto a conexão do cliente ao balanceador quanto a do balanceador aos servidores. Os servidores podem aceitar HTTPS. Qual configuração atende aos requisitos?",
@@ -71,6 +75,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-04",
+      "studyTopics": ["SAA-03"],
       "topic": "seguras",
       "type": "single",
       "text": "Uma empresa armazena documentos no S3. Ela quer criptografia automática no upload e precisa administrar a política da chave, controlar quem pode usá-la e auditar o uso da chave pelo AWS CloudTrail. A operação deve ficar a cargo do serviço, sem criptografia manual pelos clientes. Qual configuração atende ao cenário?",
@@ -85,6 +90,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-05",
+      "studyTopics": ["SAA-02"],
       "topic": "seguras",
       "type": "single",
       "text": "Um site distribui arquivos estáticos públicos pelo CloudFront. Os visitantes devem acessar os arquivos pelo endereço da distribuição, enquanto o bucket S3 de origem precisa continuar privado, com S3 Block Public Access. Como configurar a origem?",
@@ -99,6 +105,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-06",
+      "studyTopics": ["SAA-02"],
       "topic": "seguras",
       "type": "multiple",
       "text": "Uma aplicação tem um ALB público, servidores EC2 em sub-redes privadas e um banco RDS privado. Cada camada tem seu próprio security group. O ALB já aceita HTTPS dos clientes, e o tráfego de saída entre as camadas já está permitido. Quais regras de entrada permitem somente o fluxo necessário nas duas conexões internas? Selecione duas alternativas.",
@@ -114,6 +121,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-07",
+      "studyTopics": ["SAA-01", "SAA-03"],
       "topic": "seguras",
       "type": "multiple",
       "text": "Uma aplicação executada no ECS Fargate usa uma credencial de banco em tempo de execução. A credencial deve ficar fora da imagem, ter rotação configurável e ser lida somente pelas tarefas dessa aplicação. O código obterá o valor por uma chamada ao serviço de segredos. Quais ações atendem ao cenário? Selecione duas alternativas.",
@@ -129,6 +137,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-08",
+      "studyTopics": ["SAA-04"],
       "topic": "resilientes",
       "type": "single",
       "text": "Uma API recebe pedidos durante picos, mas os workers conseguem processar apenas uma quantidade limitada por minuto. A resposta da API pode indicar que o processamento está pendente. Pedidos que falham repetidamente devem ser separados para investigação. Qual desenho atende a essas condições?",
@@ -143,6 +152,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-09",
+      "studyTopics": ["SAA-05"],
       "topic": "resilientes",
       "type": "single",
       "text": "Uma aplicação web sem estado roda em EC2. Ela deve continuar aceitando tráfego após a perda de uma Availability Zone, sem reconfigurar o cliente. Duas AZs estão disponíveis e a capacidade planejada em cada uma suporta a carga mínima exigida. Qual topologia atende ao requisito?",
@@ -157,6 +167,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-10",
+      "studyTopics": ["SAA-05"],
       "topic": "resilientes",
       "type": "single",
       "text": "Uma aplicação usa Amazon RDS e precisa recuperar as gravações automaticamente se a AZ da instância de banco de dados primária ficar indisponível. A aplicação deve continuar usando o mesmo endpoint de conexão após o failover. Qual configuração atende ao requisito?",
@@ -171,6 +182,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-11",
+      "studyTopics": ["SAA-04"],
       "topic": "resilientes",
       "type": "single",
       "text": "Um site armazena os carrinhos temporários apenas na memória do servidor EC2. Mesmo com afinidade de sessão, alguns clientes perdem o carrinho quando a instância é substituída. A aplicação só precisa recuperar o carrinho pela chave da sessão. Qual mudança permite que qualquer instância continue o atendimento?",
@@ -185,6 +197,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-12",
+      "studyTopics": ["SAA-06"],
       "topic": "resilientes",
       "type": "single",
       "text": "Uma empresa replica os dados para uma Região de recuperação. Nessa Região, ela quer manter uma versão completa da aplicação já capaz de atender carga reduzida e aumentar a capacidade durante o failover. A Região secundária deve ficar fora do tráfego normal dos clientes. Qual estratégia descreve o desenho?",
@@ -199,6 +212,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-13",
+      "studyTopics": ["SAA-06"],
       "topic": "resilientes",
       "type": "single",
       "text": "Às 14h, um erro da aplicação excluiu vários registros de um banco RDS. A equipe detectou a exclusão às 16h. Os backups automáticos estão habilitados, e a versão atual tem gravações legítimas feitas após as 14h. Qual recuperação preserva essas gravações e permite recuperar os registros excluídos?",
@@ -213,6 +227,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-14",
+      "studyTopics": ["SAA-07"],
       "topic": "desempenho",
       "type": "single",
       "text": "Uma equipe de computação de alto desempenho usa vários nós Linux para processar em paralelo um conjunto de dados no S3. O aplicativo espera montar um sistema de arquivos POSIX, demanda alta vazão agregada e quer importar dados de um repositório S3 sem manter scripts de cópia por nó. Qual serviço atende diretamente a esse padrão?",
@@ -227,6 +242,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-15",
+      "studyTopics": ["SAA-08"],
       "topic": "desempenho",
       "type": "multiple",
       "text": "Uma API sem estado roda como serviço ECS no Fargate atrás de um ALB. Um pico previsível começa às 9h; testes mostram que as novas tarefas demoram alguns minutos até ficarem prontas. Fora desse período, ainda há aumentos de demanda sem horário fixo. A equipe quer ter capacidade pronta antes do pico e ajustar o número de tarefas ao tráfego real. Quais ações combinam esses objetivos? Selecione duas alternativas.",
@@ -242,6 +258,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-16",
+      "studyTopics": ["SAA-09"],
       "topic": "desempenho",
       "type": "single",
       "text": "Um RDS PostgreSQL atende transações e relatórios que fazem consultas SQL pesadas. Os relatórios toleram algum atraso e a equipe consegue usar um endpoint separado para essas leituras. Qual mudança reduz a carga de leitura na instância primária, mantendo as gravações nela?",
@@ -256,6 +273,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-17",
+      "studyTopics": ["SAA-09"],
       "topic": "desempenho",
       "type": "single",
       "text": "Uma API calcula um resumo usando várias consultas SQL. Durante picos, ela recalcula o mesmo resumo para os mesmos parâmetros milhares de vezes. O sistema tolera dados com até um minuto de atraso. Qual desenho reduz o número de cálculos e consultas sem substituir o banco relacional?",
@@ -270,6 +288,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-18",
+      "studyTopics": ["SAA-10"],
       "topic": "desempenho",
       "type": "single",
       "text": "Um jogo usa UDP. O serviço está atrás de um Network Load Balancer em cada uma de duas Regiões. Os clientes precisam de um conjunto fixo de endereços IP para configurar firewalls e de roteamento para um endpoint regional saudável. Qual solução atende ao requisito?",
@@ -284,6 +303,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-19",
+      "studyTopics": ["SAA-11"],
       "topic": "custo",
       "type": "single",
       "text": "Uma empresa tem um consumo de computação mínimo previsível ao longo do ano. Ela planeja mudar famílias EC2, migrar parte da carga para Fargate e usar outra Região. A empresa aceita assumir um compromisso de gasto por hora e quer que o mesmo compromisso acompanhe essas mudanças. Qual opção oferece essa flexibilidade?",
@@ -298,6 +318,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-20",
+      "studyTopics": ["SAA-11"],
       "topic": "custo",
       "type": "multiple",
       "text": "Uma equipe executa lotes esporádicos de processamento com prazo flexível. Os jobs podem parar e continuar a partir de um checkpoint. A equipe quer reduzir o custo computacional e preservar o trabalho já feito quando uma instância é interrompida de forma definitiva. Quais ações atendem ao cenário? Selecione duas alternativas.",
@@ -313,6 +334,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-21",
+      "studyTopics": ["SAA-12"],
       "topic": "custo",
       "type": "single",
       "text": "Uma empresa retém arquivos de auditoria de vários megabytes por sete anos. Cada arquivo costuma ser consultado uma vez por ano, mas o download deve poder começar em milissegundos, sem aguardar uma restauração. Os dados precisam ficar armazenados em múltiplas AZs. Qual classe do S3 foi projetada para reduzir o custo de armazenamento nesse perfil de arquivo raro com acesso imediato?",
@@ -327,6 +349,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-22",
+      "studyTopics": ["SAA-12"],
       "topic": "custo",
       "type": "single",
       "text": "Uma nova tabela DynamoDB atende uma aplicação pequena com dias sem requisições e picos difíceis de prever. A equipe quer pagar pelas requisições de leitura e gravação efetivamente executadas e dispensar a definição de capacidade provisionada. Qual opção deve escolher?",
@@ -341,6 +364,7 @@ ExamSim.register({
     },
     {
       "id": "SAA-DIAG-23",
+      "studyTopics": ["SAA-13"],
       "topic": "custo",
       "type": "single",
       "text": "Instâncias em sub-redes privadas usam NAT Gateway para acessar APIs externas e transferir grandes arquivos para um bucket S3 na mesma Região. A maior parte dos bytes processados pelo NAT vem do S3. A equipe precisa manter a saída para APIs públicas. Qual mudança remove o processamento pelo NAT do caminho para o S3?",

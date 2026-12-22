@@ -67,6 +67,17 @@
 .study-checklist-head a, .study-domain-head small { font-size: .83rem; }
 .study-domain-head small { color: var(--muted); }
 .study-domain { padding: clamp(12px, 2vw, 20px); }
+.study-review { padding: clamp(12px, 2vw, 20px); border-inline-start: 3px solid var(--primary); }
+.study-review h3 { margin-bottom: 4px; }
+.study-review > a { display: inline-block; margin-top: 8px; font-size: .88rem; font-weight: 600; }
+.study-review-list { margin-top: 8px; padding-inline-start: 1.3rem; }
+.study-review-list li + li { border-top: 1px solid var(--border); }
+.study-review-list li::marker { color: var(--muted); font-size: .84rem; }
+.study-review-item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 3px; color: var(--text); text-decoration: none; font-size: .88rem; }
+.study-review-item:hover strong { text-decoration: underline; }
+.study-review-item .study-topic-id { margin-inline-end: 5px; }
+.study-review-count { color: var(--muted); white-space: nowrap; }
+.study-review-status { margin-top: 8px; font-size: .84rem; }
 .study-topics, .study-mock-list { list-style: none; }
 .study-topics { margin-top: 10px; }
 .study-topics li + li, .study-mock-list li + li { border-top: 1px solid var(--border); }

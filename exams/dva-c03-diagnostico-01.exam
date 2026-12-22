@@ -7,6 +7,7 @@ ExamSim.register({
   "code": "DVA-C03 · Diagnóstico",
   "version": "1.0",
   "featured": true,
+  "studyDiagnostic": {"track": "DVA-C03", "mode": "questionario"},
   "settings": { "shuffleOptions": true },
   "topics": {
     "desenvolvimento": "Desenvolvimento com serviços AWS",
@@ -28,6 +29,7 @@ ExamSim.register({
   "questions": [
     {
       "id": "DVA-DIAG-01",
+      "studyTopics": ["DVA-01"],
       "topic": "desenvolvimento",
       "type": "single",
       "text": "Um cliente repete a chamada de criação de pedido se perder a resposta HTTP. Cada tentativa do mesmo pedido leva a mesma chave de idempotência. Criar o pedido consiste em inserir um único item no DynamoDB. Duas tentativas simultâneas precisam resultar em um único pedido, e a segunda deve conseguir recuperar o pedido existente. Qual abordagem atende a esses requisitos?",
@@ -42,6 +44,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-02",
+      "studyTopics": ["DVA-02"],
       "topic": "desenvolvimento",
       "type": "multiple",
       "text": "Uma Lambda consome uma fila SQS Standard em lotes. Nove registros de um lote foram processados e o décimo falhou. A equipe quer que, nesse caso, a integração tente processar novamente apenas o registro que falhou. Quais mudanças atendem ao requisito? Selecione duas alternativas.",
@@ -57,6 +60,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-03",
+      "studyTopics": ["DVA-03"],
       "topic": "desenvolvimento",
       "type": "single",
       "text": "Uma tabela DynamoDB usa pedidoId como chave de partição. Uma nova tela precisa listar os pedidos de um cliente específico em um intervalo de datas. A tela tolera consistência eventual, e a chave da tabela atual precisa ser mantida. Qual solução permite atender o novo acesso com Query e uma condição de intervalo?",
@@ -71,6 +75,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-04",
+      "studyTopics": ["DVA-04"],
       "topic": "desenvolvimento",
       "type": "single",
       "text": "Uma ferramenta de desenvolvimento assistido por IA propõe reescrever um consumidor de eventos para reduzir chamadas a um serviço externo. O contrato exige que entregas duplicadas causem um único efeito e que erros transitórios sejam recuperáveis. Qual revisão dá evidência mais direta de que a alteração preserva o contrato?",
@@ -85,6 +90,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-05",
+      "studyTopics": ["DVA-02"],
       "topic": "desenvolvimento",
       "type": "single",
       "text": "Um serviço já publica eventos de pedido em um barramento do EventBridge. Um novo consumidor processa mensagens a partir de uma fila SQS e deve receber somente os eventos PedidoCancelado publicados pelo serviço de pedidos. A equipe quer preservar o produtor e filtrar antes de enfileirar. O que deve configurar?",
@@ -99,6 +105,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-06",
+      "studyTopics": ["DVA-03"],
       "topic": "desenvolvimento",
       "type": "single",
       "text": "Um bucket S3 sem versionamento contém arquivos temporários no prefixo tmp/ e relatórios permanentes em outros prefixos. A equipe quer expirar automaticamente só os temporários após 30 dias, sem manter um processo agendado que liste e exclua objetos. Qual opção atende ao requisito?",
@@ -113,6 +120,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-07",
+      "studyTopics": ["DVA-02"],
       "topic": "desenvolvimento",
       "type": "single",
       "text": "Um serviço invoca uma Lambda de forma assíncrona com InvocationType Event. Depois que as tentativas de execução se esgotam, a equipe quer encaminhar para SQS um registro que inclua os dados da solicitação e o contexto da falha da invocação. Qual configuração atende ao requisito?",
@@ -127,6 +135,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-08",
+      "studyTopics": ["DVA-05"],
       "topic": "seguranca",
       "type": "single",
       "text": "Usuários fazem login em um Amazon Cognito user pool e enviam um access token à rota de uma HTTP API no API Gateway. A equipe quer que o gateway valide o emissor e o público esperado do JWT antes de chamar a Lambda. Qual abordagem atende ao requisito?",
@@ -141,6 +150,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-09",
+      "studyTopics": ["DVA-05"],
       "topic": "seguranca",
       "type": "single",
       "text": "Depois de autorizar um cliente, uma API precisa permitir o download direto de um único objeto privado no S3 por até cinco minutos. O cliente faz o download com o navegador, e o bucket deve permanecer privado. Qual abordagem entrega o arquivo com esses limites?",
@@ -155,6 +165,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-10",
+      "studyTopics": ["DVA-06"],
       "topic": "seguranca",
       "type": "single",
       "text": "Uma aplicação Lambda usa uma senha para se conectar a um banco RDS compatível com a rotação gerenciada no Secrets Manager. A senha deve ser rotacionada periodicamente e a função deve usar a credencial atual sem republicar o código. Qual implementação atende ao requisito?",
@@ -169,6 +180,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-11",
+      "studyTopics": ["DVA-06"],
       "topic": "seguranca",
       "type": "multiple",
       "text": "Uma equipe controla os uploads para um bucket S3 privado de documentos. Cada upload deve viajar por HTTPS e cada novo objeto deve ser criptografado em repouso com uma chave KMS gerenciada pela equipe. Os clientes deixam a escolha da criptografia do objeto para o bucket. Quais controles configuram esses dois requisitos? Selecione duas alternativas.",
@@ -184,6 +196,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-12",
+      "studyTopics": ["DVA-07"],
       "topic": "seguranca",
       "type": "multiple",
       "text": "Uma aplicação resume chamados usando o Amazon Bedrock. A política proíbe enviar e-mails e CPFs reais no prompt e gravar prompts ou respostas completos nos logs. A operação ainda precisa observar latência, falhas e o identificador da solicitação. Quais mudanças atendem à política? Selecione duas alternativas.",
@@ -199,6 +212,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-13",
+      "studyTopics": ["DVA-07"],
       "topic": "seguranca",
       "type": "single",
       "text": "Um assistente de atendimento pode consultar pedidos e propor cancelamentos. A política permite que cada operador veja somente os pedidos de sua unidade e exige confirmação humana antes de efetivar qualquer cancelamento. Onde a aplicação deve impor esses controles?",
@@ -213,6 +227,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-14",
+      "studyTopics": ["DVA-08"],
       "topic": "testes-deploy",
       "type": "single",
       "text": "O pipeline publica uma imagem no Amazon ECR e a equipe aprova essa imagem em homologação. Tags como latest podem ser reatribuídas. A produção deve usar exatamente a imagem aprovada, inclusive se a tag mudar entre a aprovação e o deploy. Qual referência deve entrar na definição da tarefa do ECS?",
@@ -227,6 +242,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-15",
+      "studyTopics": ["DVA-08"],
       "topic": "testes-deploy",
       "type": "single",
       "text": "A mesma versão do código de uma Lambda é promovida de homologação para produção. Cada ambiente tem sua própria função e fila SQS. A equipe quer usar o mesmo pacote ZIP e configurar a URL da fila de cada ambiente durante o deploy. Qual abordagem preserva a promoção do mesmo artefato?",
@@ -241,6 +257,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-16",
+      "studyTopics": ["DVA-09"],
       "topic": "testes-deploy",
       "type": "single",
       "text": "Uma Lambda processa um evento do SQS e deve retornar os identificadores das mensagens inválidas. Uma regressão ocorre apenas quando Records contém uma mensagem válida e uma mensagem com corpo inválido. Qual estratégia reproduz a regressão localmente no caminho do handler com a estrutura de evento esperada?",
@@ -255,6 +272,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-17",
+      "studyTopics": ["DVA-09"],
       "topic": "testes-deploy",
       "type": "single",
       "text": "Uma ferramenta de IA gerou testes unitários que simulam todas as chamadas ao DynamoDB. O risco da próxima versão é que a role de execução da função implantada fique sem permissão para gravar na tabela real. Qual teste complementa melhor os testes gerados?",
@@ -269,6 +287,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-18",
+      "studyTopics": ["DVA-10"],
       "topic": "testes-deploy",
       "type": "multiple",
       "text": "Clientes chamam uma Lambda por um alias de produção. A equipe precisa encaminhar inicialmente apenas 10% do tráfego à nova versão, promover o restante depois de uma janela definida e voltar à anterior se o alarme de erros disparar nessa janela. Quais configurações atendem a esses requisitos com AWS SAM e CodeDeploy? Selecione duas alternativas.",
@@ -284,6 +303,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-19",
+      "studyTopics": ["DVA-11"],
       "topic": "diagnostico-otimizacao",
       "type": "single",
       "text": "Três funções gravam logs JSON no CloudWatch Logs com o mesmo campo requestId para uma solicitação. A equipe tem o valor desse campo e quer reconstruir a sequência dos registros das últimas duas horas em todos os grupos relevantes. Qual ação atende ao objetivo?",
@@ -298,6 +318,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-20",
+      "studyTopics": ["DVA-11"],
       "topic": "diagnostico-otimizacao",
       "type": "single",
       "text": "Uma rota chama a Lambda de pagamentos, que consulta o DynamoDB e chama um serviço externo. Os traces distribuídos já capturam as duas chamadas. O p95 da rota aumentou. Para uma solicitação lenta, que evidência indica mais diretamente qual chamada contribuiu para a latência?",
@@ -312,6 +333,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-21",
+      "studyTopics": ["DVA-12"],
       "topic": "diagnostico-otimizacao",
       "type": "single",
       "text": "Um deploy com AWS SAM falhou durante a atualização de uma stack CloudFormation. O pipeline registrou UPDATE_ROLLBACK_COMPLETE e a versão anterior continua processando requisições. Onde a equipe pode identificar primeiro qual recurso falhou e o motivo informado durante a atualização?",
@@ -326,6 +348,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-22",
+      "studyTopics": ["DVA-13"],
       "topic": "diagnostico-otimizacao",
       "type": "single",
       "text": "Uma API chama uma Lambda por um alias. Durante um pico previsível, a latência cresce principalmente em invocações com inicialização do ambiente, enquanto as invocações em ambientes já inicializados atendem ao objetivo. A equipe quer preparar capacidade inicializada antecipadamente. Qual ajuste é mais direto?",
@@ -340,6 +363,7 @@ ExamSim.register({
     },
     {
       "id": "DVA-DIAG-23",
+      "studyTopics": ["DVA-13"],
       "topic": "diagnostico-otimizacao",
       "type": "multiple",
       "text": "Uma Lambda recebe mensagens de duas filas SQS Standard por mapeamentos separados. Picos da fila A sobrecarregam o sistema que recebe suas chamadas. A equipe quer limitar a concorrência da fila A sem impor o mesmo limite à fila B e medir o impacto na espera da fila A. Quais ações atendem aos requisitos? Selecione duas alternativas.",

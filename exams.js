@@ -32,7 +32,58 @@ window.ExamCatalog = [
     "version": "1.0",
     "questionCount": 15,
     "topicCount": 4,
-    "featured": true
+    "featured": true,
+    "studyDiagnostic": {
+      "track": "CLF-C02",
+      "mode": "questionario",
+      "topicIdsByQuestion": {
+        "CLF-DIAG-01": [
+          "CLF-01"
+        ],
+        "CLF-DIAG-02": [
+          "CLF-03"
+        ],
+        "CLF-DIAG-03": [
+          "CLF-09"
+        ],
+        "CLF-DIAG-04": [
+          "CLF-14"
+        ],
+        "CLF-DIAG-05": [
+          "CLF-12"
+        ],
+        "CLF-DIAG-06": [
+          "CLF-05"
+        ],
+        "CLF-DIAG-07": [
+          "CLF-02"
+        ],
+        "CLF-DIAG-08": [
+          "CLF-08"
+        ],
+        "CLF-DIAG-09": [
+          "CLF-04"
+        ],
+        "CLF-DIAG-10": [
+          "CLF-07"
+        ],
+        "CLF-DIAG-11": [
+          "CLF-02"
+        ],
+        "CLF-DIAG-12": [
+          "CLF-14"
+        ],
+        "CLF-DIAG-13": [
+          "CLF-05"
+        ],
+        "CLF-DIAG-14": [
+          "CLF-10"
+        ],
+        "CLF-DIAG-15": [
+          "CLF-02"
+        ]
+      }
+    }
   },
   {
     "file": "clf-c02-reforco-01",
@@ -85,7 +136,82 @@ window.ExamCatalog = [
     "version": "1.0",
     "questionCount": 23,
     "topicCount": 4,
-    "featured": true
+    "featured": true,
+    "studyDiagnostic": {
+      "track": "DVA-C03",
+      "mode": "questionario",
+      "topicIdsByQuestion": {
+        "DVA-DIAG-01": [
+          "DVA-01"
+        ],
+        "DVA-DIAG-02": [
+          "DVA-02"
+        ],
+        "DVA-DIAG-03": [
+          "DVA-03"
+        ],
+        "DVA-DIAG-04": [
+          "DVA-04"
+        ],
+        "DVA-DIAG-05": [
+          "DVA-02"
+        ],
+        "DVA-DIAG-06": [
+          "DVA-03"
+        ],
+        "DVA-DIAG-07": [
+          "DVA-02"
+        ],
+        "DVA-DIAG-08": [
+          "DVA-05"
+        ],
+        "DVA-DIAG-09": [
+          "DVA-05"
+        ],
+        "DVA-DIAG-10": [
+          "DVA-06"
+        ],
+        "DVA-DIAG-11": [
+          "DVA-06"
+        ],
+        "DVA-DIAG-12": [
+          "DVA-07"
+        ],
+        "DVA-DIAG-13": [
+          "DVA-07"
+        ],
+        "DVA-DIAG-14": [
+          "DVA-08"
+        ],
+        "DVA-DIAG-15": [
+          "DVA-08"
+        ],
+        "DVA-DIAG-16": [
+          "DVA-09"
+        ],
+        "DVA-DIAG-17": [
+          "DVA-09"
+        ],
+        "DVA-DIAG-18": [
+          "DVA-10"
+        ],
+        "DVA-DIAG-19": [
+          "DVA-11"
+        ],
+        "DVA-DIAG-20": [
+          "DVA-11"
+        ],
+        "DVA-DIAG-21": [
+          "DVA-12"
+        ],
+        "DVA-DIAG-22": [
+          "DVA-13"
+        ],
+        "DVA-DIAG-23": [
+          "DVA-13"
+        ]
+      }
+    }
   },
   {
     "file": "saa-c03-diagnostico-01",
@@ -97,6 +223,82 @@ window.ExamCatalog = [
     "version": "1.0",
     "questionCount": 23,
     "topicCount": 4,
-    "featured": true
+    "featured": true,
+    "studyDiagnostic": {
+      "track": "SAA-C03",
+      "mode": "questionario",
+      "topicIdsByQuestion": {
+        "SAA-DIAG-01": [
+          "SAA-01"
+        ],
+        "SAA-DIAG-02": [
+          "SAA-02"
+        ],
+        "SAA-DIAG-03": [
+          "SAA-03"
+        ],
+        "SAA-DIAG-04": [
+          "SAA-03"
+        ],
+        "SAA-DIAG-05": [
+          "SAA-02"
+        ],
+        "SAA-DIAG-06": [
+          "SAA-02"
+        ],
+        "SAA-DIAG-07": [
+          "SAA-01",
+          "SAA-03"
+        ],
+        "SAA-DIAG-08": [
+          "SAA-04"
+        ],
+        "SAA-DIAG-09": [
+          "SAA-05"
+        ],
+        "SAA-DIAG-10": [
+          "SAA-05"
+        ],
+        "SAA-DIAG-11": [
+          "SAA-04"
+        ],
+        "SAA-DIAG-12": [
+          "SAA-06"
+        ],
+        "SAA-DIAG-13": [
+          "SAA-06"
+        ],
+        "SAA-DIAG-14": [
+          "SAA-07"
+        ],
+        "SAA-DIAG-15": [
+          "SAA-08"
+        ],
+        "SAA-DIAG-16": [
+          "SAA-09"
+        ],
+        "SAA-DIAG-17": [
+          "SAA-09"
+        ],
+        "SAA-DIAG-18": [
+          "SAA-10"
+        ],
+        "SAA-DIAG-19": [
+          "SAA-11"
+        ],
+        "SAA-DIAG-20": [
+          "SAA-11"
+        ],
+        "SAA-DIAG-21": [
+          "SAA-12"
+        ],
+        "SAA-DIAG-22": [
+          "SAA-12"
+        ],
+        "SAA-DIAG-23": [
+          "SAA-13"
+        ]
+      }
+    }
   }
 ];

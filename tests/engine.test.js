@@ -219,6 +219,45 @@ test('study plan: backups preserve the latest mark or undo for each topic', () =
     assert.equal(source.getStudyProgress()['DVA-01'].done, true);
 });
 
+test('study review: each bundled diagnostic maps its questions to topics in its track', () => {
+    const catalog = require('../tools/make-manifest.js').buildCatalog();
+    for (const track of App.studyTracks) {
+        const entry = catalog.find(exam => exam.studyDiagnostic?.track === track.code);
+        assert.ok(entry, track.code);
+        const { mode, topicIdsByQuestion } = entry.studyDiagnostic;
+        const exam = loadExamFile(entry.file + '.exam');
+        assert.ok(exam.modes.some(item => item.id === mode && item.exam));
+        assert.equal(Object.keys(topicIdsByQuestion).length, exam.questions.length);
+        const topicIds = new Set(track.groups.flatMap(group => group.topics.map(topic => topic.id)));
+        for (const ids of Object.values(topicIdsByQuestion)) {
+            assert.ok(ids.length && ids.every(id => topicIds.has(id)), ids.join(', '));
+        }
+    }
+});
+
+test('study review: ranks errors from the latest diagnostic, including questions with two topics', () => {
+    const catalog = require('../tools/make-manifest.js').buildCatalog();
+    const track = App.studyTracks.find(track => track.code === 'SAA-C03');
+    const storage = App.createStorage(App.memoryBackend());
+    const id = 'saa-c03-diagnostico-01';
+    assert.equal(App.studyReview(track, catalog, storage), null);
+    storage.addAttempt(id, { id: 'latest', ts: 30, mode: 'questionario', answers: [
+        ['SAA-DIAG-02', 0, 1, 1], ['SAA-DIAG-05', 0, 1, 1], ['SAA-DIAG-07', 0, 1, 1],
+        ['SAA-DIAG-22', 0, 0, 0], ['SAA-DIAG-23', 1, 1, 1]
+    ] });
+    storage.addAttempt(id, { id: 'older', ts: 20, mode: 'questionario', answers: [['SAA-DIAG-19', 0, 2, 1]] });
+    storage.addAttempt(id, { id: 'practice', ts: 40, mode: 'mistakes', answers: [['SAA-DIAG-19', 0, 2, 1]] });
+    storage.addAttempt(id, { id: 'guided', ts: 50, mode: 'questionario', studyMode: true, answers: [['SAA-DIAG-19', 0, 2, 1]] });
+    storage.addAttempt('dva-c03-diagnostico-01', { id: 'other-track', ts: 60, mode: 'questionario', answers: [['DVA-DIAG-01', 0, 2, 1]] });
+
+    const review = App.studyReview(track, catalog, storage);
+    assert.equal(review.attempt.id, 'latest');
+    assert.deepEqual(Array.from(review.priorities, item => [item.topic.id, item.errors]),
+        [['SAA-02', 2], ['SAA-01', 1], ['SAA-03', 1]]);
+    assert.equal(review.blank, 1);
+    assert.equal(review.unmapped, 0);
+});
+
 test('storage: survives corrupted data and old versions', () => {
     const be = App.memoryBackend();
     be.setItem('examsim:v2', '{not json');
