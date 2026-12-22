@@ -1,0 +1,357 @@
+// ExamSim exam file (format 2). Original questions aligned to the AWS SAA-C03 exam guide.
+ExamSim.register({
+  "format": 2,
+  "id": "saa-c03-diagnostico-01",
+  "title": "Simulado diagnóstico SAA-C03",
+  "description": "Responda a 23 questões sem consulta em até 45 minutos. Use os acertos por domínio e os IDs indicados na correção para priorizar sua revisão no plano de estudos.",
+  "code": "SAA-C03 · Diagnóstico",
+  "version": "1.0",
+  "featured": true,
+  "settings": { "shuffleOptions": true },
+  "topics": {
+    "seguras": "Arquiteturas seguras",
+    "resilientes": "Arquiteturas resilientes",
+    "desempenho": "Arquiteturas de alto desempenho",
+    "custo": "Arquiteturas com custo otimizado"
+  },
+  "modes": [
+    {
+      "id": "questionario",
+      "name": "Diagnóstico completo",
+      "selection": "balanced",
+      "exam": true,
+      "count": 23,
+      "timeSec": 2700,
+      "scoring": { "partialCredit": false, "wrongPenalty": 0, "unansweredPenalty": 0 }
+    }
+  ],
+  "questions": [
+    {
+      "id": "SAA-DIAG-01",
+      "topic": "seguras",
+      "type": "single",
+      "text": "Uma aplicação na conta B precisa ler objetos do prefixo relatorios/ de um bucket privado na conta A. A equipe de governança exige que a aplicação assuma uma role criada na conta A, use credenciais temporárias e tenha acesso somente ao prefixo. Qual configuração atende ao requisito?",
+      "options": [
+        "Permitir s3:GetObject para o prefixo na role da aplicação na conta B e manter o bucket privado, sem configurar acesso entre contas.",
+        "Criar na conta A uma role que confie na role da aplicação na conta B, conceder à role da conta A a leitura do prefixo e autorizar a chamada sts:AssumeRole na conta B.",
+        "Criar na conta B uma role com leitura de todo o bucket e confiar nas identidades IAM da conta A.",
+        "Conceder à role da aplicação acesso direto aos objetos via política do bucket, mantendo as chamadas sob a identidade da conta B."
+      ],
+      "answer": [1],
+      "explanation": "A política de confiança da role na conta A define quem pode assumi-la. A política de permissões dessa role limita a leitura ao prefixo, e a role da conta B precisa de autorização para chamar AssumeRole. Uma política de bucket pode conceder acesso direto entre contas, mas a chamada nesse modelo continua com a identidade da conta B.\n\n**Revisão no plano** · SAA-01 — Acesso aos recursos."
+    },
+    {
+      "id": "SAA-DIAG-02",
+      "topic": "seguras",
+      "type": "multiple",
+      "text": "Instâncias de uma VPC acessam objetos em um bucket S3 privado na mesma Região. O acesso deve seguir um caminho privado. A política do bucket deve recusar acesso aos objetos quando a solicitação vier por um caminho diferente do endpoint aprovado, mesmo com credenciais válidas. Quais ações atendem ao requisito? Selecione duas alternativas.",
+      "options": [
+        "Usar um NAT Gateway e limitar o acesso ao endereço público de saída do NAT.",
+        "Adicionar ao bucket uma permissão para o prefixo apenas com base na role das instâncias.",
+        "Criar um gateway endpoint para S3 e associá-lo às tabelas de rotas das sub-redes que hospedam a aplicação.",
+        "Criar um gateway endpoint para DynamoDB e usar a mesma tabela de rotas para encaminhar tráfego do S3.",
+        "Aplicar à política do bucket uma negação explícita das operações de objeto quando aws:SourceVpce for diferente do ID do endpoint aprovado."
+      ],
+      "answer": [2, 4],
+      "explanation": "O gateway endpoint fornece um caminho privado da VPC até o S3. A condição aws:SourceVpce permite que a política do bucket imponha o caminho autorizado além dos controles de identidade. Permitir apenas a role da aplicação, por si só, deixa o caminho de rede fora da decisão.\n\n**Revisão no plano** · SAA-02 — Isolamento e controles de rede. [Políticas de bucket para endpoints de VPC](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html)"
+    },
+    {
+      "id": "SAA-DIAG-03",
+      "topic": "seguras",
+      "type": "single",
+      "text": "Uma aplicação web usa um Application Load Balancer público. A equipe quer usar um certificado gerenciado no listener público e criptografar tanto a conexão do cliente ao balanceador quanto a do balanceador aos servidores. Os servidores podem aceitar HTTPS. Qual configuração atende aos requisitos?",
+      "options": [
+        "Listener HTTPS com certificado do ACM e target group HTTPS.",
+        "Listener HTTPS com certificado do ACM e target group HTTP.",
+        "Listener HTTP com redirecionamento no destino e target group HTTPS.",
+        "Listener HTTP, target group HTTP e volumes criptografados nos servidores."
+      ],
+      "answer": [0],
+      "explanation": "O listener HTTPS protege a conexão com o cliente. Um target group HTTPS faz o ALB estabelecer outra conexão criptografada com os servidores. A criptografia dos volumes atende a dados em repouso.\n\n**Revisão no plano** · SAA-03 — Proteção de dados."
+    },
+    {
+      "id": "SAA-DIAG-04",
+      "topic": "seguras",
+      "type": "single",
+      "text": "Uma empresa armazena documentos no S3. Ela quer criptografia automática no upload e precisa administrar a política da chave, controlar quem pode usá-la e auditar o uso da chave pelo AWS CloudTrail. A operação deve ficar a cargo do serviço, sem criptografia manual pelos clientes. Qual configuração atende ao cenário?",
+      "options": [
+        "Configurar SSE-S3 como criptografia padrão e usar a política do bucket para administrar a chave.",
+        "Configurar SSE-C e pedir que cada cliente forneça a chave que administra em cada operação.",
+        "Criptografar cada objeto no cliente com uma chave gerenciada pelo código da aplicação.",
+        "Configurar SSE-KMS como criptografia padrão, usando uma chave gerenciada pelo cliente no AWS KMS."
+      ],
+      "answer": [3],
+      "explanation": "SSE-KMS realiza a criptografia no lado do serviço. Com uma chave gerenciada pelo cliente, a equipe controla a política da chave e pode inspecionar operações do KMS registradas no CloudTrail. SSE-S3 usa chaves gerenciadas pelo S3, e SSE-C exige que o cliente forneça a chave.\n\n**Revisão no plano** · SAA-03 — Proteção de dados."
+    },
+    {
+      "id": "SAA-DIAG-05",
+      "topic": "seguras",
+      "type": "single",
+      "text": "Um site distribui arquivos estáticos públicos pelo CloudFront. Os visitantes devem acessar os arquivos pelo endereço da distribuição, enquanto o bucket S3 de origem precisa continuar privado, com S3 Block Public Access. Como configurar a origem?",
+      "options": [
+        "Usar o endpoint de site do S3 como origem e adicionar um Origin Access Control a esse endpoint.",
+        "Usar uma origem S3 com Origin Access Control e autorizar somente a distribuição na política do bucket.",
+        "Usar o endpoint de site do S3 como origem pública e exigir URLs assinadas apenas na distribuição CloudFront.",
+        "Usar o bucket privado como origem e configurar uma política de cache do CloudFront que conceda permissão de leitura dos objetos."
+      ],
+      "answer": [1],
+      "explanation": "O Origin Access Control assina as requisições à origem S3. A política do bucket pode permitir leitura à distribuição específica, preservando o bloqueio de acesso público. O endpoint de site do S3 é tratado como origem personalizada e fica fora do suporte a OAC para S3.\n\n**Revisão no plano** · SAA-02 — Isolamento e controles de rede. [Proteção de uma origem S3 no CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)"
+    },
+    {
+      "id": "SAA-DIAG-06",
+      "topic": "seguras",
+      "type": "multiple",
+      "text": "Uma aplicação tem um ALB público, servidores EC2 em sub-redes privadas e um banco RDS privado. Cada camada tem seu próprio security group. O ALB já aceita HTTPS dos clientes, e o tráfego de saída entre as camadas já está permitido. Quais regras de entrada permitem somente o fluxo necessário nas duas conexões internas? Selecione duas alternativas.",
+      "options": [
+        "No security group da aplicação, permitir a porta do aplicativo a partir do security group do ALB.",
+        "No security group do banco, permitir a porta do banco a partir do security group do ALB.",
+        "No security group da aplicação, permitir a porta do aplicativo a partir de todo o CIDR da VPC.",
+        "No security group do banco, permitir a porta do banco a partir do security group da aplicação.",
+        "No security group do banco, permitir a porta do banco a partir das faixas públicas dos clientes."
+      ],
+      "answer": [0, 3],
+      "explanation": "O tráfego segue ALB, aplicação e banco. A referência ao security group da camada anterior autoriza a origem esperada em cada salto, mesmo quando as instâncias mudam de endereço. Usar todo o CIDR permite que outras interfaces da VPC também acessem a porta.\n\n**Revisão no plano** · SAA-02 — Isolamento e controles de rede. [Security groups do Application Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html)"
+    },
+    {
+      "id": "SAA-DIAG-07",
+      "topic": "seguras",
+      "type": "multiple",
+      "text": "Uma aplicação executada no ECS Fargate usa uma credencial de banco em tempo de execução. A credencial deve ficar fora da imagem, ter rotação configurável e ser lida somente pelas tarefas dessa aplicação. O código obterá o valor por uma chamada ao serviço de segredos. Quais ações atendem ao cenário? Selecione duas alternativas.",
+      "options": [
+        "Gravar o valor no Dockerfile em uma etapa de build e inserir a rotação no pipeline da imagem.",
+        "Guardar a credencial no AWS Secrets Manager e configurar a rotação do segredo para o banco.",
+        "Conceder GetSecretValue para o segredo à role de execução usada pelo agente do ECS para baixar imagens.",
+        "Distribuir a credencial por um parâmetro de texto simples e usar a tag da imagem para controlar quem pode lê-lo.",
+        "Conceder GetSecretValue para esse segredo à role de tarefa usada pelo código da aplicação."
+      ],
+      "answer": [1, 4],
+      "explanation": "O Secrets Manager armazena e pode rotacionar a credencial. Quando o código chama a API do Secrets Manager, a role de tarefa é a identidade relevante. A role de execução atende ações feitas pelo ECS em nome da tarefa, como download de imagens.\n\n**Revisão no plano** · SAA-01 — Acesso aos recursos e SAA-03 — Proteção de dados."
+    },
+    {
+      "id": "SAA-DIAG-08",
+      "topic": "resilientes",
+      "type": "single",
+      "text": "Uma API recebe pedidos durante picos, mas os workers conseguem processar apenas uma quantidade limitada por minuto. A resposta da API pode indicar que o processamento está pendente. Pedidos que falham repetidamente devem ser separados para investigação. Qual desenho atende a essas condições?",
+      "options": [
+        "Esperar a conclusão do worker na chamada HTTP e estender o timeout da API durante picos.",
+        "Publicar diretamente em um tópico SNS que invoca os workers, mantendo a taxa de processamento vinculada ao pico de chegada.",
+        "Gravar os pedidos em uma fila SQS e usar workers consumidores, com uma DLQ associada à política de redrive.",
+        "Encaminhar as requisições a um load balancer e usar afinidade de sessão para distribuir as novas tentativas."
+      ],
+      "answer": [2],
+      "explanation": "O SQS armazena o trabalho pendente e permite que os consumidores processem de acordo com sua capacidade. A política de redrive separa mensagens que atingem o limite de recebimentos. Aumentar o timeout mantém a dependência síncrona entre o cliente e o worker.\n\n**Revisão no plano** · SAA-04 — Desacoplamento e componentes sem estado."
+    },
+    {
+      "id": "SAA-DIAG-09",
+      "topic": "resilientes",
+      "type": "single",
+      "text": "Uma aplicação web sem estado roda em EC2. Ela deve continuar aceitando tráfego após a perda de uma Availability Zone, sem reconfigurar o cliente. Duas AZs estão disponíveis e a capacidade planejada em cada uma suporta a carga mínima exigida. Qual topologia atende ao requisito?",
+      "options": [
+        "Um ALB com sub-redes nas duas AZs e um Auto Scaling group com instâncias saudáveis distribuídas entre elas.",
+        "Um ALB nas duas AZs e um Auto Scaling group limitado à AZ primária para reduzir a latência.",
+        "Um ALB e duas instâncias na mesma AZ, com failover entre as instâncias usando regras de health check.",
+        "Um Auto Scaling group nas duas AZs e uma única instância proxy na AZ primária como ponto de entrada."
+      ],
+      "answer": [0],
+      "explanation": "Distribuir o balanceador e os destinos pelas duas AZs permite que o ALB continue enviando tráfego às instâncias saudáveis na zona restante. As outras opções deixam a entrada ou toda a capacidade da aplicação dependente de uma única AZ.\n\n**Revisão no plano** · SAA-05 — Alta disponibilidade."
+    },
+    {
+      "id": "SAA-DIAG-10",
+      "topic": "resilientes",
+      "type": "single",
+      "text": "Uma aplicação usa Amazon RDS e precisa recuperar as gravações automaticamente se a AZ da instância de banco de dados primária ficar indisponível. A aplicação deve continuar usando o mesmo endpoint de conexão após o failover. Qual configuração atende ao requisito?",
+      "options": [
+        "Criar uma réplica de leitura em outra AZ e promovê-la manualmente se ocorrer falha.",
+        "Programar snapshots diários e restaurar o snapshot mais recente em outra AZ depois da falha.",
+        "Manter uma instância Single-AZ e aumentar a retenção dos backups automáticos.",
+        "Usar RDS Multi-AZ com standby síncrono em outra AZ e failover gerenciado."
+      ],
+      "answer": [3],
+      "explanation": "O deployment de instância RDS Multi-AZ replica para um standby em outra AZ e gerencia a troca da instância atendida pelo endpoint. A aplicação precisa restabelecer conexões interrompidas. A promoção manual de uma réplica cria uma instância com endpoint próprio.\n\n**Revisão no plano** · SAA-05 — Alta disponibilidade. [RDS Multi-AZ com uma instância standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html)"
+    },
+    {
+      "id": "SAA-DIAG-11",
+      "topic": "resilientes",
+      "type": "single",
+      "text": "Um site armazena os carrinhos temporários apenas na memória do servidor EC2. Mesmo com afinidade de sessão, alguns clientes perdem o carrinho quando a instância é substituída. A aplicação só precisa recuperar o carrinho pela chave da sessão. Qual mudança permite que qualquer instância continue o atendimento?",
+      "options": [
+        "Aumentar a duração do cookie de afinidade no ALB para manter o cliente na instância original.",
+        "Armazenar o carrinho pela chave de sessão em uma tabela DynamoDB compartilhada.",
+        "Persistir cada carrinho no volume local da instância e restaurar os volumes diariamente a partir de snapshots.",
+        "Manter o carrinho na memória e aumentar o período de drenagem do target group durante substituições."
+      ],
+      "answer": [1],
+      "explanation": "Ao externalizar o carrinho com uma chave de sessão, a aplicação pode atender a solicitação em qualquer instância. Afinidade e drenagem ajudam enquanto a instância existe, mas preservam a dependência do estado local durante uma falha abrupta.\n\n**Revisão no plano** · SAA-04 — Desacoplamento e componentes sem estado."
+    },
+    {
+      "id": "SAA-DIAG-12",
+      "topic": "resilientes",
+      "type": "single",
+      "text": "Uma empresa replica os dados para uma Região de recuperação. Nessa Região, ela quer manter uma versão completa da aplicação já capaz de atender carga reduzida e aumentar a capacidade durante o failover. A Região secundária deve ficar fora do tráfego normal dos clientes. Qual estratégia descreve o desenho?",
+      "options": [
+        "Backup e restore, com reconstrução da aplicação a partir dos backups após o incidente.",
+        "Pilot light, mantendo os componentes centrais de dados ativos e iniciando a camada que atende as requisições durante a recuperação.",
+        "Warm standby, com o ambiente secundário já funcional em escala reduzida e aumento de capacidade no failover.",
+        "Active-active, com tráfego normal distribuído entre a Região principal e a secundária."
+      ],
+      "answer": [2],
+      "explanation": "Warm standby mantém uma versão funcional e reduzida em operação na Região de recuperação. Pilot light exige iniciar ou implantar componentes adicionais antes de atender. Active-active já atende tráfego em mais de uma Região em situação normal.\n\n**Revisão no plano** · SAA-06 — Backup e recuperação. [Estratégias de recuperação da AWS](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)"
+    },
+    {
+      "id": "SAA-DIAG-13",
+      "topic": "resilientes",
+      "type": "single",
+      "text": "Às 14h, um erro da aplicação excluiu vários registros de um banco RDS. A equipe detectou a exclusão às 16h. Os backups automáticos estão habilitados, e a versão atual tem gravações legítimas feitas após as 14h. Qual recuperação preserva essas gravações e permite recuperar os registros excluídos?",
+      "options": [
+        "Restaurar para um ponto anterior às 14h em outra instância e recuperar apenas os registros excluídos.",
+        "Promover uma réplica de leitura quando ela já tiver aplicado a transação de exclusão e migrar as conexões de produção para ela.",
+        "Executar failover Multi-AZ para usar o standby como cópia histórica dos registros excluídos.",
+        "Restaurar um snapshot anterior ao incidente e substituir integralmente o banco ativo pela cópia."
+      ],
+      "answer": [0],
+      "explanation": "A recuperação para um ponto no tempo cria uma instância separada. A equipe pode confrontar a cópia com os dados atuais para recuperar apenas o que foi perdido. O standby e a réplica que já aplicaram a exclusão refletem o estado posterior à transação.\n\n**Revisão no plano** · SAA-06 — Backup e recuperação."
+    },
+    {
+      "id": "SAA-DIAG-14",
+      "topic": "desempenho",
+      "type": "single",
+      "text": "Uma equipe de computação de alto desempenho usa vários nós Linux para processar em paralelo um conjunto de dados no S3. O aplicativo espera montar um sistema de arquivos POSIX, demanda alta vazão agregada e quer importar dados de um repositório S3 sem manter scripts de cópia por nó. Qual serviço atende diretamente a esse padrão?",
+      "options": [
+        "EBS gp3 individual por nó, copiando manualmente os arquivos do S3 para cada volume.",
+        "FSx for Lustre com associação de repositório de dados para o bucket S3.",
+        "FSx for Windows File Server com compartilhamento SMB e cópia local do conjunto de dados.",
+        "Um bucket S3 consultado pelo SDK diretamente, mantendo as chamadas POSIX existentes no aplicativo."
+      ],
+      "answer": [1],
+      "explanation": "O FSx for Lustre oferece um sistema de arquivos paralelo de alto desempenho para cargas Linux e pode associar um repositório S3. Volumes individuais exigem distribuir os dados por nó. O SDK do S3 usa operações sobre objetos.\n\n**Revisão no plano** · SAA-07 — Armazenamento e transferência. [Repositórios de dados no FSx for Lustre](https://docs.aws.amazon.com/fsx/latest/LustreGuide/fsx-data-repositories.html)"
+    },
+    {
+      "id": "SAA-DIAG-15",
+      "topic": "desempenho",
+      "type": "multiple",
+      "text": "Uma API sem estado roda como serviço ECS no Fargate atrás de um ALB. Um pico previsível começa às 9h; testes mostram que as novas tarefas demoram alguns minutos até ficarem prontas. Fora desse período, ainda há aumentos de demanda sem horário fixo. A equipe quer ter capacidade pronta antes do pico e ajustar o número de tarefas ao tráfego real. Quais ações combinam esses objetivos? Selecione duas alternativas.",
+      "options": [
+        "Aumentar o timeout ocioso do ALB antes das 9h para disponibilizar mais tarefas.",
+        "Configurar scaling programado para elevar a capacidade mínima do serviço com antecedência suficiente antes das 9h.",
+        "Fixar o número de tarefas no máximo testado e desabilitar o ajuste automático pelo tráfego.",
+        "Configurar target tracking do serviço ECS com ALBRequestCountPerTarget como métrica.",
+        "Configurar um novo horário de deploy para reconstruir a imagem a cada vez que o volume de tráfego aumentar."
+      ],
+      "answer": [1, 3],
+      "explanation": "O ajuste programado antecipa a capacidade exigida pelo evento previsível. Target tracking ajusta o número de tarefas conforme a carga por destino varia, dentro dos limites configurados. O timeout do ALB altera conexões, enquanto o scaling altera a capacidade do serviço.\n\n**Revisão no plano** · SAA-08 — Compute e escalabilidade. [Target tracking para serviços ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-autoscaling-targettracking.html)"
+    },
+    {
+      "id": "SAA-DIAG-16",
+      "topic": "desempenho",
+      "type": "single",
+      "text": "Um RDS PostgreSQL atende transações e relatórios que fazem consultas SQL pesadas. Os relatórios toleram algum atraso e a equipe consegue usar um endpoint separado para essas leituras. Qual mudança reduz a carga de leitura na instância primária, mantendo as gravações nela?",
+      "options": [
+        "Usar um deployment de instância Multi-AZ com um standby e enviar os relatórios ao endpoint primário.",
+        "Criar um snapshot diário e executar os relatórios na instância primária logo após cada snapshot.",
+        "Redirecionar os relatórios para o endpoint primário e aumentar o timeout das consultas.",
+        "Criar uma réplica de leitura e direcionar as consultas dos relatórios ao endpoint da réplica."
+      ],
+      "answer": [3],
+      "explanation": "A réplica atende consultas de leitura separadamente e pode refletir as gravações com atraso, o que o cenário tolera. No deployment de instância Multi-AZ com um único standby, o standby serve para failover. Enviar os relatórios ao primário mantém a disputa por capacidade.\n\n**Revisão no plano** · SAA-09 — Bancos e caching. [Réplicas de leitura no Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html)"
+    },
+    {
+      "id": "SAA-DIAG-17",
+      "topic": "desempenho",
+      "type": "single",
+      "text": "Uma API calcula um resumo usando várias consultas SQL. Durante picos, ela recalcula o mesmo resumo para os mesmos parâmetros milhares de vezes. O sistema tolera dados com até um minuto de atraso. Qual desenho reduz o número de cálculos e consultas sem substituir o banco relacional?",
+      "options": [
+        "Usar ElastiCache como cache-aside, com a chave formada pelos parâmetros do resumo, TTL de até um minuto e preenchimento em caso de ausência.",
+        "Direcionar os relatórios a uma réplica de leitura e recalcular cada resumo a cada solicitação.",
+        "Criar uma segunda instância da aplicação e dividir as requisições sem compartilhar os resultados calculados.",
+        "Aumentar o período de retenção dos backups para disponibilizar os resumos recentes ao aplicativo."
+      ],
+      "answer": [0],
+      "explanation": "O cache por parâmetros permite reutilizar o resultado já calculado. O TTL limita o tempo de reutilização de uma entrada, e a aplicação busca e calcula o resumo quando a chave falta. A réplica distribui a carga de leitura, mas continua executando os cálculos repetidos.\n\n**Revisão no plano** · SAA-09 — Bancos e caching."
+    },
+    {
+      "id": "SAA-DIAG-18",
+      "topic": "desempenho",
+      "type": "single",
+      "text": "Um jogo usa UDP. O serviço está atrás de um Network Load Balancer em cada uma de duas Regiões. Os clientes precisam de um conjunto fixo de endereços IP para configurar firewalls e de roteamento para um endpoint regional saudável. Qual solução atende ao requisito?",
+      "options": [
+        "Usar uma distribuição CloudFront com os dois NLBs configurados em um grupo de origens.",
+        "Usar Route 53 com registros de latência apontando diretamente para os NLBs, mantendo a seleção regional no DNS do cliente.",
+        "Usar um AWS Global Accelerator padrão com listener UDP e os dois NLBs nos grupos de endpoints regionais.",
+        "Usar um Application Load Balancer em uma terceira Região como proxy de UDP para os dois NLBs."
+      ],
+      "answer": [2],
+      "explanation": "O Global Accelerator fornece endereços estáticos de entrada e encaminha UDP para endpoints regionais com base em saúde e roteamento. O Route 53 responde a consultas DNS. CloudFront e ALB trabalham com tráfego de aplicação HTTP(S).\n\n**Revisão no plano** · SAA-10 — Redes e ingestão de dados. [Como o Global Accelerator funciona](https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html)"
+    },
+    {
+      "id": "SAA-DIAG-19",
+      "topic": "custo",
+      "type": "single",
+      "text": "Uma empresa tem um consumo de computação mínimo previsível ao longo do ano. Ela planeja mudar famílias EC2, migrar parte da carga para Fargate e usar outra Região. A empresa aceita assumir um compromisso de gasto por hora e quer que o mesmo compromisso acompanhe essas mudanças. Qual opção oferece essa flexibilidade?",
+      "options": [
+        "EC2 Instance Savings Plans para uma família de instâncias em uma Região.",
+        "Compute Savings Plans, aplicado ao uso elegível de EC2 e Fargate.",
+        "Instâncias Reservadas Standard vinculadas à configuração da frota EC2 atual.",
+        "Reservar apenas capacidade EC2 com On-Demand Capacity Reservations nas AZs atuais."
+      ],
+      "answer": [1],
+      "explanation": "Compute Savings Plans pode acompanhar uso elegível entre famílias, Regiões e serviços como EC2 e Fargate. EC2 Instance Savings Plans restringe o benefício a uma família em uma Região. Uma Capacity Reservation atende à disponibilidade de capacidade.\n\n**Revisão no plano** · SAA-11 — Compute e modelos de preço. [Tipos de Savings Plans](https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html)"
+    },
+    {
+      "id": "SAA-DIAG-20",
+      "topic": "custo",
+      "type": "multiple",
+      "text": "Uma equipe executa lotes esporádicos de processamento com prazo flexível. Os jobs podem parar e continuar a partir de um checkpoint. A equipe quer reduzir o custo computacional e preservar o trabalho já feito quando uma instância é interrompida de forma definitiva. Quais ações atendem ao cenário? Selecione duas alternativas.",
+      "options": [
+        "Usar uma frota inteiramente On-Demand com checkpoints armazenados somente no disco local de cada instância.",
+        "Comprar uma reserva de capacidade EC2 durante todo o mês para garantir o menor preço por execução.",
+        "Executar os workers em EC2 Spot para aproveitar capacidade ociosa quando disponível.",
+        "Manter o checkpoint apenas em memória e iniciar o próximo worker a partir desse estado.",
+        "Gravar os checkpoints regularmente em armazenamento durável, como S3, e retomar pelo último checkpoint disponível."
+      ],
+      "answer": [2, 4],
+      "explanation": "Spot oferece capacidade com desconto sujeita a interrupções. Checkpoints externos sobrevivem à substituição do worker e limitam o volume de processamento que precisa ser refeito. Um checkpoint mantido apenas no worker desaparece quando ele é encerrado.\n\n**Revisão no plano** · SAA-11 — Compute e modelos de preço."
+    },
+    {
+      "id": "SAA-DIAG-21",
+      "topic": "custo",
+      "type": "single",
+      "text": "Uma empresa retém arquivos de auditoria de vários megabytes por sete anos. Cada arquivo costuma ser consultado uma vez por ano, mas o download deve poder começar em milissegundos, sem aguardar uma restauração. Os dados precisam ficar armazenados em múltiplas AZs. Qual classe do S3 foi projetada para reduzir o custo de armazenamento nesse perfil de arquivo raro com acesso imediato?",
+      "options": [
+        "S3 Glacier Flexible Retrieval.",
+        "S3 One Zone-Infrequent Access.",
+        "S3 Glacier Deep Archive.",
+        "S3 Glacier Instant Retrieval."
+      ],
+      "answer": [3],
+      "explanation": "S3 Glacier Instant Retrieval combina armazenamento em múltiplas AZs com acesso em milissegundos para arquivos raramente consultados. Flexible Retrieval e Deep Archive exigem uma etapa de restauração. One Zone-IA usa uma única AZ.\n\n**Revisão no plano** · SAA-12 — Custos de armazenamento e bancos. [Classes de armazenamento do S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)"
+    },
+    {
+      "id": "SAA-DIAG-22",
+      "topic": "custo",
+      "type": "single",
+      "text": "Uma nova tabela DynamoDB atende uma aplicação pequena com dias sem requisições e picos difíceis de prever. A equipe quer pagar pelas requisições de leitura e gravação efetivamente executadas e dispensar a definição de capacidade provisionada. Qual opção deve escolher?",
+      "options": [
+        "Modo sob demanda do DynamoDB.",
+        "Capacidade provisionada com Auto Scaling e um mínimo de capacidade durante todo o dia.",
+        "Capacidade provisionada fixa, dimensionada para o maior pico observado.",
+        "Capacidade provisionada com reserva baseada em um volume estável de consumo."
+      ],
+      "answer": [0],
+      "explanation": "No modo sob demanda, o DynamoDB cobra as leituras e gravações pelo uso e dispensa o provisionamento de unidades de capacidade. O armazenamento continua sendo cobrado. No modo provisionado, a cobrança de capacidade acompanha as unidades provisionadas, inclusive durante períodos de baixa utilização.\n\n**Revisão no plano** · SAA-12 — Custos de armazenamento e bancos. [Modo sob demanda no DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html)"
+    },
+    {
+      "id": "SAA-DIAG-23",
+      "topic": "custo",
+      "type": "single",
+      "text": "Instâncias em sub-redes privadas usam NAT Gateway para acessar APIs externas e transferir grandes arquivos para um bucket S3 na mesma Região. A maior parte dos bytes processados pelo NAT vem do S3. A equipe precisa manter a saída para APIs públicas. Qual mudança remove o processamento pelo NAT do caminho para o S3?",
+      "options": [
+        "Aumentar o número de NAT Gateways para dividir as transferências do S3 entre zonas.",
+        "Associar um gateway endpoint do S3 às tabelas de rotas privadas e manter as rotas padrão existentes para as APIs externas.",
+        "Configurar um endpoint de interface para o serviço externo e manter todo o tráfego S3 pelo NAT.",
+        "Criar uma tabela de rotas separada para o S3 e apontar sua lista de prefixos para o mesmo NAT Gateway."
+      ],
+      "answer": [1],
+      "explanation": "A rota pela lista de prefixos do S3 usa o gateway endpoint, preservando a rota padrão do NAT para os serviços externos. Nesse trajeto, deixam de incidir as cobranças de processamento do NAT. Continuam valendo as cobranças de uso do S3.\n\n**Revisão no plano** · SAA-13 — Custos de rede. [Gateway endpoints para S3](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html)"
+    }
+  ]
+});

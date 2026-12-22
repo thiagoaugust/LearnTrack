@@ -80,7 +80,7 @@ App.studyTracks = [
         guide: "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html",
         milestone: "Semanas 36–37 · Simulados e revisão. Semana 38 · Janela-alvo da prova.",
         schedule: [
-            ["23–26", "Desenhar a VPC e justificar os controles de acesso."],
+            ["23–26", "Começar pelo diagnóstico. Desenhar a VPC e justificar os controles de acesso."],
             ["27–30", "Acrescentar resiliência e comparar opções de desempenho."],
             ["31–35", "Estimar custos e defender as decisões do diagrama."],
         ],

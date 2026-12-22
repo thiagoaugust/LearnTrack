@@ -17,6 +17,24 @@ const fresh = async (p, base, content) => {
     if (content) await p.waitForSelector('#start-btn');
 };
 
+async function runStudyDiagnostic({ p, check, runAll, URL_BASE }, code) {
+    await fresh(p, URL_BASE);
+    await p.click('#study-plan-btn');
+    await p.click('#study-track-' + code);
+    const id = code.toLowerCase() + '-diagnostico-01';
+    const link = p.locator('#view-study-plan .study-mock-list a[href="?content=' + id + '"]');
+    check(code + ' diagnostic appears in its certification track', await link.isVisible());
+    await link.click();
+    await p.waitForSelector('#start-btn');
+    check('the diagnostic grades after submission by default', !(await p.locator('#cfg-study').isChecked()));
+    const count = await runAll(p, 'questionario');
+    check('all 23 questions can be graded', count === 23 && (await p.locator('#metric-percentage').textContent()) === '100%');
+    check('the review points back to topics in the plan', (await p.locator('.review-item-card .explanation-box').filter({ hasText: 'Revisão no plano' }).count()) === 23);
+    await p.click('#brand-link');
+    await p.click('#study-plan-btn');
+    check('the plan shows the result', /23\/23 acertos.*100%/.test(await p.locator('.study-mock-list').innerText()));
+}
+
 module.exports = {
     'rich text renders images, code, math and tables safely': async ({ p, check, URL_BASE }) => {
         await fresh(p, URL_BASE, 'demo');
@@ -120,22 +138,8 @@ module.exports = {
         check('missing file shows a clear error', /doesnotexist\.exam/.test(await p.locator('.error-box').innerText()));
     },
 
-    'DVA-C03 diagnostic is linked to the study plan and records its result': async ({ p, check, runAll, URL_BASE }) => {
-        await fresh(p, URL_BASE);
-        await p.click('#study-plan-btn');
-        await p.click('#study-track-DVA-C03');
-        const link = p.locator('#view-study-plan .study-mock-list a[href="?content=dva-c03-diagnostico-01"]');
-        check('DVA-C03 diagnostic appears in its certification track', await link.isVisible());
-        await link.click();
-        await p.waitForSelector('#start-btn');
-        check('the diagnostic grades after submission by default', !(await p.locator('#cfg-study').isChecked()));
-        const count = await runAll(p, 'questionario');
-        check('all 23 questions can be graded', count === 23 && (await p.locator('#metric-percentage').textContent()) === '100%');
-        check('the review points back to topics in the plan', (await p.locator('.review-item-card .explanation-box').filter({ hasText: 'Revisão no plano' }).count()) === 23);
-        await p.click('#brand-link');
-        await p.click('#study-plan-btn');
-        check('the plan shows the result', /23\/23 acertos.*100%/.test(await p.locator('.study-mock-list').innerText()));
-    },
+    'DVA-C03 diagnostic is linked to the study plan and records its result': ctx => runStudyDiagnostic(ctx, 'DVA-C03'),
+    'SAA-C03 diagnostic is linked to the study plan and records its result': ctx => runStudyDiagnostic(ctx, 'SAA-C03'),
 
     'full run of each bundled exam (single/multiple)': async ({ p, check, runAll, URL_BASE }) => {
         for (const name of ['ai-realtest', 'cinema-realtest']) {

@@ -86,5 +86,17 @@ window.ExamCatalog = [
     "questionCount": 23,
     "topicCount": 4,
     "featured": true
+  },
+  {
+    "file": "saa-c03-diagnostico-01",
+    "path": "exams/saa-c03-diagnostico-01.exam",
+    "id": "saa-c03-diagnostico-01",
+    "title": "Simulado diagnóstico SAA-C03",
+    "description": "Responda a 23 questões sem consulta em até 45 minutos. Use os acertos por domínio e os IDs indicados na correção para priorizar sua revisão no plano de estudos.",
+    "code": "SAA-C03 · Diagnóstico",
+    "version": "1.0",
+    "questionCount": 23,
+    "topicCount": 4,
+    "featured": true
   }
 ];
