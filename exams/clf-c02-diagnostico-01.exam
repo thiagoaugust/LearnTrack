@@ -1,0 +1,189 @@
+// ExamSim exam file (format 2). Pure JSON inside ExamSim.register(...); validate with: node tools/validate-exam.js clf-c02-diagnostico-01.exam
+ExamSim.register({
+  "format": 2,
+  "id": "clf-c02-diagnostico-01",
+  "title": "Simulado diagnóstico CLF-C02",
+  "description": "Questionário inicial. Responda às 15 questões sem consulta. Tempo sugerido de 30 minutos.",
+  "code": "CLF-C02 · Diagnóstico",
+  "version": "1.0",
+  "featured": true,
+  "settings": { "shuffleOptions": false },
+  "topics": {
+    "tecnologia": "Tecnologia e serviços de nuvem",
+    "seguranca": "Segurança e conformidade",
+    "custos": "Cobrança, preços e suporte",
+    "conceitos": "Conceitos de nuvem"
+  },
+  "modes": [
+    {
+      "id": "questionario",
+      "name": "Questionário completo",
+      "selection": "balanced",
+      "exam": true,
+      "count": 15,
+      "timeSec": 1800
+    }
+  ],
+  "questions": [
+    {
+      "id": "CLF-DIAG-01",
+      "topic": "tecnologia",
+      "type": "single",
+      "text": "Uma empresa precisa manter sua aplicação web disponível mesmo se uma Availability Zone ficar indisponível. Por exigência interna, os componentes da aplicação devem permanecer em uma única Região AWS. Como a empresa deve distribuir os componentes?",
+      "options": [
+        "Em duas sub-redes públicas na mesma Availability Zone.",
+        "Em duas Regiões, usando uma Availability Zone em cada uma.",
+        "Em duas Availability Zones dentro da mesma Região.",
+        "Em uma Availability Zone e dois pontos de presença do Amazon CloudFront."
+      ],
+      "answer": [2],
+      "explanation": "Distribuir a aplicação em duas Availability Zones permite manter componentes disponíveis caso uma delas falhe, respeitando o requisito de usar uma única Região."
+    },
+    {
+      "id": "CLF-DIAG-02",
+      "topic": "seguranca",
+      "type": "single",
+      "text": "Uma equipe executa uma aplicação em uma instância Amazon EC2 com Linux. No modelo de responsabilidade compartilhada, qual tarefa cabe à equipe?",
+      "options": [
+        "Aplicar atualizações de segurança ao sistema operacional convidado.",
+        "Atualizar o hypervisor que hospeda a instância EC2.",
+        "Controlar o acesso físico às instalações da AWS.",
+        "Substituir hardware com falha nos servidores físicos da AWS."
+      ],
+      "answer": [0],
+      "explanation": "No Amazon EC2, o cliente administra e atualiza o sistema operacional convidado. A AWS opera o hardware e o hypervisor subjacentes."
+    },
+    {
+      "id": "CLF-DIAG-03",
+      "topic": "tecnologia",
+      "type": "single",
+      "text": "Várias instâncias Linux em Availability Zones diferentes precisam montar o mesmo sistema de arquivos via NFS e ler e gravar arquivos simultaneamente. Qual serviço atende a esse requisito?",
+      "options": ["Amazon S3 Standard", "Amazon EBS", "Amazon FSx for Windows File Server", "Amazon EFS"],
+      "answer": [3],
+      "explanation": "O S3 Standard armazena objetos em buckets. O requisito pede um sistema de arquivos que instâncias Linux possam montar e usar simultaneamente via NFS. O EFS Regional atende a esse cenário em várias Availability Zones."
+    },
+    {
+      "id": "CLF-DIAG-04",
+      "topic": "custos",
+      "type": "single",
+      "text": "Uma equipe ainda está desenhando uma solução na AWS. Antes de provisionar recursos, precisa estimar o custo mensal com base nas configurações e no volume de uso esperado. Qual ferramenta deve usar?",
+      "options": ["AWS Cost Explorer", "AWS Pricing Calculator", "AWS Budgets", "AWS Cost and Usage Reports"],
+      "answer": [1],
+      "explanation": "O AWS Pricing Calculator estima custos antes do provisionamento a partir dos recursos, das configurações e do uso que a equipe informa."
+    },
+    {
+      "id": "CLF-DIAG-05",
+      "topic": "tecnologia",
+      "type": "single",
+      "text": "Um e-commerce recebe pedidos em picos. O sistema de checkout precisa depositar cada pedido em um serviço que retenha as mensagens até que os processadores possam buscá-las. Qual serviço atende diretamente a esse padrão?",
+      "options": ["Amazon SNS", "Amazon SQS", "Amazon EventBridge", "Elastic Load Balancing"],
+      "answer": [1],
+      "explanation": "O Amazon SQS enfileira os pedidos para que os processadores possam buscar as mensagens conforme sua capacidade. Assim, um pico de checkout pode ser processado de forma assíncrona."
+    },
+    {
+      "id": "CLF-DIAG-06",
+      "topic": "seguranca",
+      "type": "single",
+      "text": "Uma instância Amazon EC2 foi encerrada. A equipe precisa identificar a identidade que fez a chamada de API `TerminateInstances` e o horário da chamada. Qual serviço fornece o registro dessa atividade?",
+      "options": ["AWS Config", "Amazon CloudWatch Metrics", "AWS Trusted Advisor", "AWS CloudTrail"],
+      "answer": [3],
+      "explanation": "O CloudWatch Metrics registra medições como uso de CPU. A investigação exige o evento da API, com a identidade e o horário da chamada `TerminateInstances`, que são dados registrados pelo CloudTrail."
+    },
+    {
+      "id": "CLF-DIAG-07",
+      "topic": "conceitos",
+      "type": "single",
+      "text": "Uma empresa comprava servidores para análises que acontecem apenas alguns dias por mês. Agora ela usa instâncias Amazon EC2 On-Demand durante as análises e as encerra ao final. Qual mudança no modelo financeiro esse caso exemplifica?",
+      "options": [
+        "Trocar investimento antecipado em hardware por despesas variáveis de acordo com o uso.",
+        "Reduzir o preço unitário ao assumir um compromisso de uso por um período fixo.",
+        "Trocar gastos variáveis por uma mensalidade fixa por servidor reservado.",
+        "Usar licenças próprias para evitar comprar novas licenças de software."
+      ],
+      "answer": [0],
+      "explanation": "A empresa substituiu a compra antecipada de servidores pelo consumo de EC2 On-Demand. A despesa passa a variar com o uso necessário para as análises."
+    },
+    {
+      "id": "CLF-DIAG-08",
+      "topic": "tecnologia",
+      "type": "single",
+      "text": "O escritório de uma empresa precisa conectar sua rede inteira a uma Amazon VPC por túneis criptografados pela internet. A empresa quer usar a conexão de internet existente. Qual opção atende a esse requisito?",
+      "options": ["AWS Direct Connect", "AWS Client VPN", "AWS Site-to-Site VPN", "VPC Peering"],
+      "answer": [2],
+      "explanation": "VPC Peering conecta duas VPCs. Neste caso, a outra ponta é a rede local do escritório. A Site-to-Site VPN conecta essa rede à VPC por túneis criptografados pela internet."
+    },
+    {
+      "id": "CLF-DIAG-09",
+      "topic": "seguranca",
+      "type": "single",
+      "text": "Uma aplicação em uma instância Amazon EC2 precisa ler arquivos de um bucket Amazon S3 privado. A equipe quer conceder somente as permissões de leitura necessárias e usar credenciais temporárias gerenciadas para a aplicação. Qual abordagem atende a esses requisitos?",
+      "options": [
+        "Criar um usuário IAM com acesso de leitura e armazenar suas chaves de acesso no AWS Secrets Manager.",
+        "Copiar as credenciais temporárias de um administrador para as variáveis de ambiente da aplicação em cada deploy.",
+        "Liberar leitura anônima no bucket por uma política que aceite o endereço IP público da instância.",
+        "Associar à instância uma IAM role com as permissões de leitura necessárias no bucket."
+      ],
+      "answer": [3],
+      "explanation": "Uma regra de IP restringe a origem da solicitação, e a leitura continuaria anônima. A IAM role fornece credenciais temporárias à aplicação e permite limitar a leitura aos objetos necessários no bucket privado."
+    },
+    {
+      "id": "CLF-DIAG-10",
+      "topic": "tecnologia",
+      "type": "single",
+      "text": "Cada imagem enviada a um bucket Amazon S3 precisa acionar uma rotina de redimensionamento que dura poucos segundos. Os uploads são irregulares. A equipe quer executar código em resposta aos eventos sem manter um serviço de processamento em execução contínua. Qual serviço deve usar?",
+      "options": [
+        "Amazon EC2 com uma instância dedicada ao processamento.",
+        "AWS Lambda acionado por notificações de eventos do S3.",
+        "Amazon ECS com um serviço Fargate mantendo um processador ativo.",
+        "Amazon EC2 Auto Scaling com capacidade mínima de uma instância."
+      ],
+      "answer": [1],
+      "explanation": "As notificações do S3 podem acionar uma função Lambda quando uma imagem é enviada. O processamento ocorre sob demanda, conforme os eventos chegam."
+    },
+    {
+      "id": "CLF-DIAG-11",
+      "topic": "conceitos",
+      "type": "single",
+      "text": "Uma equipe revisa a utilização dos recursos toda semana para reduzir a fatura da AWS, mantendo as metas de desempenho e disponibilidade. Qual pilar do AWS Well-Architected Framework está mais diretamente associado a esse objetivo?",
+      "options": ["Excelência operacional", "Eficiência de desempenho", "Otimização de custos", "Confiabilidade"],
+      "answer": [2],
+      "explanation": "O objetivo principal é reduzir o gasto mantendo os requisitos da aplicação. Isso corresponde ao pilar de Otimização de custos."
+    },
+    {
+      "id": "CLF-DIAG-12",
+      "topic": "custos",
+      "type": "single",
+      "text": "O responsável financeiro quer receber uma notificação se o gasto mensal projetado da conta AWS ultrapassar o limite que ele definiu. Qual serviço permite configurar esse aviso?",
+      "options": ["AWS Budgets", "AWS Pricing Calculator", "AWS Cost and Usage Reports", "AWS Organizations"],
+      "answer": [0],
+      "explanation": "O Cost and Usage Reports fornece dados detalhados para análise de custos. A tarefa pede uma notificação quando o gasto **projetado** ultrapassar um limite, função que pode ser configurada no AWS Budgets."
+    },
+    {
+      "id": "CLF-DIAG-13",
+      "topic": "seguranca",
+      "type": "single",
+      "text": "Uma aplicação publicada por meio do Amazon CloudFront recebe solicitações HTTP de origens que a equipe quer bloquear. Qual serviço permite definir regras de filtragem por endereço IP para essas solicitações?",
+      "options": ["AWS Shield Standard", "AWS WAF", "Amazon GuardDuty", "Amazon Inspector"],
+      "answer": [1],
+      "explanation": "O AWS WAF permite associar regras à distribuição CloudFront e filtrar requisições HTTP com base em IPs de origem."
+    },
+    {
+      "id": "CLF-DIAG-14",
+      "topic": "tecnologia",
+      "type": "single",
+      "text": "Uma loja precisa armazenar seu catálogo em um banco NoSQL gerenciado. A aplicação consulta produtos pelo identificador e a demanda varia muito ao longo do dia. Qual serviço é mais adequado como banco principal para esse padrão de acesso?",
+      "options": ["Amazon Redshift", "Amazon RDS for PostgreSQL", "Amazon DynamoDB", "Amazon Neptune"],
+      "answer": [2],
+      "explanation": "O DynamoDB é um banco NoSQL gerenciado. Seu modelo de chave-valor atende às consultas de produto por identificador, e a capacidade sob demanda se ajusta à variação de tráfego."
+    },
+    {
+      "id": "CLF-DIAG-15",
+      "topic": "conceitos",
+      "type": "single",
+      "text": "Uma empresa pretende mover uma aplicação local para o Amazon EC2 mantendo seu sistema operacional e a arquitetura existente. A modernização será avaliada depois da mudança. Qual estratégia de migração o caso descreve?",
+      "options": ["Refactor", "Repurchase", "Retire", "Rehost"],
+      "answer": [3],
+      "explanation": "Rehost é mover a aplicação para a nova infraestrutura preservando sua arquitetura. No cenário, a aplicação é transferida para o EC2 e a modernização fica para depois."
+    }
+  ]
+});

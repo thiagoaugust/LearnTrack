@@ -1,0 +1,454 @@
+// ExamSim exam file (format 2). Pure JSON inside ExamSim.register(...); validate with: node tools/validate-exam.js clf-c02-semana-01.exam
+ExamSim.register({
+  "format": 2,
+  "id": "clf-c02-semana-01",
+  "title": "Simulado CLF-C02 · Semana 1",
+  "description": "30 questões inéditas de valor da nuvem, infraestrutura global, Well-Architected, migração, AWS CAF e economia de nuvem. Correção comentada ao final.",
+  "code": "CLF-C02 · Semana 1",
+  "version": "1.0",
+  "featured": true,
+  "settings": { "passThreshold": 70, "timePerQuestionSec": 90, "shuffleOptions": true },
+  "topics": {
+    "infraestrutura": "CLF-01 · Valor da nuvem e infraestrutura global",
+    "arquitetura": "CLF-02 · Well-Architected",
+    "migracao": "CLF-02 · Migração e AWS CAF",
+    "economia": "CLF-02 · Economia de nuvem"
+  },
+  "modes": [
+    {
+      "id": "simulado",
+      "name": "Simulado completo",
+      "selection": "balanced",
+      "count": 30,
+      "exam": true,
+      "timeSec": 2700
+    }
+  ],
+  "questions": [
+    {
+      "id": "CLF-S01-01",
+      "topic": "infraestrutura",
+      "type": "single",
+      "text": "O que caracteriza a elasticidade de uma carga de trabalho na nuvem?",
+      "options": [
+        "Executar a carga em vários locais para suportar falhas.",
+        "Ajustar a capacidade para cima ou para baixo conforme a demanda.",
+        "Instalar uma capacidade maior para suportar o crescimento previsto.",
+        "Distribuir o conteúdo público por pontos de presença."
+      ],
+      "answer": [1],
+      "explanation": "Elasticidade é ajustar a capacidade conforme a demanda muda, liberando recursos quando o volume cai. Uma expansão permanente aumenta a capacidade, mas cobre apenas uma direção desse ajuste.",
+      "tags": ["CLF-01", "fundamentos"],
+      "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+    },
+    {
+      "id": "CLF-S01-02",
+      "topic": "infraestrutura",
+      "type": "single",
+      "text": "Qual descrição corresponde a uma Zona de Disponibilidade (AZ) da AWS?",
+      "options": [
+        "Uma área geográfica que reúne várias Regiões.",
+        "Uma unidade lógica que agrupa pontos de presença pelo idioma dos usuários.",
+        "Uma rede global que mantém cópias em cache de objetos.",
+        "Um local isolado de uma Região, com um ou mais data centers."
+      ],
+      "answer": [3],
+      "explanation": "Uma AZ é uma unidade de isolamento dentro de uma Região. Ela pode conter mais de um data center, e cada Região tem várias AZs.",
+      "tags": ["CLF-01", "fundamentos"],
+      "source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+    },
+    {
+      "id": "CLF-S01-03",
+      "topic": "infraestrutura",
+      "type": "single",
+      "text": "Qual benefício da nuvem explica a redução do tempo entre uma ideia e o primeiro teste executável?",
+      "options": [
+        "Agilidade no provisionamento de recursos.",
+        "Isolamento de falhas entre Zonas de Disponibilidade.",
+        "Economia de escala do provedor.",
+        "Distribuição de conteúdo em pontos de presença."
+      ],
+      "answer": [0],
+      "explanation": "O provisionamento rápido permite preparar ambientes de teste em pouco tempo e experimentar com mais frequência. Esse ganho de tempo é o benefício de agilidade.",
+      "tags": ["CLF-01", "fundamentos"],
+      "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+    },
+    {
+      "id": "CLF-S01-04",
+      "topic": "infraestrutura",
+      "type": "single",
+      "text": "Uma empresa vai lançar um serviço para usuários no Canadá. A política exige que os dados persistentes sejam armazenados naquele país e o projeto depende de dois serviços específicos da AWS. Qual critério deve ser aplicado primeiro na escolha da Região?",
+      "options": [
+        "Escolher a Região mais próxima pelo mapa e verificar os serviços depois da implantação.",
+        "Escolher a Região com maior número de AZs, mesmo que fique fora do país.",
+        "Filtrar as Regiões pela localização dos dados e pela disponibilidade dos dois serviços.",
+        "Escolher a Região mais próxima de um ponto de presença, usando a borda para armazenar os dados da aplicação."
+      ],
+      "answer": [2],
+      "explanation": "A localização dos dados e a disponibilidade dos serviços são requisitos do projeto. Primeiro filtre as Regiões por ambos. Depois compare critérios como latência ou custo entre as candidatas.",
+      "tags": ["CLF-01", "cenário"],
+      "source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+    },
+    {
+      "id": "CLF-S01-05",
+      "topic": "infraestrutura",
+      "type": "single",
+      "text": "Um portal roda em duas AZs, mas todas as solicitações dependem de uma única fila interna hospedada em uma máquina na AZ A. Uma manutenção programada vai desligar a AZ A. Qual ajuste trata a dependência que ainda derrubaria o portal?",
+      "options": [
+        "Criar recursos adicionais do portal apenas na AZ A.",
+        "Replicar a fila em outra AZ e preparar o failover.",
+        "Distribuir os arquivos estáticos do portal em pontos de presença.",
+        "Aumentar a capacidade da máquina que hospeda a fila na AZ A."
+      ],
+      "answer": [1],
+      "explanation": "A camada web já tem duas AZs. A fila ainda concentra uma dependência em uma só AZ. Dar redundância à fila em outra AZ e prever failover trata esse ponto único de falha.",
+      "tags": ["CLF-01", "cenário"],
+      "source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+    },
+    {
+      "id": "CLF-S01-06",
+      "topic": "infraestrutura",
+      "type": "single",
+      "text": "Uma editora hospeda imagens de livros em uma Região. Leitores em vários países acessam as mesmas imagens, e a editora quer reduzir a latência de entrega mantendo uma única origem. Qual ação atende ao objetivo?",
+      "options": [
+        "Distribuir as imagens pelo CloudFront com cache nos pontos de presença.",
+        "Mover a origem para outra AZ da mesma Região sem mudar a entrega.",
+        "Provisionar mais capacidade de processamento na origem sem alterar a rede.",
+        "Replicar os arquivos para outra AZ e enviar todos os leitores à nova AZ."
+      ],
+      "answer": [0],
+      "explanation": "O CloudFront recebe as solicitações na borda e pode servir imagens em cache perto dos leitores. Quando precisa do arquivo, ele consulta a origem configurada.",
+      "tags": ["CLF-01", "cenário"],
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    },
+    {
+      "id": "CLF-S01-07",
+      "topic": "infraestrutura",
+      "type": "single",
+      "text": "Um sistema já usa duas AZs de uma Região. A nova meta de continuidade exige recuperar o serviço mesmo quando toda essa Região ficar indisponível. Qual planejamento atende ao alcance dessa falha?",
+      "options": [
+        "Manter os backups e a aplicação em uma terceira AZ da mesma Região.",
+        "Adicionar mais capacidade nas duas AZs usadas atualmente.",
+        "Manter em cache as páginas públicas, previstas para expirar em um dia.",
+        "Testar a recuperação dos dados e do tráfego em outra Região."
+      ],
+      "answer": [3],
+      "explanation": "Uma interrupção regional pode afetar todas as AZs daquela Região. A recuperação em outra Região requer uma cópia utilizável dos dados e um procedimento validado para voltar a atender usuários.",
+      "tags": ["CLF-01", "cenário"],
+      "source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+    },
+    {
+      "id": "CLF-S01-08",
+      "topic": "infraestrutura",
+      "type": "single",
+      "text": "Qual alternativa distingue corretamente escalabilidade horizontal de vertical?",
+      "options": [
+        "Aumentar memória no mesmo servidor é horizontal. Adicionar servidores é vertical.",
+        "Adicionar servidores é horizontal. Aumentar a CPU do servidor existente é vertical.",
+        "Aumentar a CPU do servidor é horizontal. Reduzir a memória do mesmo servidor é vertical.",
+        "Trocar um servidor por outro maior é horizontal. Replicar o processamento em vários servidores é vertical."
+      ],
+      "answer": [1],
+      "explanation": "A escala horizontal varia a quantidade de unidades que atendem à carga. A escala vertical varia a capacidade de uma unidade.",
+      "tags": ["CLF-01", "comparação"],
+      "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+    },
+    {
+      "id": "CLF-S01-09",
+      "topic": "infraestrutura",
+      "type": "single",
+      "text": "Qual associação distingue o uso de uma AZ do uso de um ponto de presença na AWS?",
+      "options": [
+        "AZ aproxima conteúdo em cache dos usuários. Ponto de presença hospeda a réplica zonal do banco.",
+        "AZ define o país de residência dos dados. Ponto de presença substitui a recuperação em outra Região.",
+        "A AZ isola recursos zonais. O ponto de presença aproxima a entrega de conteúdo.",
+        "AZ distribui cache entre países. Ponto de presença fornece capacidade de recuperação para toda uma Região."
+      ],
+      "answer": [2],
+      "explanation": "AZs fornecem isolamento dentro de uma Região para executar componentes redundantes. Pontos de presença do CloudFront aproximam a entrega de conteúdo dos usuários.",
+      "tags": ["CLF-01", "comparação"],
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    },
+    {
+      "id": "CLF-S01-10",
+      "topic": "arquitetura",
+      "type": "single",
+      "text": "Qual grupo é composto somente por pilares do AWS Well-Architected Framework?",
+      "options": [
+        "Confiabilidade, operações e plataforma.",
+        "Pessoas, governança e segurança.",
+        "Disponibilidade, escalabilidade e elasticidade.",
+        "Excelência operacional, segurança e sustentabilidade."
+      ],
+      "answer": [3],
+      "explanation": "Os seis pilares são excelência operacional, segurança, confiabilidade, eficiência de desempenho, otimização de custos e sustentabilidade. Pessoas, governança e plataforma são perspectivas do AWS CAF.",
+      "tags": ["CLF-02", "fundamentos"],
+      "source": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/well-architected-framework-pillars.html"
+    },
+    {
+      "id": "CLF-S01-11",
+      "topic": "arquitetura",
+      "type": "single",
+      "text": "Para que serve uma revisão baseada no AWS Well-Architected Framework?",
+      "options": [
+        "Identificar riscos e oportunidades de melhoria no desenho e na operação de uma carga de trabalho.",
+        "Emitir uma certificação formal de conformidade para a empresa.",
+        "Escolher automaticamente uma estratégia de migração para cada aplicação.",
+        "Definir a estrutura organizacional e o treinamento da empresa inteira."
+      ],
+      "answer": [0],
+      "explanation": "O Framework orienta a revisão de uma carga de trabalho com boas práticas de arquitetura e operação. A revisão ajuda a identificar riscos e priorizar melhorias.",
+      "tags": ["CLF-02", "fundamentos"],
+      "source": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/well-architected-framework-pillars.html"
+    },
+    {
+      "id": "CLF-S01-12",
+      "topic": "arquitetura",
+      "type": "single",
+      "text": "A equipe de um portal faz grandes implantações manuais. Quando uma mudança falha, cada plantonista improvisa a recuperação. Qual pilar orienta mais diretamente a padronização das rotinas e a adoção de mudanças pequenas e reversíveis?",
+      "options": [
+        "Sustentabilidade.",
+        "Excelência operacional.",
+        "Eficiência de desempenho.",
+        "Otimização de custos."
+      ],
+      "answer": [1],
+      "explanation": "Excelência operacional trata de como a equipe executa, acompanha e melhora a operação. Rotinas documentadas e mudanças reversíveis tornam a resposta mais consistente.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/well-architected-framework-pillars.html"
+    },
+    {
+      "id": "CLF-S01-13",
+      "topic": "arquitetura",
+      "type": "single",
+      "text": "Uma plataforma de saúde quer proteger seus registros e comprovar que o acesso a cada conjunto de dados é limitado às pessoas autorizadas. Qual pilar deve orientar principalmente essa revisão?",
+      "options": ["Confiabilidade.", "Eficiência de desempenho.", "Segurança.", "Otimização de custos."],
+      "answer": [2],
+      "explanation": "Segurança trata de proteger dados, sistemas e ativos. O requisito central do cenário é controlar e verificar o acesso às informações.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/well-architected-framework-pillars.html"
+    },
+    {
+      "id": "CLF-S01-14",
+      "topic": "arquitetura",
+      "type": "single",
+      "text": "Um portal de matrículas tem backups. A equipe quer saber se consegue restaurar o serviço e voltar a atender usuários dentro de duas horas após perder o banco de dados. Em qual pilar se encaixa o teste de restauração?",
+      "options": ["Excelência operacional.", "Segurança.", "Sustentabilidade.", "Confiabilidade."],
+      "answer": [3],
+      "explanation": "Confiabilidade inclui a capacidade de recuperação após falhas. O teste mede se a carga de trabalho realmente volta a funcionar no prazo exigido.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/well-architected-framework-pillars.html"
+    },
+    {
+      "id": "CLF-S01-15",
+      "topic": "arquitetura",
+      "type": "single",
+      "text": "Uma equipe testa duas arquiteturas para geração de relatórios com o mesmo orçamento. Ela mede a latência e o volume processado para descobrir qual arquitetura atende melhor ao prazo de geração. Qual pilar orienta essa avaliação?",
+      "options": ["Eficiência de desempenho.", "Segurança.", "Excelência operacional.", "Otimização de custos."],
+      "answer": [0],
+      "explanation": "A avaliação compara como os recursos de computação atendem aos requisitos de latência e volume. Esses são critérios de eficiência de desempenho.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/well-architected-framework-pillars.html"
+    },
+    {
+      "id": "CLF-S01-16",
+      "topic": "arquitetura",
+      "type": "single",
+      "text": "Uma equipe precisa reduzir o gasto em ambientes de teste. As metas de desempenho e disponibilidade são fixas, e a primeira ação será atribuir os gastos a cada ambiente para localizar desperdício. Qual pilar é o foco?",
+      "options": ["Confiabilidade.", "Sustentabilidade.", "Otimização de custos.", "Eficiência de desempenho."],
+      "answer": [2],
+      "explanation": "O objetivo é entender a origem da despesa e reduzir desperdício preservando os requisitos do sistema. Essa análise pertence à otimização de custos.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/well-architected-framework-pillars.html"
+    },
+    {
+      "id": "CLF-S01-17",
+      "topic": "arquitetura",
+      "type": "single",
+      "text": "Um serviço de vídeo quer reduzir o impacto ambiental de cada hora de conteúdo processada. A equipe mede recursos consumidos por hora de vídeo e escolhe o processamento que reduz esse consumo mantendo a qualidade. Qual pilar é o foco?",
+      "options": ["Excelência operacional.", "Sustentabilidade.", "Confiabilidade.", "Segurança."],
+      "answer": [1],
+      "explanation": "Sustentabilidade trata do impacto ambiental da carga de trabalho. Medir os recursos usados por unidade de trabalho permite avaliar se o impacto diminuiu para o mesmo resultado.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/well-architected-framework-pillars.html"
+    },
+    {
+      "id": "CLF-S01-18",
+      "topic": "arquitetura",
+      "type": "single",
+      "text": "Uma revisão tem dois objetivos. O primeiro é atender a uma meta de latência sob carga. O segundo é eliminar gastos com componentes ociosos mantendo os requisitos. A quais pilares correspondem esses objetivos, respectivamente?",
+      "options": [
+        "Sustentabilidade e confiabilidade.",
+        "Otimização de custos e segurança.",
+        "Excelência operacional e eficiência de desempenho.",
+        "Eficiência de desempenho e otimização de custos."
+      ],
+      "answer": [3],
+      "explanation": "A meta de latência avalia se a arquitetura entrega o desempenho necessário. Eliminar gastos ociosos, sem perder a capacidade exigida, é um objetivo de otimização de custos.",
+      "tags": ["CLF-02", "comparação"],
+      "source": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/well-architected-framework-pillars.html"
+    },
+    {
+      "id": "CLF-S01-19",
+      "topic": "migracao",
+      "type": "single",
+      "text": "Qual resultado se espera da aplicação do AWS Cloud Adoption Framework (AWS CAF) no início da jornada de nuvem?",
+      "options": [
+        "Avaliar a prontidão para a nuvem e priorizar a transformação.",
+        "Configurar automaticamente a replicação de todos os bancos de dados.",
+        "Avaliar apenas a latência de uma aplicação que já está em produção.",
+        "Escolher o tipo de instância com o menor preço por hora."
+      ],
+      "answer": [0],
+      "explanation": "O AWS CAF ajuda a avaliar capacidades organizacionais, identificar lacunas e priorizar ações de adoção da nuvem.",
+      "tags": ["CLF-02", "fundamentos"],
+      "source": "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html"
+    },
+    {
+      "id": "CLF-S01-20",
+      "topic": "migracao",
+      "type": "single",
+      "text": "Em um inventário de migração, o que significa classificar uma aplicação como Retain?",
+      "options": [
+        "Substituir a aplicação por uma solução comercial na nuvem.",
+        "Manter a aplicação no ambiente de origem nesta fase.",
+        "Transferir a aplicação como está para a nuvem.",
+        "Encerrar a aplicação e arquivar os dados exigidos."
+      ],
+      "answer": [1],
+      "explanation": "Retain é manter a aplicação no ambiente atual, por exemplo por dependência ou restrição que impede a migração naquele momento.",
+      "tags": ["CLF-02", "fundamentos"],
+      "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+    },
+    {
+      "id": "CLF-S01-21",
+      "topic": "migracao",
+      "type": "single",
+      "text": "Qual é a característica central da estratégia Rehost, também conhecida como lift and shift?",
+      "options": [
+        "Reestruturar a aplicação para aproveitar recursos nativos de nuvem.",
+        "Trocar o produto atual por um serviço SaaS.",
+        "Mover a aplicação para a nuvem com a arquitetura existente.",
+        "Manter a aplicação local até resolver uma dependência."
+      ],
+      "answer": [2],
+      "explanation": "No Rehost a aplicação é transferida como está. Isso acelera a mudança de ambiente e permite avaliar modernizações depois.",
+      "tags": ["CLF-02", "fundamentos"],
+      "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+    },
+    {
+      "id": "CLF-S01-22",
+      "topic": "migracao",
+      "type": "single",
+      "text": "Qual perspectiva do AWS CAF cobre desenvolvimento de competências, transformação da força de trabalho e adaptação da cultura?",
+      "options": ["Plataforma.", "Governança.", "Operações.", "Pessoas."],
+      "answer": [3],
+      "explanation": "A perspectiva Pessoas trata de liderança, cultura, habilidades e mudança organizacional necessárias à adoção da nuvem.",
+      "tags": ["CLF-02", "fundamentos"],
+      "source": "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html"
+    },
+    {
+      "id": "CLF-S01-23",
+      "topic": "migracao",
+      "type": "single",
+      "text": "Uma empresa decide encerrar seu aplicativo de chamados, hoje instalado localmente, e passar a contratar um SaaS de outro fornecedor. Os dados serão importados pelo SaaS. Qual estratégia descreve a substituição do aplicativo?",
+      "options": ["Retain.", "Repurchase.", "Rehost.", "Relocate."],
+      "answer": [1],
+      "explanation": "Repurchase é substituir o produto existente por outro. Neste caso, a empresa troca seu aplicativo por uma solução SaaS.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+    },
+    {
+      "id": "CLF-S01-24",
+      "topic": "migracao",
+      "type": "single",
+      "text": "Uma aplicação usa PostgreSQL autogerenciado. A equipe quer preservar o motor, o esquema e o código da aplicação, mas vai migrar o banco para um serviço gerenciado e ajustar o endpoint. Qual estratégia se aplica ao banco?",
+      "options": ["Retire.", "Refactor.", "Replatform.", "Rehost."],
+      "answer": [2],
+      "explanation": "Replatform mantém a arquitetura básica e aproveita uma melhoria de plataforma. Adotar um banco gerenciado com o mesmo motor é uma melhoria desse tipo.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+    },
+    {
+      "id": "CLF-S01-25",
+      "topic": "migracao",
+      "type": "single",
+      "text": "Durante a migração, uma equipe planeja decompor o módulo de faturamento de um monólito em serviços independentes, mudar o fluxo de dados e reescrever partes do código para escalar cada serviço separadamente. Qual estratégia descreve o plano?",
+      "options": ["Rehost.", "Repurchase.", "Replatform.", "Refactor."],
+      "answer": [3],
+      "explanation": "Refactor, ou re-arquitetar, envolve mudar a estrutura do software para aproveitar capacidades da nuvem. Separar um monólito e alterar seu fluxo de dados são mudanças de arquitetura.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+    },
+    {
+      "id": "CLF-S01-26",
+      "topic": "migracao",
+      "type": "single",
+      "text": "O sistema A ainda é necessário, mas precisa ficar no data center por dependência de um equipamento local. O sistema B foi substituído e será desligado após arquivar seus dados. Quais estratégias correspondem, respectivamente?",
+      "options": ["Retain e Retire.", "Retire e Retain.", "Rehost e Repurchase.", "Replatform e Relocate."],
+      "answer": [0],
+      "explanation": "O sistema A continua ativo no ambiente atual, o que caracteriza Retain. O sistema B será desativado, o que caracteriza Retire.",
+      "tags": ["CLF-02", "comparação"],
+      "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+    },
+    {
+      "id": "CLF-S01-27",
+      "topic": "migracao",
+      "type": "single",
+      "text": "Um projeto transfere um conjunto de servidores já na AWS de uma Região para outra, mantendo a arquitetura e a operação. Outro projeto precisa modernizar o código e a arquitetura de um aplicativo durante a migração. Quais estratégias correspondem, respectivamente?",
+      "options": ["Replatform e Rehost.", "Relocate e Refactor.", "Retain e Repurchase.", "Refactor e Relocate."],
+      "answer": [1],
+      "explanation": "Relocate pode transferir servidores entre Regiões sem mudar a arquitetura. Refactor exige mudanças estruturais na aplicação para modernizá-la.",
+      "tags": ["CLF-02", "comparação"],
+      "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+    },
+    {
+      "id": "CLF-S01-28",
+      "topic": "economia",
+      "type": "single",
+      "text": "O que explica a economia de escala do provedor de nuvem?",
+      "options": [
+        "Cada cliente precisa comprar capacidade para seu próprio pico.",
+        "A conta de cada cliente passa a ter o mesmo valor mensal.",
+        "O provedor dilui custos ao atender muitos clientes.",
+        "Os custos diminuem porque cada cliente mantém um data center próprio."
+      ],
+      "answer": [2],
+      "explanation": "O provedor agrega a demanda de muitos clientes e opera em grande escala. Isso pode reduzir o custo por unidade de recurso oferecida.",
+      "tags": ["CLF-02", "fundamentos"],
+      "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+    },
+    {
+      "id": "CLF-S01-29",
+      "topic": "economia",
+      "type": "single",
+      "text": "Para uma carga equivalente, um contrato de infraestrutura custa R$ 1.200 por mês, independentemente do uso. Uma opção sob demanda custa R$ 3 por hora de execução. Se a carga rodar 200 horas no mês, sem outros encargos em nenhuma opção, qual é o custo sob demanda e sua economia em relação ao custo fixo?",
+      "options": [
+        "Custo de R$ 400 e economia de R$ 800.",
+        "Custo de R$ 1.200 e economia de R$ 0.",
+        "Custo de R$ 800 e economia de R$ 400.",
+        "Custo de R$ 600 e economia de R$ 600."
+      ],
+      "answer": [3],
+      "explanation": "O custo variável é 200 × R$ 3 = R$ 600. Comparado aos R$ 1.200 do contrato fixo, a diferença é R$ 600.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+    },
+    {
+      "id": "CLF-S01-30",
+      "topic": "economia",
+      "type": "single",
+      "text": "Uma equipe compara manter um sistema local com migrá-lo. A primeira planilha compara apenas o preço de compra dos servidores ao custo mensal de computação na nuvem. Qual revisão permite comparar o custo total de propriedade (TCO)?",
+      "options": [
+        "Comparar o mesmo período e incluir infraestrutura, licenças, operação e transferências aplicáveis.",
+        "Comparar o custo mensal de nuvem com a compra de servidores e excluir despesas de operação nos dois casos.",
+        "Comparar o preço de compra ao primeiro mês na nuvem e usar essa diferença para todo o período.",
+        "Calcular toda a despesa local e considerar só o preço de computação na nuvem, deixando outras despesas fora."
+      ],
+      "answer": [0],
+      "explanation": "TCO compara o custo de possuir e operar cada alternativa no mesmo horizonte. Além da infraestrutura, inclua as despesas aplicáveis a cada opção, como licenças, operação, manutenção e transferência de dados.",
+      "tags": ["CLF-02", "cenário"],
+      "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost05.html"
+    }
+  ]
+});

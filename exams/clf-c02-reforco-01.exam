@@ -1,0 +1,83 @@
+// ExamSim exam file (format 2). Pure JSON inside ExamSim.register(...); validate with: node tools/validate-exam.js clf-c02-reforco-01.exam
+ExamSim.register({
+  "format": 2,
+  "id": "clf-c02-reforco-01",
+  "title": "Questionário de reforço CLF-C02",
+  "description": "Questionário mais recente. Pratique os cinco pontos retomados após o diagnóstico.",
+  "code": "CLF-C02 · Reforço",
+  "version": "1.0",
+  "featured": true,
+  "settings": { "shuffleOptions": false },
+  "topics": {
+    "seguranca": "Segurança e conformidade",
+    "tecnologia": "Tecnologia e serviços de nuvem",
+    "custos": "Cobrança, preços e suporte"
+  },
+  "modes": [
+    {
+      "id": "questionario",
+      "name": "Questionário completo",
+      "selection": "balanced",
+      "exam": true,
+      "count": 5,
+      "timeSec": 0
+    }
+  ],
+  "questions": [
+    {
+      "id": "CLF-REF-01",
+      "topic": "seguranca",
+      "type": "single",
+      "text": "Duas aplicações EC2 saem para a internet pelo mesmo NAT. Somente a aplicação de importação deve ler os objetos sob `entrada/` em um bucket S3 privado. A equipe também exige credenciais temporárias. Qual opção atende aos requisitos?",
+      "options": [
+        "Associar às duas aplicações uma role que permita ler todos os objetos do bucket.",
+        "Associar à EC2 de importação uma role que permita ler somente os objetos sob `entrada/`.",
+        "Criar um usuário IAM com acesso restrito a `entrada/` e salvar suas chaves de acesso na aplicação.",
+        "Permitir leitura anônima de `entrada/` para requisições vindas do IP de saída do NAT."
+      ],
+      "answer": [1],
+      "explanation": "A role associada à instância da aplicação de importação fornece credenciais temporárias. A política pode limitar a leitura aos objetos sob o prefixo entrada/ no bucket privado.",
+      "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html"
+    },
+    {
+      "id": "CLF-REF-02",
+      "topic": "seguranca",
+      "type": "single",
+      "text": "Uma revisão exige comparar as regras de entrada efetivas de um security group em duas datas diferentes. A equipe precisa dos estados registrados do recurso em cada data. Qual serviço fornece esse histórico?",
+      "options": ["Amazon CloudWatch Metrics", "AWS CloudTrail", "AWS Trusted Advisor", "AWS Config"],
+      "answer": [3],
+      "explanation": "O AWS Config registra mudanças de configuração do security group. O histórico permite consultar quais regras estavam registradas em cada data.",
+      "source": "https://docs.aws.amazon.com/config/latest/developerguide/view-manage-resource-console.html"
+    },
+    {
+      "id": "CLF-REF-03",
+      "topic": "tecnologia",
+      "type": "single",
+      "text": "Uma equipe de suporte trabalha de casa. Cada integrante deve se autenticar no próprio notebook para acessar um painel privado hospedado em uma VPC. Qual serviço atende ao requisito de acesso remoto individual?",
+      "options": ["AWS Client VPN", "AWS Direct Connect", "VPC Peering", "AWS Site-to-Site VPN"],
+      "answer": [0],
+      "explanation": "O AWS Client VPN permite que cada pessoa se autentique e acesse recursos privados da VPC a partir do próprio dispositivo.",
+      "source": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+    },
+    {
+      "id": "CLF-REF-04",
+      "topic": "tecnologia",
+      "type": "single",
+      "text": "Um banco de dados instalado em uma EC2 precisa de um volume em bloco dedicado. O administrador vai formatar o volume no Linux e usá-lo para o diretório de dados do banco. Qual opção atende ao requisito?",
+      "options": ["Amazon S3 Standard", "Amazon EFS", "Amazon EBS", "Amazon FSx for Windows File Server"],
+      "answer": [2],
+      "explanation": "O Amazon EBS fornece um volume em bloco que pode ser conectado à EC2, formatado e montado no Linux para armazenar os dados do banco.",
+      "source": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+    },
+    {
+      "id": "CLF-REF-05",
+      "topic": "custos",
+      "type": "single",
+      "text": "O financeiro precisa alimentar um processo contábil com registros detalhados de custo e uso. A equipe quer exportar esses dados para analisar a alocação de custos por tags fora do console da AWS. Qual recurso deve usar?",
+      "options": ["AWS Cost Explorer", "AWS Pricing Calculator", "AWS Budgets", "AWS Cost and Usage Reports"],
+      "answer": [3],
+      "explanation": "O AWS Cost and Usage Reports entrega dados detalhados de custo e uso a um bucket S3. Os arquivos podem ser processados fora do console e incluir tags de alocação de custos ativadas.",
+      "source": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+    }
+  ]
+});
