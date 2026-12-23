@@ -76,6 +76,27 @@ App.createStorage = function (backend, opts) {
             return true;
         },
 
+        // ---- user-created courses and books ----
+        listStudyItems() { return App.util.clone(ensure().studyItems || []); },
+        getStudyItem(id) { return api.listStudyItems().find(item => item.id === id) || null; },
+        saveStudyItem(item) {
+            const data = ensure();
+            const previous = data.studyItems;
+            const items = previous || [];
+            const index = items.findIndex(entry => entry.id === item.id);
+            const existing = items[index];
+            if (existing && existing.kind !== item.kind) return false;
+            const updatedAt = Math.max(Date.now(), existing ? existing.updatedAt + 1 : 0);
+            const next = App.studyItems.normalize({ ...item, updatedAt });
+            if (!next) return false;
+            data.studyItems = items.slice();
+            if (index === -1) data.studyItems.push(next);
+            else data.studyItems[index] = next;
+            if (!save()) { data.studyItems = previous; return false; }
+            if (backend.flush) backend.flush();
+            return true;
+        },
+
         // ---- sessions in progress ----
         saveSession(examId, session) {
             const b = bucket(examId);
@@ -100,6 +121,22 @@ App.createStorage = function (backend, opts) {
             return save();
         },
         listAttempts(examId) { return bucket(examId).attempts.slice(); },
+        listStudyAttempts(studyItemId, examId) {
+            return (ensure().exams[examId]?.attempts || [])
+                .filter(attempt => attempt.studyItemId === studyItemId)
+                .sort((a, b) => b.ts - a.ts);
+        },
+        latestCompletedTest() {
+            let latest = null;
+            for (const [examId, exam] of Object.entries(ensure().exams)) {
+                for (const attempt of exam.attempts) {
+                    if (!attempt || !Number.isFinite(attempt.ts) || Math.abs(attempt.ts) > 8640000000000000 || !Number.isFinite(attempt.pct) ||
+                        attempt.preview || (!attempt.title && examId.startsWith('preview-'))) continue;
+                    if (!latest || attempt.ts >= latest.attempt.ts) latest = { examId, attempt };
+                }
+            }
+            return latest;
+        },
 
         // ---- per-question stats / flags / notes ----
         getQStat(examId, uid) { return bucket(examId).qstats[uid] || null; },
@@ -133,6 +170,7 @@ App.createStorage = function (backend, opts) {
             const out = { app: 'examsim', v: 2, exportedAt: new Date().toISOString(), prefs: d.prefs, exams: {} };
             (examIds || Object.keys(d.exams)).forEach(id => { if (d.exams[id]) out.exams[id] = d.exams[id]; });
             if (!examIds && d.studyProgress) out.studyProgress = d.studyProgress;
+            if (!examIds && d.studyItems) out.studyItems = api.listStudyItems();
             return out;
         },
 
@@ -173,6 +211,16 @@ App.createStorage = function (backend, opts) {
                     }
                 });
                 ensure().studyProgress = progress;
+            }
+            if (Array.isArray(obj.studyItems)) {
+                const items = new Map(api.listStudyItems().map(item => [item.id, item]));
+                for (const entry of obj.studyItems) {
+                    const item = App.studyItems.normalize(entry);
+                    if (!item) continue;
+                    const existing = items.get(item.id);
+                    if (!existing || (existing.kind === item.kind && item.updatedAt > existing.updatedAt)) items.set(item.id, item);
+                }
+                ensure().studyItems = [...items.values()];
             }
             if (save() && backend.flush) backend.flush();
             return { attempts, qstats };

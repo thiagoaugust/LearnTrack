@@ -13,6 +13,7 @@
     App.ui.closeOptions = function () {
         if (location.hash === '#options') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ } }
         if (origin === 'study-plan') { App.ui.openStudyPlan(); return; }
+        if (origin === 'study-collection') { App.ui.openStudyCollection(App.state.studyItemId); return; }
         if (App.state.exam) { App.ui.renderDashboard(); App.ui.show('dashboard'); }
         else { App.ui.renderPicker(); App.ui.show('picker'); }
     };

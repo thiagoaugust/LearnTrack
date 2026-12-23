@@ -468,6 +468,115 @@ module.exports = {
         check('imported exams appear as cards', (await p.locator('.exam-card:has-text("Imported Two") .chip:has-text("Meu exame")').count()) === 1);
     },
 
+    'courses and books: roadmaps, reading, linked quizzes and dashboard': async ({ p, check, answerCurrent, runAll, HTTP_BASE }) => {
+        const view = p.locator('#view-study-collection');
+        const latest = p.locator('#study-latest-test');
+        const button = name => p.getByRole('button', { name, exact: true });
+        await fresh(p, HTTP_BASE);
+        check('home starts with no completed tests', /Nenhum teste concluído/.test(await latest.innerText()));
+
+        await p.click('#study-manage');
+        await button('Cadastrar curso').click();
+        await p.fill('#study-item-name', 'JavaScript Básico');
+        await p.fill('#study-course-url', 'https://example.org/curso');
+        await p.click('#study-add-chapter');
+        await p.getByLabel('Nome do capítulo', { exact: true }).fill('Fundamentos');
+        await p.getByLabel('Nome da aula', { exact: true }).fill('Variáveis');
+        await button('Adicionar aula').click();
+        await p.getByLabel('Nome da aula', { exact: true }).nth(1).fill('Funções');
+        await p.click('#study-add-chapter');
+        await p.getByLabel('Nome do capítulo', { exact: true }).nth(1).fill('Projeto');
+        await p.getByLabel('Nome da aula', { exact: true }).nth(2).fill('Publicação');
+        await p.click('#study-save-item');
+        await view.getByRole('checkbox', { name: 'Variáveis' }).check();
+        check('one of three lessons is 33%', await view.locator('#study-item-progress .study-percent').innerText() === '33%');
+        check('course provides its saved link', await view.getByRole('link', { name: 'Abrir curso' }).getAttribute('href') === 'https://example.org/curso');
+
+        await button('Importar questionário').click();
+        await p.fill('#wiz-text', '# Revisão dos fundamentos\n\n## Geral\n\n1. Qual é a resposta?\nA) Uma\nB) Duas\nResposta: A');
+        await button('Continuar').click();
+        await p.click('#ed-save');
+        const finishQuiz = async () => {
+            await answerCurrent(p);
+            await p.click('#finish-btn');
+            await p.click('#submit-btn');
+            await p.click('#return-btn');
+        };
+        await button('Responder').click();
+        await finishQuiz();
+        check('imported quiz is linked with a course result', /Revisão dos fundamentos[\s\S]*1\/1 acertos/.test(await view.locator('#study-item-quizzes').innerText()));
+
+        await button('Cursos e livros').click();
+        await button('Cadastrar livro').click();
+        await p.fill('#study-item-name', 'Estruturas de Dados');
+        await p.fill('#study-total-pages', '300');
+        const cover = HTTP_BASE + '/assets/logo-96.webp';
+        await p.fill('#study-book-cover-url', cover);
+        await p.locator('#study-book-cover-url').press('Tab');
+        await p.waitForFunction(() => document.querySelector('.learning-cover-preview img')?.naturalWidth > 0);
+        await p.click('#study-save-item');
+        await p.waitForFunction(() => document.querySelector('#study-item-progress img')?.naturalWidth > 0);
+        check('book cover loads in the form preview and the book detail', await view.locator('#study-item-progress img').getAttribute('src') === cover);
+        await p.fill('#study-current-page', '301');
+        await button('Registrar leitura').click();
+        check('a page over the total is rejected', await view.locator('#study-item-progress .study-percent').innerText() === '0%');
+        await p.fill('#study-current-page', '90');
+        await button('Registrar leitura').click();
+        check('reading from page 90 of 300 is 30%', await view.locator('#study-item-progress .study-percent').innerText() === '30%');
+        await p.selectOption('#study-library-quiz', { label: 'Revisão dos fundamentos' });
+        await button('Vincular questionário').click();
+        check('the same quiz has an independent book history', /Sem tentativas registradas/.test(await view.locator('#study-item-quizzes').innerText()));
+        await button('Responder').click();
+        await finishQuiz();
+        await p.click('#brand-link');
+        check('home shows the new book quiz as the last test', /Estruturas de Dados[\s\S]*100%/.test(await latest.innerText()));
+        await flushStorage(p);
+        await p.reload();
+        await p.waitForSelector('#study-manage');
+        await p.waitForFunction(() => document.querySelector('.learning-overview img')?.naturalWidth > 0);
+        check('home restores both progress percentages after reload', /JavaScript Básico\s*33%/.test(await p.locator('.learning-overview').innerText()) &&
+            /Estruturas de Dados\s*30%/.test(await p.locator('.learning-overview').innerText()));
+        check('home restores the cover after reload', await p.locator('.learning-overview img').getAttribute('src') === cover);
+        check('home restores the latest quiz result', /Revisão dos fundamentos/.test(await latest.innerText()));
+        await button('Estruturas de Dados 30%').click();
+        await p.fill('#study-current-page', '300');
+        await button('Registrar leitura').click();
+        await p.click('#brand-link');
+        check('completed books leave the active summary', /Nenhuma leitura em andamento/.test(await p.locator('.learning-overview').innerText()));
+
+        await p.goto(HTTP_BASE + '/exam.html?content=demo');
+        await p.waitForSelector('#start-btn');
+        await runAll(p, 'quick');
+        await p.click('#brand-link');
+        check('a newer simulator result takes precedence', !(await latest.innerText()).includes('Estruturas de Dados') && /100%/.test(await latest.innerText()));
+
+        await openOptions(p);
+        const [download] = await Promise.all([p.waitForEvent('download'), p.click('#opt-backup-dl')]);
+        const backup = fs.readFileSync(await download.path());
+        await p.fill('#opt-new-profile', 'Outro perfil de estudo');
+        await Promise.all([p.waitForEvent('load'), p.click('#opt-add-profile')]);
+        await p.waitForSelector('#opt-profiles .opt-row:has-text("Outro perfil de estudo") .chip:has-text("atual")');
+        await p.click('#opt-back');
+        await p.waitForSelector('#study-manage');
+        check('a new profile has no courses or test results from the first profile',
+            /Nenhum curso em andamento/.test(await p.locator('.learning-overview').innerText()) &&
+            /Nenhum teste concluído/.test(await latest.innerText()));
+        await openOptions(p);
+        await p.locator('#import-file').setInputFiles({ name: 'estudos.json', mimeType: 'application/json', buffer: backup });
+        await p.waitForFunction(() => ExamSim.App.storage.listStudyItems().length === 2);
+        await p.click('#opt-back');
+        check('full backup restores dashboard progress in another profile', /JavaScript Básico\s*33%/.test(await p.locator('.learning-overview').innerText()));
+        await button('JavaScript Básico 33%').click();
+        check('full backup restores the quiz link and its history', /Revisão dos fundamentos[\s\S]*1\/1 acertos/.test(await view.locator('#study-item-quizzes').innerText()));
+        await button('Cursos e livros').click();
+        check('full backup restores the book cover in the collection', await view.locator('img.learning-cover').getAttribute('src') === cover);
+        await button('Estruturas de Dados').click();
+        await button('Editar livro').click();
+        await p.fill('#study-book-cover-url', '');
+        await p.click('#study-save-item');
+        check('a book cover can be removed', await view.locator('#study-item-progress img').count() === 0);
+    },
+
     'support panel and donation command are absent': async ({ p, check, runAll, URL_BASE }) => {
         const support = p.locator('.support, .support-link, #opt-support, a[href*="buymeacoffee"]');
         await fresh(p, URL_BASE);

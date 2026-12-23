@@ -27,6 +27,7 @@
         }
         const banner = App.ui.backupBanner();
         if (banner) v.appendChild(banner);
+        v.appendChild(App.ui.studyOverview());
         v.appendChild(App.ui.discoverBar());
         const cat = App.loader.catalog();
         if (!cat.length) v.appendChild(el('p', { class: 'hint picker-empty', id: 'picker-empty', style: 'text-align:center', text: App.t('pickerEmpty') }));

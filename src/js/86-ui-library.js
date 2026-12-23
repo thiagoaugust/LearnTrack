@@ -75,7 +75,7 @@
     }
 
     // ---------------------------------------------------------------- wizard
-    App.ui.openWizard = function () {
+    App.ui.openWizard = function (options) {
         const file = el('input', { type: 'file', id: 'wiz-file', accept: '.exam,.json,.js,.csv,.tsv,.md,.markdown,.txt,text/plain,text/csv,application/json' });
         const area = el('textarea', { id: 'wiz-text', rows: 9, placeholder: App.t('wizPastePlaceholder') });
         const msg = el('p', { class: 'hint', id: 'wiz-msg', role: 'alert' });
@@ -103,7 +103,7 @@
                 try {
                     if (!area.value.trim()) { msg.textContent = App.t('wizEmpty'); return false; }
                     const r = readSource(fileName, area.value);
-                    openEditorWith(r.draft, { isNew: true, issues: r.issues, notes: r.notes });
+                    openEditorWith(r.draft, { ...options, isNew: true, issues: r.issues, notes: r.notes });
                 } catch (e) { msg.textContent = e.message; msg.style.color = 'var(--error)'; return false; }
             } }, { label: App.t('cancelBtn'), cls: 'btn-ghost' }]
         });
@@ -113,7 +113,7 @@
     // ---------------------------------------------------------------- editor
     const catalogIds = () => App.loader.knownIds();
 
-    App.ui.openEditor = function (id) {
+    App.ui.openEditor = function (id, options) {
         if (id) {
             const raw = App.library.get(id);
             if (!raw) { App.ui.toast(App.t('errNotFound', { name: id })); return; }
@@ -124,7 +124,7 @@
                 settings: { passThreshold: 70, timePerQuestionSec: 90, shuffleOptions: true },
                 topics: { general: App.t('optGeneral') },
                 questions: [{ id: 1, topic: 'general', type: 'single', text: '', options: ['', ''], answer: [0] }]
-            }, { isNew: true, issues: {}, notes: [] });
+            }, { ...options, isNew: true, issues: {}, notes: [] });
         }
     };
 
@@ -133,7 +133,7 @@
         if (!draft.topics) { draft.topics = {}; }
         draft.questions.forEach(q => { if (q.topic && draft.topics[q.topic] === undefined) draft.topics[q.topic] = q.topic; });
         if (opts.isNew) draft.id = App.library.freeId(draft.id || App.convert.slug(App.loc(draft.title)), catalogIds());
-        E = { draft, isNew: opts.isNew, origId: draft.id, issues: opts.issues || {}, notes: opts.notes || [], open: new Set(), images: new Map(), dirty: !!opts.isNew, cards: {}, validateTimer: null };
+        E = { draft, isNew: opts.isNew, origId: draft.id, issues: opts.issues || {}, notes: opts.notes || [], open: new Set(), images: new Map(), dirty: !!opts.isNew, cards: {}, validateTimer: null, onBack: opts.onBack, onSaved: opts.onSaved };
         // first questions with problems start open
         draft.questions.forEach(q => { if ((E.issues[q.id] || []).length && E.open.size < 3) E.open.add(q.id); });
         App.ui.show('library');
@@ -192,7 +192,12 @@
         const d = E.draft;
         const head = el('div', { class: 'row between opt-head' },
             el('div', {}, el('h1', { text: E.isNew ? App.t('edTitleNew') : App.t('edTitleEdit') }), el('p', { class: 'subtitle', text: App.t('edSub') })),
-            App.ui.btn(App.t('backBtn'), 'back', 'btn-secondary btn-sm', () => { if (!E.dirty || confirm(App.t('edDiscardConfirm'))) { E = null; App.ui.openOptions(); } }, { id: 'ed-back' }));
+            App.ui.btn(App.t('backBtn'), 'back', 'btn-secondary btn-sm', () => {
+                if (E.dirty && !confirm(App.t('edDiscardConfirm'))) return;
+                const back = E.onBack || App.ui.openOptions;
+                E = null;
+                back();
+            }, { id: 'ed-back' }));
         v.appendChild(head);
         if (E.notes.length) v.appendChild(el('div', { class: 'banner info', id: 'ed-notes' }, icon('book', 18), el('span', { class: 'banner-text', text: E.notes.join(' ') })));
 
@@ -259,8 +264,9 @@
         if (!r.ok) { App.ui.toast(App.t('edSaveFail'), 5000); return; }
         E.isNew = false; E.dirty = false; E.origId = r.id; E.draft.id = r.id;
         App.ui.toast(App.t('edSaved'));
-        App.ui.renderLibrary();
         window.__lastSavedExamId = r.id;
+        if (E.onSaved && E.onSaved(r.id, raw.title)) return;
+        App.ui.renderLibrary();
     }
 
     // Opens the draft as a temporary exam (not saved) so it can be tried right away

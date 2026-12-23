@@ -1,0 +1,105 @@
+/* Course and reading progress */
+.learning-overview { margin-bottom: calc(var(--space) * 1.5); }
+.learning-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+.learning-overview-grid, .learning-collection-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+    align-items: start;
+}
+.learning-overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.learning-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.learning-overview-card, .learning-collection-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.learning-overview-card { padding: clamp(12px, 2vw, 20px); }
+.learning-overview-card h3 { font-size: 1rem; }
+.learning-overview-card > .hint, .learning-collection-card > .hint { margin-top: 8px; }
+.learning-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.learning-list > li { padding: 9px 0; }
+.learning-list > li + li { border-top: 1px solid var(--border); }
+.learning-item-link {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    justify-content: space-between;
+    width: 100%;
+    padding: 4px 0;
+    text-align: start;
+    font-weight: 650;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    overflow-wrap: anywhere;
+}
+.learning-item-link:hover { color: var(--primary); text-decoration: underline; }
+.learning-item-link strong { color: var(--primary); white-space: nowrap; }
+.learning-cover-row { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+.learning-item-link .learning-cover-row { align-items: center; }
+.learning-cover-content { flex: 1; min-width: 0; }
+.learning-cover {
+    display: block;
+    flex: none;
+    width: 40px;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border-radius: 4px;
+    background: var(--surface-2);
+}
+.learning-collection-card .learning-cover { width: 60px; }
+#study-item-progress .learning-cover { width: clamp(56px, 14vw, 104px); }
+.learning-cover-preview.has-cover { min-height: 108px; }
+.learning-cover-preview .learning-cover { width: 72px; }
+.learning-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px;
+    align-items: baseline;
+    margin-top: 8px;
+}
+.learning-result > :not(.learning-score) { grid-column: 1; }
+.learning-score {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+.learning-back { margin-bottom: 12px; }
+.learning-detail { display: grid; gap: 12px; }
+.learning-detail h1, .learning-head > strong { overflow-wrap: anywhere; min-width: 0; }
+.learning-meter .chip { margin-top: 8px; }
+.learning-chapter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.learning-lesson { display: flex; align-items: center; gap: 9px; min-height: 42px; cursor: pointer; }
+.learning-lesson input { flex: none; width: 18px; height: 18px; accent-color: var(--primary); }
+.learning-reading-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: flex-end;
+    margin-top: 14px;
+}
+.learning-reading-form .field { margin: 0; min-width: 0; }
+.learning-reading-form input, .learning-reading-form select { max-width: 100%; width: 100%; }
+.learning-history { margin-top: 6px; }
+.learning-history summary { color: var(--muted); cursor: pointer; font-size: .88rem; }
+.learning-history ol { padding-inline-start: 1.4rem; margin-top: 4px; }
+.learning-form-error { color: var(--error); margin: 8px 0; }
+.learning-roadmap-fields { display: grid; gap: 8px; justify-items: start; }
+.learning-chapters { display: grid; gap: 10px; min-width: 0; width: 100%; }
+.learning-chapter-fields { min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-md); }
+.learning-chapter-fields legend { padding-inline: 4px; font-weight: 650; }
+.learning-lesson-fields { display: flex; align-items: flex-end; gap: 4px; margin-bottom: 10px; }
+.learning-lesson-fields .field { flex: 1; min-width: 0; margin: 0; }
+.learning-lesson-fields .btn { flex: none; }
+
+@media (max-width: 720px) {
+    .learning-overview-grid, .learning-collection-grid { grid-template-columns: minmax(0, 1fr); }
+}

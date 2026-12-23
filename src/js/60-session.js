@@ -11,6 +11,7 @@ App.Session = (function () {
             const timerMode = options.timerMode || 'total';
             return new Session({
                 id: App.util.uid(), examId: options.examId, modeId: options.modeId, modeLabel: options.modeLabel || options.modeId,
+                studyItemId: options.studyItemId,
                 createdAt: Date.now(), updatedAt: Date.now(), studyMode: !!options.studyMode, threshold: options.threshold,
                 scoring: App.scoring.clean(options.scoring), items, index: 0, values: {}, validated: {}, applied: {}, times: {},
                 timerMode, totalSec: options.totalSec || 0, secondsLeft: options.totalSec || 0,
@@ -116,6 +117,7 @@ App.Session = (function () {
                 total, correct: r.fully, partial: r.partial, pct: r.pct, score: r.score, maxScore: r.max, threshold: this.threshold,
                 passed, mandatoryFailed: r.mandatoryFailed.length, scoring: r.custom ? r.cfg : undefined, answers
             };
+            if (this.studyItemId) attempt.studyItemId = this.studyItemId;
             App.events.emit('sessionEnd', { session: this, attempt });
             return attempt;
         }

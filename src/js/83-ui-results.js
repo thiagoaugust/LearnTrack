@@ -60,6 +60,11 @@
         App.ui.stopClock();
         clearTimeout(App.state.persistTimer);
         const attempt = s.submit(App.storage);
+        const exam = App.state.exam;
+        if (exam?.id === s.examId) {
+            attempt.title = App.loc(exam.title);
+            if (exam.preview) attempt.preview = true;
+        }
         App.storage.addAttempt(s.examId, attempt);
         App.storage.deleteSession(s.examId, s.id);
         App.state.lastResult = { attempt, session: s };
@@ -131,7 +136,10 @@
         const wrong = [];
         for (let i = 0; i < s.length; i++) if (!s.isCorrect(i)) wrong.push(s.item(i).uid);
         const bar = el('div', { class: 'toolbar' },
-            App.ui.btn(App.t('backToMenu'), 'home', '', () => { App.ui.renderDashboard(); App.ui.show('dashboard'); }, { id: 'return-btn' }));
+            App.ui.btn(App.t(s.studyItemId ? 'studyReturnToItem' : 'backToMenu'), 'home', '', () => {
+                if (s.studyItemId) App.ui.openStudyCollection(s.studyItemId);
+                else { App.ui.renderDashboard(); App.ui.show('dashboard'); }
+            }, { id: 'return-btn' }));
         if (wrong.length) bar.appendChild(App.ui.btn(App.t('retryWrong') + ' (' + wrong.length + ')', 'refresh', 'btn-ghost', () => App.ui.retry(wrong)));
         bar.appendChild(App.ui.btn(App.t('statsBtn'), 'chart', 'btn-ghost', () => App.ui.openStats()));
         bar.appendChild(App.ui.btn(App.t('printBtn'), 'download', 'btn-ghost', () => window.print(), { id: 'print-btn' }));

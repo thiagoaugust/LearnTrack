@@ -811,6 +811,112 @@ kbd { display: inline-block; min-width: 22px; padding: 2px 7px; border-radius: 6
     .study-track-title, .study-weeks { grid-column: 1 / -1; }
 }
 
+/* Course and reading progress */
+.learning-overview { margin-bottom: calc(var(--space) * 1.5); }
+.learning-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+.learning-overview-grid, .learning-collection-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+    align-items: start;
+}
+.learning-overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.learning-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.learning-overview-card, .learning-collection-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.learning-overview-card { padding: clamp(12px, 2vw, 20px); }
+.learning-overview-card h3 { font-size: 1rem; }
+.learning-overview-card > .hint, .learning-collection-card > .hint { margin-top: 8px; }
+.learning-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.learning-list > li { padding: 9px 0; }
+.learning-list > li + li { border-top: 1px solid var(--border); }
+.learning-item-link {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    justify-content: space-between;
+    width: 100%;
+    padding: 4px 0;
+    text-align: start;
+    font-weight: 650;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    overflow-wrap: anywhere;
+}
+.learning-item-link:hover { color: var(--primary); text-decoration: underline; }
+.learning-item-link strong { color: var(--primary); white-space: nowrap; }
+.learning-cover-row { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+.learning-item-link .learning-cover-row { align-items: center; }
+.learning-cover-content { flex: 1; min-width: 0; }
+.learning-cover {
+    display: block;
+    flex: none;
+    width: 40px;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border-radius: 4px;
+    background: var(--surface-2);
+}
+.learning-collection-card .learning-cover { width: 60px; }
+#study-item-progress .learning-cover { width: clamp(56px, 14vw, 104px); }
+.learning-cover-preview.has-cover { min-height: 108px; }
+.learning-cover-preview .learning-cover { width: 72px; }
+.learning-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px;
+    align-items: baseline;
+    margin-top: 8px;
+}
+.learning-result > :not(.learning-score) { grid-column: 1; }
+.learning-score {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+.learning-back { margin-bottom: 12px; }
+.learning-detail { display: grid; gap: 12px; }
+.learning-detail h1, .learning-head > strong { overflow-wrap: anywhere; min-width: 0; }
+.learning-meter .chip { margin-top: 8px; }
+.learning-chapter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.learning-lesson { display: flex; align-items: center; gap: 9px; min-height: 42px; cursor: pointer; }
+.learning-lesson input { flex: none; width: 18px; height: 18px; accent-color: var(--primary); }
+.learning-reading-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: flex-end;
+    margin-top: 14px;
+}
+.learning-reading-form .field { margin: 0; min-width: 0; }
+.learning-reading-form input, .learning-reading-form select { max-width: 100%; width: 100%; }
+.learning-history { margin-top: 6px; }
+.learning-history summary { color: var(--muted); cursor: pointer; font-size: .88rem; }
+.learning-history ol { padding-inline-start: 1.4rem; margin-top: 4px; }
+.learning-form-error { color: var(--error); margin: 8px 0; }
+.learning-roadmap-fields { display: grid; gap: 8px; justify-items: start; }
+.learning-chapters { display: grid; gap: 10px; min-width: 0; width: 100%; }
+.learning-chapter-fields { min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-md); }
+.learning-chapter-fields legend { padding-inline: 4px; font-weight: 650; }
+.learning-lesson-fields { display: flex; align-items: flex-end; gap: 4px; margin-bottom: 10px; }
+.learning-lesson-fields .field { flex: 1; min-width: 0; margin: 0; }
+.learning-lesson-fields .btn { flex: none; }
+
+@media (max-width: 720px) {
+    .learning-overview-grid, .learning-collection-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
     </style>
     <script>
     // Apply the saved theme before first paint (avoids a flash)
@@ -858,6 +964,7 @@ kbd { display: inline-block; min-width: 22px; padding: 2px 7px; border-radius: 6
     <section id="view-library" class="view hidden"></section>
     <section id="view-search" class="view hidden"></section>
     <section id="view-study-plan" class="view hidden" aria-labelledby="study-plan-title"></section>
+    <section id="view-study-collection" class="view hidden" aria-labelledby="study-collection-title"></section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="import-file" accept=".json,application/json" class="hidden">
@@ -946,6 +1053,7 @@ App.util.ICONS = {
     clock: ['c', 12, 12, 10, 'M12 6v6l4 2'],
     check: ['M20 6L9 17l-5-5'],
     x: ['M18 6L6 18M6 6l12 12'],
+    plus: ['M12 5v14M5 12h14'],
     play: ['M6 4l14 8-14 8V4z'],
     back: ['M19 12H5M12 19l-7-7 7-7'],
     next: ['M5 12h14M12 5l7 7-7 7'],
@@ -1170,6 +1278,68 @@ Object.assign(App.I18N, {
     type_single: 'Escolha única', type_multiple: 'Múltiplas respostas', type_truefalse: 'Verdadeiro ou falso', type_ordering: 'Ordenação', type_matching: 'Associação', type_numeric: 'Numérica', type_scenario: 'Cenário',
     tfTrue: 'Verdadeiro', tfFalse: 'Falso',
     expTitle: 'Exportar exame', expIntro: 'Baixe este exame em outro formato. O arquivo não inclui o progresso.', expDone: 'Arquivo baixado.', expSkipped: 'Questões ignoradas por incompatibilidade com o formato: {n} (ordenação, associação ou cenário).'
+});
+
+Object.assign(App.I18N, {
+    studyOverview: 'Meu estudo',
+    studyCollection: 'Cursos e livros',
+    studyManage: 'Gerenciar cursos e livros',
+    studyCourses: 'Cursos',
+    studyBooks: 'Livros',
+    studyActiveCourses: 'Cursos em andamento',
+    studyActiveBooks: 'Leituras em andamento',
+    studyLatestTest: 'Último teste',
+    studyNoActiveCourses: 'Nenhum curso em andamento.',
+    studyNoActiveBooks: 'Nenhuma leitura em andamento.',
+    studyNoTests: 'Nenhum teste concluído.',
+    studyEmptyCourses: 'Nenhum curso cadastrado.',
+    studyEmptyBooks: 'Nenhum livro cadastrado.',
+    studyNewCourse: 'Cadastrar curso',
+    studyNewBook: 'Cadastrar livro',
+    studyEditCourse: 'Editar curso',
+    studyEditBook: 'Editar livro',
+    studyCourseTitle: 'Nome do curso',
+    studyBookTitle: 'Título do livro',
+    studyBookCoverUrl: 'Link da imagem da capa (opcional)',
+    studyBookCoverPreview: 'Prévia da capa',
+    studyBookCoverUnavailable: 'Não foi possível carregar a capa deste endereço.',
+    studyCourseUrl: 'Link do curso (opcional)',
+    studyOpenCourse: 'Abrir curso',
+    studyInvalidUrl: 'Informe um endereço que comece com https:// ou http://.',
+    studyRoadmap: 'Roadmap',
+    studyChapter: 'Capítulo',
+    studyChapterTitle: 'Nome do capítulo',
+    studyLessonTitle: 'Nome da aula',
+    studyAddChapter: 'Adicionar capítulo',
+    studyAddLesson: 'Adicionar aula',
+    studyRemoveChapter: 'Remover capítulo',
+    studyRemoveLesson: 'Remover aula',
+    studyNoChapters: 'Adicione capítulos e aulas ao editar o curso.',
+    studyInvalidChapters: 'Preencha os nomes e adicione pelo menos uma aula a cada capítulo.',
+    studyTotalPages: 'Total de páginas',
+    studyCurrentPage: 'Página em que você parou',
+    studySavePage: 'Registrar leitura',
+    studyPageRange: 'A página deve ficar entre 0 e {total}.',
+    studyPagesCount: '{done} de {total} páginas',
+    studyLessonsCount: '{done} de {total} aulas',
+    studyStatus_planned: 'Não iniciado',
+    studyStatus_active: 'Em andamento',
+    studyStatus_complete: 'Concluído',
+    studyQuizzes: 'Questionários',
+    studyNoQuizzes: 'Nenhum questionário vinculado.',
+    studyNewQuiz: 'Criar questionário',
+    studyImportQuiz: 'Importar questionário',
+    studyQuizFromLibrary: 'Questionário da biblioteca',
+    studyChooseQuiz: 'Escolha um questionário',
+    studyLinkQuiz: 'Vincular questionário',
+    studyStartQuiz: 'Responder',
+    studyQuizUnavailable: 'Questionário indisponível na biblioteca.',
+    studyQuizHistory: 'Histórico de tentativas',
+    studyReturnToItem: 'Voltar ao material',
+    studyTestTitle: 'Teste',
+    studyTestResult: '{date} · {correct}/{total} acertos · {pct}%',
+    studySaved: 'Progresso salvo.',
+    studyInvalidItem: 'Verifique os dados antes de salvar.'
 });
 
 /* Rich text for exam content: a small, SAFE markdown subset rendered with DOM APIs (never innerHTML).
@@ -2145,6 +2315,75 @@ App.examRules = {
     }
 };
 
+/* User-created courses and books. Completion is derived from their saved progress. */
+App.studyItems = (function () {
+    const title = value => typeof value === 'string' ? value.trim() : '';
+    const idOk = id => typeof id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(id);
+
+    function webUrl(value) {
+        const text = title(value);
+        if (!text) return '';
+        try {
+            const url = new URL(text);
+            return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+        } catch (e) { return null; }
+    }
+
+    function chaptersOf(chapters) {
+        if (!Array.isArray(chapters)) return null;
+        const ids = new Set();
+        function valid(entry) {
+            if (!entry || !idOk(entry.id) || !title(entry.title) || ids.has(entry.id)) return false;
+            ids.add(entry.id);
+            return true;
+        }
+        const list = [];
+        for (const chapter of chapters) {
+            if (!valid(chapter) || !Array.isArray(chapter.lessons) || !chapter.lessons.length) return null;
+            const lessons = [];
+            for (const lesson of chapter.lessons) {
+                if (!valid(lesson) || typeof lesson.done !== 'boolean') return null;
+                lessons.push({ id: lesson.id, title: title(lesson.title), done: lesson.done });
+            }
+            list.push({ id: chapter.id, title: title(chapter.title), lessons });
+        }
+        return list;
+    }
+
+    function normalize(item) {
+        if (!item || !idOk(item.id) || !title(item.title) || !Number.isFinite(item.updatedAt)) return null;
+        const quizzes = new Map();
+        if (Array.isArray(item.quizzes)) item.quizzes.forEach(quiz => {
+            if (quiz && title(quiz.id) && !quizzes.has(quiz.id)) quizzes.set(quiz.id, { id: quiz.id, title: title(quiz.title) });
+        });
+        const common = { id: item.id, kind: item.kind, title: title(item.title), quizzes: [...quizzes.values()], updatedAt: item.updatedAt };
+        if (item.kind === 'book') {
+            const { pages, page } = item;
+            const coverUrl = webUrl(item.coverUrl);
+            if (!Number.isSafeInteger(pages) || pages < 1 || !Number.isSafeInteger(page) || page < 0 || page > pages) return null;
+            return coverUrl !== null ? { ...common, pages, page, coverUrl } : null;
+        }
+        if (item.kind !== 'course') return null;
+        const url = webUrl(item.url);
+        const chapters = chaptersOf(item.chapters);
+        return url !== null && chapters ? { ...common, url, chapters } : null;
+    }
+
+    function progress(item) {
+        let done = item.page, total = item.pages;
+        if (item.kind === 'course') {
+            const lessons = item.chapters.flatMap(chapter => chapter.lessons);
+            done = lessons.filter(lesson => lesson.done).length;
+            total = lessons.length;
+        }
+        const status = !done ? 'planned' : done === total ? 'complete' : 'active';
+        const pct = status === 'active' ? Math.max(1, Math.min(99, Math.round(100 * done / total))) : status === 'complete' ? 100 : 0;
+        return { done, total, pct, status };
+    }
+
+    return { webUrl, normalize, progress };
+})();
+
 /* Versioned local storage: preferences, in-progress sessions, attempt history, per-question stats.
    Everything lives under one key ("examsim:v2") so it can be exported/imported as a single file. */
 App.memoryBackend = function () {
@@ -2223,6 +2462,27 @@ App.createStorage = function (backend, opts) {
             return true;
         },
 
+        // ---- user-created courses and books ----
+        listStudyItems() { return App.util.clone(ensure().studyItems || []); },
+        getStudyItem(id) { return api.listStudyItems().find(item => item.id === id) || null; },
+        saveStudyItem(item) {
+            const data = ensure();
+            const previous = data.studyItems;
+            const items = previous || [];
+            const index = items.findIndex(entry => entry.id === item.id);
+            const existing = items[index];
+            if (existing && existing.kind !== item.kind) return false;
+            const updatedAt = Math.max(Date.now(), existing ? existing.updatedAt + 1 : 0);
+            const next = App.studyItems.normalize({ ...item, updatedAt });
+            if (!next) return false;
+            data.studyItems = items.slice();
+            if (index === -1) data.studyItems.push(next);
+            else data.studyItems[index] = next;
+            if (!save()) { data.studyItems = previous; return false; }
+            if (backend.flush) backend.flush();
+            return true;
+        },
+
         // ---- sessions in progress ----
         saveSession(examId, session) {
             const b = bucket(examId);
@@ -2247,6 +2507,22 @@ App.createStorage = function (backend, opts) {
             return save();
         },
         listAttempts(examId) { return bucket(examId).attempts.slice(); },
+        listStudyAttempts(studyItemId, examId) {
+            return (ensure().exams[examId]?.attempts || [])
+                .filter(attempt => attempt.studyItemId === studyItemId)
+                .sort((a, b) => b.ts - a.ts);
+        },
+        latestCompletedTest() {
+            let latest = null;
+            for (const [examId, exam] of Object.entries(ensure().exams)) {
+                for (const attempt of exam.attempts) {
+                    if (!attempt || !Number.isFinite(attempt.ts) || Math.abs(attempt.ts) > 8640000000000000 || !Number.isFinite(attempt.pct) ||
+                        attempt.preview || (!attempt.title && examId.startsWith('preview-'))) continue;
+                    if (!latest || attempt.ts >= latest.attempt.ts) latest = { examId, attempt };
+                }
+            }
+            return latest;
+        },
 
         // ---- per-question stats / flags / notes ----
         getQStat(examId, uid) { return bucket(examId).qstats[uid] || null; },
@@ -2280,6 +2556,7 @@ App.createStorage = function (backend, opts) {
             const out = { app: 'examsim', v: 2, exportedAt: new Date().toISOString(), prefs: d.prefs, exams: {} };
             (examIds || Object.keys(d.exams)).forEach(id => { if (d.exams[id]) out.exams[id] = d.exams[id]; });
             if (!examIds && d.studyProgress) out.studyProgress = d.studyProgress;
+            if (!examIds && d.studyItems) out.studyItems = api.listStudyItems();
             return out;
         },
 
@@ -2320,6 +2597,16 @@ App.createStorage = function (backend, opts) {
                     }
                 });
                 ensure().studyProgress = progress;
+            }
+            if (Array.isArray(obj.studyItems)) {
+                const items = new Map(api.listStudyItems().map(item => [item.id, item]));
+                for (const entry of obj.studyItems) {
+                    const item = App.studyItems.normalize(entry);
+                    if (!item) continue;
+                    const existing = items.get(item.id);
+                    if (!existing || (existing.kind === item.kind && item.updatedAt > existing.updatedAt)) items.set(item.id, item);
+                }
+                ensure().studyItems = [...items.values()];
             }
             if (save() && backend.flush) backend.flush();
             return { attempts, qstats };
@@ -3613,6 +3900,7 @@ App.Session = (function () {
             const timerMode = options.timerMode || 'total';
             return new Session({
                 id: App.util.uid(), examId: options.examId, modeId: options.modeId, modeLabel: options.modeLabel || options.modeId,
+                studyItemId: options.studyItemId,
                 createdAt: Date.now(), updatedAt: Date.now(), studyMode: !!options.studyMode, threshold: options.threshold,
                 scoring: App.scoring.clean(options.scoring), items, index: 0, values: {}, validated: {}, applied: {}, times: {},
                 timerMode, totalSec: options.totalSec || 0, secondsLeft: options.totalSec || 0,
@@ -3718,6 +4006,7 @@ App.Session = (function () {
                 total, correct: r.fully, partial: r.partial, pct: r.pct, score: r.score, maxScore: r.max, threshold: this.threshold,
                 passed, mandatoryFailed: r.mandatoryFailed.length, scoring: r.custom ? r.cfg : undefined, answers
             };
+            if (this.studyItemId) attempt.studyItemId = this.studyItemId;
             App.events.emit('sessionEnd', { session: this, attempt });
             return attempt;
         }
@@ -3899,7 +4188,7 @@ App.ui = {};
     const $ = id => document.getElementById(id);
     App.ui.$ = $;
 
-    const VIEWS = ['picker', 'dashboard', 'runtime', 'review', 'summary', 'stats', 'options', 'library', 'search', 'study-plan'];
+    const VIEWS = ['picker', 'dashboard', 'runtime', 'review', 'summary', 'stats', 'options', 'library', 'search', 'study-plan', 'study-collection'];
     App.ui.show = function (view) {
         App.state.screen = view;
         VIEWS.forEach(v => $('view-' + v).classList.toggle('hidden', v !== view));
@@ -4073,6 +4362,7 @@ App.ui = {};
         else if (s === 'library' && App.ui.renderLibrary) App.ui.renderLibrary();
         else if (s === 'search' && App.ui.renderSearch) App.ui.renderSearch();
         else if (s === 'study-plan') App.ui.renderStudyPlan();
+        else if (s === 'study-collection') App.ui.renderStudyCollection();
     };
 
     // ---- export / import of progress ----
@@ -4135,6 +4425,7 @@ App.ui = {};
         }
         const banner = App.ui.backupBanner();
         if (banner) v.appendChild(banner);
+        v.appendChild(App.ui.studyOverview());
         v.appendChild(App.ui.discoverBar());
         const cat = App.loader.catalog();
         if (!cat.length) v.appendChild(el('p', { class: 'hint picker-empty', id: 'picker-empty', style: 'text-align:center', text: App.t('pickerEmpty') }));
@@ -4763,6 +5054,11 @@ App.ui = {};
         App.ui.stopClock();
         clearTimeout(App.state.persistTimer);
         const attempt = s.submit(App.storage);
+        const exam = App.state.exam;
+        if (exam?.id === s.examId) {
+            attempt.title = App.loc(exam.title);
+            if (exam.preview) attempt.preview = true;
+        }
         App.storage.addAttempt(s.examId, attempt);
         App.storage.deleteSession(s.examId, s.id);
         App.state.lastResult = { attempt, session: s };
@@ -4834,7 +5130,10 @@ App.ui = {};
         const wrong = [];
         for (let i = 0; i < s.length; i++) if (!s.isCorrect(i)) wrong.push(s.item(i).uid);
         const bar = el('div', { class: 'toolbar' },
-            App.ui.btn(App.t('backToMenu'), 'home', '', () => { App.ui.renderDashboard(); App.ui.show('dashboard'); }, { id: 'return-btn' }));
+            App.ui.btn(App.t(s.studyItemId ? 'studyReturnToItem' : 'backToMenu'), 'home', '', () => {
+                if (s.studyItemId) App.ui.openStudyCollection(s.studyItemId);
+                else { App.ui.renderDashboard(); App.ui.show('dashboard'); }
+            }, { id: 'return-btn' }));
         if (wrong.length) bar.appendChild(App.ui.btn(App.t('retryWrong') + ' (' + wrong.length + ')', 'refresh', 'btn-ghost', () => App.ui.retry(wrong)));
         bar.appendChild(App.ui.btn(App.t('statsBtn'), 'chart', 'btn-ghost', () => App.ui.openStats()));
         bar.appendChild(App.ui.btn(App.t('printBtn'), 'download', 'btn-ghost', () => window.print(), { id: 'print-btn' }));
@@ -4989,6 +5288,7 @@ App.ui = {};
     App.ui.closeOptions = function () {
         if (location.hash === '#options') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ } }
         if (origin === 'study-plan') { App.ui.openStudyPlan(); return; }
+        if (origin === 'study-collection') { App.ui.openStudyCollection(App.state.studyItemId); return; }
         if (App.state.exam) { App.ui.renderDashboard(); App.ui.show('dashboard'); }
         else { App.ui.renderPicker(); App.ui.show('picker'); }
     };
@@ -5301,7 +5601,7 @@ App.ui = {};
     }
 
     // ---------------------------------------------------------------- wizard
-    App.ui.openWizard = function () {
+    App.ui.openWizard = function (options) {
         const file = el('input', { type: 'file', id: 'wiz-file', accept: '.exam,.json,.js,.csv,.tsv,.md,.markdown,.txt,text/plain,text/csv,application/json' });
         const area = el('textarea', { id: 'wiz-text', rows: 9, placeholder: App.t('wizPastePlaceholder') });
         const msg = el('p', { class: 'hint', id: 'wiz-msg', role: 'alert' });
@@ -5329,7 +5629,7 @@ App.ui = {};
                 try {
                     if (!area.value.trim()) { msg.textContent = App.t('wizEmpty'); return false; }
                     const r = readSource(fileName, area.value);
-                    openEditorWith(r.draft, { isNew: true, issues: r.issues, notes: r.notes });
+                    openEditorWith(r.draft, { ...options, isNew: true, issues: r.issues, notes: r.notes });
                 } catch (e) { msg.textContent = e.message; msg.style.color = 'var(--error)'; return false; }
             } }, { label: App.t('cancelBtn'), cls: 'btn-ghost' }]
         });
@@ -5339,7 +5639,7 @@ App.ui = {};
     // ---------------------------------------------------------------- editor
     const catalogIds = () => App.loader.knownIds();
 
-    App.ui.openEditor = function (id) {
+    App.ui.openEditor = function (id, options) {
         if (id) {
             const raw = App.library.get(id);
             if (!raw) { App.ui.toast(App.t('errNotFound', { name: id })); return; }
@@ -5350,7 +5650,7 @@ App.ui = {};
                 settings: { passThreshold: 70, timePerQuestionSec: 90, shuffleOptions: true },
                 topics: { general: App.t('optGeneral') },
                 questions: [{ id: 1, topic: 'general', type: 'single', text: '', options: ['', ''], answer: [0] }]
-            }, { isNew: true, issues: {}, notes: [] });
+            }, { ...options, isNew: true, issues: {}, notes: [] });
         }
     };
 
@@ -5359,7 +5659,7 @@ App.ui = {};
         if (!draft.topics) { draft.topics = {}; }
         draft.questions.forEach(q => { if (q.topic && draft.topics[q.topic] === undefined) draft.topics[q.topic] = q.topic; });
         if (opts.isNew) draft.id = App.library.freeId(draft.id || App.convert.slug(App.loc(draft.title)), catalogIds());
-        E = { draft, isNew: opts.isNew, origId: draft.id, issues: opts.issues || {}, notes: opts.notes || [], open: new Set(), images: new Map(), dirty: !!opts.isNew, cards: {}, validateTimer: null };
+        E = { draft, isNew: opts.isNew, origId: draft.id, issues: opts.issues || {}, notes: opts.notes || [], open: new Set(), images: new Map(), dirty: !!opts.isNew, cards: {}, validateTimer: null, onBack: opts.onBack, onSaved: opts.onSaved };
         // first questions with problems start open
         draft.questions.forEach(q => { if ((E.issues[q.id] || []).length && E.open.size < 3) E.open.add(q.id); });
         App.ui.show('library');
@@ -5418,7 +5718,12 @@ App.ui = {};
         const d = E.draft;
         const head = el('div', { class: 'row between opt-head' },
             el('div', {}, el('h1', { text: E.isNew ? App.t('edTitleNew') : App.t('edTitleEdit') }), el('p', { class: 'subtitle', text: App.t('edSub') })),
-            App.ui.btn(App.t('backBtn'), 'back', 'btn-secondary btn-sm', () => { if (!E.dirty || confirm(App.t('edDiscardConfirm'))) { E = null; App.ui.openOptions(); } }, { id: 'ed-back' }));
+            App.ui.btn(App.t('backBtn'), 'back', 'btn-secondary btn-sm', () => {
+                if (E.dirty && !confirm(App.t('edDiscardConfirm'))) return;
+                const back = E.onBack || App.ui.openOptions;
+                E = null;
+                back();
+            }, { id: 'ed-back' }));
         v.appendChild(head);
         if (E.notes.length) v.appendChild(el('div', { class: 'banner info', id: 'ed-notes' }, icon('book', 18), el('span', { class: 'banner-text', text: E.notes.join(' ') })));
 
@@ -5485,8 +5790,9 @@ App.ui = {};
         if (!r.ok) { App.ui.toast(App.t('edSaveFail'), 5000); return; }
         E.isNew = false; E.dirty = false; E.origId = r.id; E.draft.id = r.id;
         App.ui.toast(App.t('edSaved'));
-        App.ui.renderLibrary();
         window.__lastSavedExamId = r.id;
+        if (E.onSaved && E.onSaved(r.id, raw.title)) return;
+        App.ui.renderLibrary();
     }
 
     // Opens the draft as a temporary exam (not saved) so it can be tried right away
@@ -6110,6 +6416,345 @@ App.ui = {};
         if (st.bad.length) bar.appendChild(el('p', { class: 'hint scan-bad', id: 'scan-bad' }, el('span', { text: App.t('scanBadSummary', { n: st.bad.length }) + ' ' }),
             el('button', { type: 'button', class: 'link-btn', onclick: () => showBad(st.bad), text: App.t('scanBadShow') })));
         return bar;
+    };
+})();
+
+/* Course and book tracking, plus their summary on the exam picker. */
+(function () {
+    const { el, uid } = App.util;
+    const { $, btn } = App.ui;
+    const t = App.t;
+    const hint = key => el('p', { class: 'hint', text: t(key) });
+    const dateOf = attempt => new Date(attempt.ts).toLocaleString(App.lang);
+    const resultOf = attempt => t('studyTestResult', { ...attempt, date: dateOf(attempt) });
+
+    function bookCover(value, preview = false) {
+        const url = App.studyItems.webUrl(value);
+        if (!url) return null;
+        const image = el('img', {
+            class: 'learning-cover', alt: preview ? t('studyBookCoverPreview') : '',
+            loading: preview ? 'eager' : 'lazy', decoding: 'async', referrerPolicy: 'no-referrer',
+            onerror: () => preview ? image.replaceWith(hint('studyBookCoverUnavailable')) : image.remove(),
+            src: url
+        });
+        return image;
+    }
+
+    function meter(item) {
+        const count = el('span', { class: 'study-count' });
+        const pct = el('strong', { class: 'study-percent' });
+        const bar = el('progress', { max: 1, aria: { label: item.title } });
+        const status = el('span', { class: 'chip' });
+        const node = el('div', { class: 'study-meter learning-meter' },
+            el('div', { class: 'study-meter-label' }, count, pct), bar, status);
+        function update(current) {
+            const progress = App.studyItems.progress(current);
+            count.textContent = t(current.kind === 'course' ? 'studyLessonsCount' : 'studyPagesCount', progress);
+            pct.textContent = progress.pct + '%';
+            bar.max = progress.total || 1;
+            bar.value = progress.done;
+            status.textContent = t('studyStatus_' + progress.status);
+        }
+        update(item);
+        return { node, update };
+    }
+
+    function overviewList(title, empty, items) {
+        return el('section', { class: 'card learning-overview-card' }, el('h3', { text: t(title) }),
+            items.length ? el('ul', { class: 'learning-list' }, items.map(({ item, pct }) =>
+                el('li', {}, el('button', { class: 'learning-item-link', type: 'button', onclick: () => App.ui.openStudyCollection(item.id) },
+                    el('span', { class: 'learning-cover-row' }, bookCover(item.coverUrl), el('span', { text: item.title })),
+                    el('strong', { text: pct + '%' }))))) : hint(empty));
+    }
+
+    App.ui.studyOverview = function () {
+        const active = App.storage.listStudyItems().map(item => ({ item, ...App.studyItems.progress(item) }))
+            .filter(entry => entry.status === 'active');
+        const latest = App.storage.latestCompletedTest();
+        let result = hint('studyNoTests');
+        if (latest) {
+            const { examId, attempt } = latest;
+            const matches = item => (item.id || item.file) === examId;
+            const test = App.loader.catalog().find(matches) || App.loader.baseCatalog().find(matches);
+            const material = attempt.studyItemId && App.storage.getStudyItem(attempt.studyItemId);
+            result = el('div', { class: 'learning-result', id: 'study-latest-result' },
+                el('strong', { text: attempt.title || App.loc(test?.title) || t('studyTestTitle') }),
+                material ? el('span', { class: 'hint', text: material.title }) : null,
+                el('time', { class: 'hint', dateTime: new Date(attempt.ts).toISOString(), text: dateOf(attempt) }),
+                el('span', { class: 'learning-score', text: attempt.pct + '%' }),
+                el('span', { class: 'hint', text: t('scoreLine', { c: attempt.correct, n: attempt.total }) }));
+        }
+        return el('section', { class: 'learning-overview', 'aria-labelledby': 'learning-overview-title' },
+            el('div', { class: 'learning-head' },
+                el('h2', { id: 'learning-overview-title', text: t('studyOverview') }),
+                btn(t('studyManage'), 'book', 'btn-secondary btn-sm', () => App.ui.openStudyCollection(), { id: 'study-manage' })),
+            el('div', { class: 'learning-overview-grid' },
+                overviewList('studyActiveCourses', 'studyNoActiveCourses', active.filter(entry => entry.item.kind === 'course')),
+                overviewList('studyActiveBooks', 'studyNoActiveBooks', active.filter(entry => entry.item.kind === 'book')),
+                el('section', { class: 'card learning-overview-card', id: 'study-latest-test' }, el('h3', { text: t('studyLatestTest') }), result)));
+    };
+
+    function field(label, input) {
+        return el('div', { class: 'field' }, el('label', { for: input.id, text: t(label) }), input);
+    }
+
+    function titleInput(id, value) {
+        return el('input', { id, type: 'text', value, required: true, maxLength: 160 });
+    }
+
+    function roadmapFields(chapters) {
+        const list = el('div', { class: 'learning-chapters' });
+        function addChapter(chapter, focus) {
+            const id = chapter?.id || uid();
+            const name = titleInput('study-chapter-' + id, chapter?.title || '');
+            const lessons = el('div', {});
+            const row = el('fieldset', { class: 'learning-chapter-fields', dataset: { id } },
+                el('legend', { text: t('studyChapter') }),
+                field('studyChapterTitle', name), lessons,
+                el('div', { class: 'toolbar' },
+                    btn(t('studyAddLesson'), 'plus', 'btn-sm', () => addLesson(null, true)),
+                    btn(t('studyRemoveChapter'), 'trash', 'btn-ghost btn-sm', () => row.remove())));
+            function addLesson(lesson, focusLesson) {
+                const lessonId = lesson?.id || uid();
+                const input = titleInput('study-lesson-' + lessonId, lesson?.title || '');
+                const entry = el('div', { class: 'learning-lesson-fields', dataset: { id: lessonId, done: Boolean(lesson?.done) } },
+                    field('studyLessonTitle', input),
+                    btn('', 'trash', 'btn-ghost btn-sm', () => entry.remove(), { 'aria-label': t('studyRemoveLesson'), title: t('studyRemoveLesson') }));
+                lessons.appendChild(entry);
+                if (focusLesson) input.focus();
+            }
+            list.appendChild(row);
+            (chapter?.lessons || [null]).forEach(lesson => addLesson(lesson, false));
+            if (focus) name.focus();
+        }
+        (chapters || []).forEach(chapter => addChapter(chapter, false));
+        const node = el('div', { class: 'learning-roadmap-fields' }, el('h3', { text: t('studyRoadmap') }), list,
+            btn(t('studyAddChapter'), 'plus', 'btn-secondary btn-sm', () => addChapter(null, true), { id: 'study-add-chapter' }));
+        function values() {
+            return [...list.children].map(chapter => ({
+                id: chapter.dataset.id, title: chapter.querySelector('input').value,
+                lessons: [...chapter.querySelectorAll('.learning-lesson-fields')].map(lesson => ({
+                    id: lesson.dataset.id, title: lesson.querySelector('input').value, done: lesson.dataset.done === 'true'
+                }))
+            }));
+        }
+        return { node, values };
+    }
+
+    function editItem(kind, existing) {
+        const course = kind === 'course';
+        const id = existing?.id || uid();
+        const name = titleInput('study-item-name', existing?.title || '');
+        const url = course ? el('input', { id: 'study-course-url', type: 'url', value: existing?.url || '', placeholder: 'https://' }) : null;
+        const coverUrl = course ? null : el('input', { id: 'study-book-cover-url', type: 'url', value: existing?.coverUrl || '', placeholder: 'https://' });
+        const preview = course ? null : el('div', { class: 'learning-cover-preview', aria: { live: 'polite' } });
+        if (coverUrl) {
+            let previewTimer;
+            const existingCover = bookCover(coverUrl.value, true);
+            if (existingCover) {
+                preview.classList.add('has-cover');
+                preview.appendChild(existingCover);
+            }
+            coverUrl.addEventListener('input', () => {
+                clearTimeout(previewTimer);
+                const url = App.studyItems.webUrl(coverUrl.value);
+                preview.replaceChildren();
+                preview.classList.toggle('has-cover', Boolean(url));
+                if (url) previewTimer = setTimeout(() => {
+                    if (preview.isConnected) preview.appendChild(bookCover(url, true));
+                }, 250);
+            });
+        }
+        const pages = course ? null : el('input', { id: 'study-total-pages', type: 'number', min: Math.max(1, existing?.page || 0), step: 1, required: true, value: existing?.pages ?? '' });
+        const roadmap = course ? roadmapFields(existing?.chapters) : null;
+        const error = el('div', { class: 'learning-form-error', role: 'alert' });
+        const form = el('form', { class: 'learning-item-form', onsubmit: save },
+            field(course ? 'studyCourseTitle' : 'studyBookTitle', name),
+            course ? field('studyCourseUrl', url) : field('studyTotalPages', pages),
+            coverUrl ? field('studyBookCoverUrl', coverUrl) : null,
+            preview,
+            roadmap?.node, error,
+            el('div', { class: 'toolbar' },
+                btn(t('edSave'), 'check', '', null, { type: 'submit', id: 'study-save-item' }),
+                btn(t('cancelBtn'), '', 'btn-ghost', () => modal.close())));
+        const modal = App.ui.modal({
+            title: t(course ? existing ? 'studyEditCourse' : 'studyNewCourse' : existing ? 'studyEditBook' : 'studyNewBook'),
+            body: form, wide: course
+        });
+        function save(event) {
+            event.preventDefault();
+            const current = existing && App.storage.getStudyItem(id);
+            if (existing && !current) return;
+            const common = { id, kind, title: name.value, quizzes: current?.quizzes || [] };
+            let item;
+            if (course) {
+                if (App.studyItems.webUrl(url.value) === null) { error.textContent = t('studyInvalidUrl'); url.focus(); return; }
+                const chapters = roadmap.values();
+                if (chapters.some(chapter => !chapter.title.trim() || !chapter.lessons.length || chapter.lessons.some(lesson => !lesson.title.trim()))) {
+                    error.textContent = t('studyInvalidChapters'); return;
+                }
+                item = { ...common, url: url.value, chapters };
+            } else {
+                if (App.studyItems.webUrl(coverUrl.value) === null) { error.textContent = t('studyInvalidUrl'); coverUrl.focus(); return; }
+                item = { ...common, pages: pages.valueAsNumber, page: current?.page || 0, coverUrl: coverUrl.value };
+            }
+            if (!App.storage.saveStudyItem(item)) { error.textContent = t('studyInvalidItem'); return; }
+            modal.close();
+            App.ui.openStudyCollection(id);
+        }
+    }
+
+    function collectionList(kind, items) {
+        const course = kind === 'course';
+        return el('section', { class: 'card learning-collection-card' },
+            el('div', { class: 'learning-head' }, el('h2', { text: t(course ? 'studyCourses' : 'studyBooks') }),
+                btn(t(course ? 'studyNewCourse' : 'studyNewBook'), 'plus', 'btn-sm', () => editItem(kind))),
+            items.length ? el('ul', { class: 'learning-list' }, items.map(item =>
+                el('li', { class: 'learning-cover-row' }, bookCover(item.coverUrl),
+                    el('div', { class: 'learning-cover-content' },
+                        el('button', { class: 'learning-item-link', type: 'button', onclick: () => App.ui.openStudyCollection(item.id) }, item.title),
+                        meter(item).node)))) : hint(course ? 'studyEmptyCourses' : 'studyEmptyBooks'));
+    }
+
+    function readingProgress(item, update) {
+        const page = el('input', { id: 'study-current-page', type: 'number', min: 0, max: item.pages, step: 1, value: item.page, required: true });
+        return el('form', { class: 'learning-reading-form', onsubmit: event => {
+            event.preventDefault();
+            const current = App.storage.getStudyItem(item.id);
+            if (!current) return;
+            const next = { ...current, page: page.valueAsNumber };
+            if (App.storage.saveStudyItem(next)) { update(next); App.ui.toast(t('studySaved')); }
+            else App.ui.toast(t('studyPageRange', { total: current.pages }));
+        } }, field('studyCurrentPage', page), btn(t('studySavePage'), 'check', '', null, { type: 'submit' }));
+    }
+
+    function chapterCard(item, chapter, update) {
+        const status = el('span', { class: 'study-count' });
+        function refresh(ch) {
+            const done = ch.lessons.filter(lesson => lesson.done).length;
+            const count = t('studyLessonsCount', { done, total: ch.lessons.length });
+            status.textContent = done === ch.lessons.length ? count + ' · ' + t('studyStatus_complete') : count;
+        }
+        refresh(chapter);
+        return el('section', { class: 'learning-chapter' },
+            el('div', { class: 'learning-head' }, el('h3', { text: chapter.title }), status),
+            el('ul', { class: 'study-topics' }, chapter.lessons.map(lesson => {
+                const check = el('input', { type: 'checkbox', checked: lesson.done, onchange: () => {
+                    const current = App.storage.getStudyItem(item.id);
+                    const entry = current?.chapters.find(ch => ch.id === chapter.id);
+                    const saved = entry?.lessons.find(les => les.id === lesson.id);
+                    if (!saved) { App.ui.renderStudyCollection(); return; }
+                    const previous = saved.done;
+                    saved.done = check.checked;
+                    if (!App.storage.saveStudyItem(current)) { check.checked = previous; return; }
+                    refresh(entry);
+                    update(current);
+                } });
+                return el('li', {}, el('label', { class: 'learning-lesson' }, check, el('span', { text: lesson.title })));
+            })));
+    }
+
+    function linkQuiz(itemId, quizId, quizTitle) {
+        const current = App.storage.getStudyItem(itemId);
+        if (!current) return false;
+        if (!current.quizzes.some(quiz => quiz.id === quizId)) current.quizzes.push({ id: quizId, title: App.loc(quizTitle) || quizId });
+        if (!App.storage.saveStudyItem(current)) return false;
+        App.ui.openStudyCollection(itemId);
+        return true;
+    }
+
+    async function startQuiz(item, quiz, pending, button) {
+        const storage = App.storage;
+        button.disabled = true;
+        try {
+            const exam = await App.loader.loadByName('local:' + quiz.id);
+            if (storage !== App.storage || App.state.screen !== 'study-collection' || App.state.studyItemId !== item.id || !button.isConnected) return;
+            if (!pending && !exam.questions.length) { App.ui.toast(t('modeEmpty')); return; }
+            App.state.exam = exam;
+            if (pending) { App.ui.resumeSession(App.Session.fromJSON(pending)); return; }
+            App.ui.beginSession(App.Session.create(exam.questions, {
+                examId: exam.id, modeId: 'all', modeLabel: App.loc(exam.title), studyItemId: item.id,
+                timerMode: 'none', threshold: exam.settings.passThreshold, shuffleOptions: exam.settings.shuffleOptions,
+                scoring: App.scoring.resolve(exam, null, storage.getPref('scoring'))
+            }));
+        } catch (e) { App.ui.toast(t('studyQuizUnavailable')); }
+        finally { button.disabled = false; }
+    }
+
+    function quizRow(item, quiz, entry) {
+        const title = App.loc(entry?.title) || quiz.title || quiz.id;
+        const attempts = App.storage.listStudyAttempts(item.id, quiz.id);
+        const pending = entry && App.storage.listSessions(quiz.id).find(session => session.studyItemId === item.id);
+        const button = entry ? btn(t(pending ? 'resumeBtn' : 'studyStartQuiz'), 'play', 'btn-sm', () => startQuiz(item, quiz, pending, button)) : null;
+        return el('li', {},
+            el('div', { class: 'learning-head' }, el('strong', { text: title }), button),
+            entry ? null : hint('studyQuizUnavailable'),
+            attempts.length ? el('details', { class: 'learning-history' },
+                el('summary', { text: resultOf(attempts[0]), 'aria-label': t('studyQuizHistory') + ' · ' + resultOf(attempts[0]) }),
+                el('ol', {}, attempts.map(attempt => el('li', { text: resultOf(attempt) })))) : hint('studyPlanNoAttempts'));
+    }
+
+    function quizzesCard(item) {
+        const library = new Map(App.library.list().map(entry => [entry.id, entry]));
+        const available = [...library.values()].filter(entry => !item.quizzes.some(quiz => quiz.id === entry.id));
+        const editor = {
+            onSaved: (id, title) => linkQuiz(item.id, id, title),
+            onBack: () => App.ui.openStudyCollection(item.id)
+        };
+        const select = el('select', { id: 'study-library-quiz', required: true },
+            el('option', { value: '', text: t('studyChooseQuiz') }),
+            available.map(entry => el('option', { value: entry.id, text: App.loc(entry.title) || entry.id })));
+        return el('section', { class: 'card learning-collection-card', id: 'study-item-quizzes' },
+            el('div', { class: 'learning-head' }, el('h2', { text: t('studyQuizzes') }),
+                el('div', { class: 'toolbar' },
+                    btn(t('studyNewQuiz'), 'plus', 'btn-secondary btn-sm', () => App.ui.openEditor(null, editor)),
+                    btn(t('studyImportQuiz'), 'upload', 'btn-secondary btn-sm', () => App.ui.openWizard(editor)))),
+            item.quizzes.length ? el('ul', { class: 'learning-list' }, item.quizzes.map(quiz => quizRow(item, quiz, library.get(quiz.id)))) : hint('studyNoQuizzes'),
+            available.length ? el('form', { class: 'learning-reading-form', onsubmit: event => {
+                event.preventDefault();
+                const entry = library.get(select.value);
+                if (entry) linkQuiz(item.id, entry.id, entry.title);
+            } }, field('studyQuizFromLibrary', select), btn(t('studyLinkQuiz'), 'check', 'btn-sm', null, { type: 'submit' })) : null);
+    }
+
+    function detail(item) {
+        const course = item.kind === 'course';
+        const progress = meter(item);
+        const url = course && App.studyItems.webUrl(item.url);
+        return el('div', { class: 'learning-detail' },
+            el('div', { class: 'learning-head' },
+                el('h1', { id: 'study-collection-title', tabindex: '-1', text: item.title }),
+                el('div', { class: 'toolbar' },
+                    url ? el('a', { class: 'btn btn-secondary btn-sm', text: t('studyOpenCourse'), href: url, target: '_blank', rel: 'noopener noreferrer' }) : null,
+                    btn(t(course ? 'studyEditCourse' : 'studyEditBook'), 'note', 'btn-secondary btn-sm', () => editItem(item.kind, item)))),
+            el('div', { class: 'card learning-collection-card learning-cover-row', id: 'study-item-progress' },
+                bookCover(item.coverUrl), el('div', { class: 'learning-cover-content' }, progress.node,
+                    course ? null : readingProgress(item, progress.update))),
+            course ? el('section', { class: 'card learning-collection-card' }, el('h2', { text: t('studyRoadmap') }),
+                item.chapters.length ? item.chapters.map(chapter => chapterCard(item, chapter, progress.update)) : hint('studyNoChapters')) : null,
+            quizzesCard(item));
+    }
+
+    App.ui.renderStudyCollection = function () {
+        const item = App.state.studyItemId && App.storage.getStudyItem(App.state.studyItemId);
+        const view = $('view-study-collection');
+        const items = item ? [] : App.storage.listStudyItems();
+        view.replaceChildren(
+            btn(t(item ? 'studyCollection' : 'backBtn'), 'back', 'btn-ghost btn-sm learning-back', () =>
+                item ? App.ui.openStudyCollection() : App.ui.goHome()),
+            item ? detail(item) : el('div', {},
+                el('h1', { id: 'study-collection-title', tabindex: '-1', text: t('studyCollection') }),
+                el('div', { class: 'learning-collection-grid' },
+                    collectionList('course', items.filter(entry => entry.kind === 'course')),
+                    collectionList('book', items.filter(entry => entry.kind === 'book')))));
+    };
+
+    App.ui.openStudyCollection = function (id) {
+        App.state.studyItemId = id || null;
+        App.state.exam = null;
+        App.ui.renderStudyCollection();
+        App.ui.show('study-collection');
+        $('study-collection-title').focus({ preventScroll: true });
     };
 })();
 

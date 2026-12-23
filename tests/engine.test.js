@@ -6,6 +6,63 @@ const App = loadApp();
 const q = (over) => Object.assign({ id: 1, topic: 'T', text: 'Question?', options: ['a', 'b', 'c', 'd'], answer: [1], explanation: 'e' }, over);
 const mkExam = (questions, extra) => Object.assign({ format: 2, id: 'x', title: 'X', questions }, extra || {});
 
+test('courses and books: progress, profile isolation and full backup merge', () => {
+    const backend = App.memoryBackend();
+    const storage = App.createStorage(backend);
+    const other = App.createStorage(backend, { key: 'other-profile' });
+    const book = { id: 'book-one', kind: 'book', title: 'Book', pages: 300, page: 90, coverUrl: 'https://example.org/cover.png', quizzes: [{ id: 'quiz', title: 'Quiz' }] };
+    const course = { id: 'course-one', kind: 'course', title: 'Course', url: 'https://example.org/course', chapters: [
+        { id: 'chapter-one', title: 'Chapter one', lessons: [{ id: 'lesson-one', title: 'Lesson one', done: true }] },
+        { id: 'chapter-two', title: 'Chapter two', lessons: [
+            { id: 'lesson-two', title: 'Lesson two', done: false }, { id: 'lesson-three', title: 'Lesson three', done: false }
+        ] }
+    ] };
+    assert.ok(storage.saveStudyItem(book));
+    assert.ok(storage.saveStudyItem(course));
+    assert.equal(App.studyItems.progress(storage.getStudyItem(book.id)).pct, 30);
+    assert.equal(App.studyItems.progress(storage.getStudyItem(course.id)).pct, 33);
+    assert.equal(App.studyItems.progress({ ...book, page: 299 }).status, 'active');
+    assert.equal(App.studyItems.progress({ ...book, page: 299 }).pct, 99);
+    assert.equal(App.studyItems.progress({ ...book, page: 300 }).status, 'complete');
+    assert.equal(storage.saveStudyItem({ ...book, page: 301 }), false);
+    assert.equal(storage.saveStudyItem({ ...book, coverUrl: 'mailto:cover@example.org' }), false);
+    assert.equal(storage.saveStudyItem({ ...course, url: 'mailto:course@example.org' }), false);
+    assert.equal(other.listStudyItems().length, 0);
+    assert.equal(storage.exportData(['quiz']).studyItems, undefined);
+
+    const snapshot = storage.exportData();
+    assert.ok(storage.saveStudyItem({ ...book, page: 60 }));
+    storage.importData(snapshot);
+    assert.equal(storage.getStudyItem(book.id).page, 60);
+    other.importData(snapshot);
+    other.importData({ app: 'examsim', v: 2, exams: {} });
+    assert.equal(other.listStudyItems().length, 2);
+    assert.equal(other.getStudyItem(book.id).page, 90);
+    assert.equal(other.getStudyItem(book.id).coverUrl, book.coverUrl);
+    assert.equal(other.getStudyItem(book.id).quizzes[0].id, 'quiz');
+    assert.equal(other.getStudyItem(course.id).chapters[1].lessons[0].id, 'lesson-two');
+    other.importData({ app: 'examsim', v: 2, exams: {}, studyItems: [{ id: 'book-legacy', kind: 'book', title: 'Legacy book', pages: 100, page: 17, updatedAt: 1 }] });
+    assert.equal(other.getStudyItem('book-legacy').coverUrl, '');
+});
+
+test('latest test ignores previews and open sessions and keeps quiz history by material', () => {
+    const storage = App.createStorage(App.memoryBackend());
+    storage.addAttempt('simulado', { id: 'a', ts: 200, pct: 80 });
+    storage.addAttempt('preview-draft', { id: 'p', ts: 700, pct: 100 });
+    storage.addAttempt('preview-new', { id: 'p2', ts: 800, pct: 100, title: 'Draft', preview: true });
+    storage.saveSession('simulado', { id: 'open' });
+    const { exam } = App.schema.prepare(mkExam([q({})]), 'x');
+    const session = App.Session.create(exam.questions, { examId: 'quiz', studyItemId: 'book-one', timerMode: 'none', threshold: 70 });
+    const quiz = App.Session.fromJSON(session.toJSON()).submit(storage, 400);
+    storage.addAttempt('quiz', quiz);
+    storage.addAttempt('quiz', { id: 'c', ts: 300, pct: 90, studyItemId: 'course-one' });
+    assert.equal(storage.latestCompletedTest().attempt.id, quiz.id);
+    assert.equal(storage.listStudyAttempts('book-one', 'quiz').length, 1);
+    assert.equal(storage.listStudyAttempts('course-one', 'quiz')[0].id, 'c');
+    storage.addAttempt('simulado', { id: 'b', ts: 500, pct: 95 });
+    assert.equal(storage.latestCompletedTest().attempt.id, 'b');
+});
+
 test('schema: accepts a minimal valid exam and normalizes it', () => {
     const { exam, report } = App.schema.prepare(mkExam([q({ id: 1 }), q({ id: 2 })]), 'x');
     assert.ok(exam, report.format());

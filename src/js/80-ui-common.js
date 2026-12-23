@@ -7,7 +7,7 @@ App.ui = {};
     const $ = id => document.getElementById(id);
     App.ui.$ = $;
 
-    const VIEWS = ['picker', 'dashboard', 'runtime', 'review', 'summary', 'stats', 'options', 'library', 'search', 'study-plan'];
+    const VIEWS = ['picker', 'dashboard', 'runtime', 'review', 'summary', 'stats', 'options', 'library', 'search', 'study-plan', 'study-collection'];
     App.ui.show = function (view) {
         App.state.screen = view;
         VIEWS.forEach(v => $('view-' + v).classList.toggle('hidden', v !== view));
@@ -181,6 +181,7 @@ App.ui = {};
         else if (s === 'library' && App.ui.renderLibrary) App.ui.renderLibrary();
         else if (s === 'search' && App.ui.renderSearch) App.ui.renderSearch();
         else if (s === 'study-plan') App.ui.renderStudyPlan();
+        else if (s === 'study-collection') App.ui.renderStudyCollection();
     };
 
     // ---- export / import of progress ----

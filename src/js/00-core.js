@@ -76,6 +76,7 @@ App.util.ICONS = {
     clock: ['c', 12, 12, 10, 'M12 6v6l4 2'],
     check: ['M20 6L9 17l-5-5'],
     x: ['M18 6L6 18M6 6l12 12'],
+    plus: ['M12 5v14M5 12h14'],
     play: ['M6 4l14 8-14 8V4z'],
     back: ['M19 12H5M12 19l-7-7 7-7'],
     next: ['M5 12h14M12 5l7 7-7 7'],
